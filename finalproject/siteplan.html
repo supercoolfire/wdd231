@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Personal Finance Dashboard Site Plan</title>
+<link type="text/css" rel="stylesheet" href="styles/siteplan.css" />
+</head>
+
+<body>
+<header>
+<h1>Personal Finance Dashboard Site Plan</h1>
+<h2>Jayser Pilapil</h2>
+<h2>WDD 231</h2>
+</header>
+
+<main>
+<hr />
+<h2>Overview</h2>
+
+<h3>Site Name</h3>
+<p>
+<strong>Personal Finance Dashboard</strong> &mdash; The name communicates exactly
+what the tool does: it gives a person a single-screen view of their financial
+picture. &ldquo;Dashboard&rdquo; sets the expectation of live, at-a-glance data
+rather than a blog or article site. A potential domain such as
+<em>myfinancedash.app</em> would be short and memorable.
+</p>
+
+<h3>Purpose</h3>
+<p>
+The site gives retail investors and budget-conscious individuals a single place
+to monitor live stock market data and track personal income and expenses. The
+Home page displays live stock quotes for featured companies and market news
+fetched from the Twelve Data API. The Stocks page shows a searchable,
+filterable grid of 20+ stocks with extended statistics and a 90-day price chart
+in a modal dialog. The Budget Planner page lets users enter income and expense
+transactions saved in localStorage &mdash; no account required &mdash; and
+calculates running totals for income, expenses, and net balance.
+</p>
+
+<h3>Audience</h3>
+<p>
+Retail investors, finance students, and budget-conscious individuals who want
+a lightweight, browser-only tool to check market data and track spending
+without creating an account or installing an app.
+</p>
+
+<h3>Scenarios</h3>
+<p>
+What featured stocks are up or down today, and by how much?
+</p>
+<p>
+How do I add a stock to my watchlist so I can find it quickly next time I visit?
+</p>
+<p>
+How do I log my income and expenses, and where can I see my net balance?
+</p>
+
+<h3>Dynamic Elements</h3>
+<p>
+Live stock quotes and market news are fetched from the Twelve Data API using
+async/await. A 90-day price chart renders inside a modal dialog using
+Chart.js. The Stocks page has a live search input and category filter buttons
+that compose together. The Budget Planner reads and writes transactions to
+localStorage using a form; totals are calculated with Array.reduce(). The
+watchlist persists in localStorage across sessions. All JavaScript is
+organized as ES Modules across multiple files.
+</p>
+
+<hr />
+<h2>Branding</h2>
+<h3>Website Logo</h3>
+<img src="images/site-logo.svg" alt="Personal Finance Dashboard logo" width="80" height="80" />
+
+<hr />
+<h2>Style Guide</h2>
+
+<h3>Color Palette</h3>
+<p>
+Palette URL:
+<a href="https://coolors.co/0d2137-00c896-f0f4f8-c0392b-1a1a1a" target="_blank">
+https://coolors.co/0d2137-00c896-f0f4f8-c0392b-1a1a1a
+</a>
+</p>
+
+<table class="colors">
+<tbody>
+<tr>
+<th>Primary</th>
+<th>Secondary</th>
+<th>Accent 1</th>
+<th>Accent 2</th>
+</tr>
+<tr>
+<td class="primary">#0d2137</td>
+<td class="secondary">#00c896</td>
+<td class="accent1">#c0392b</td>
+<td class="accent2">#f0f4f8</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Typography</h3>
+<h4>Heading Font: Ubuntu</h4>
+<h4>Paragraph Font: Ubuntu</h4>
+
+<h3>Normal paragraph example</h3>
+<p>
+The stock closed at $182.63, up 1.4% from yesterday&rsquo;s close of $180.12.
+Volume was 48.2 million shares, above the 30-day average. The 52-week range
+is $124.17 to $199.62. Net balance this month: +$1,240.00.
+</p>
+
+<h3>Colored paragraph example</h3>
+<p class="colored">
+Live quotes powered by Twelve Data. Data is for educational purposes only
+and is not financial advice. Watchlist and budget entries are stored locally
+in your browser and never sent to a server.
+</p>
+
+<h3>Navigation</h3>
+<nav>
+<a href="#">Home</a>
+<a href="#">Stocks</a>
+<a href="#">Budget</a>
+</nav>
+
+<hr />
+<h2>Content</h2>
+
+<h3>Home Page</h3>
+<p>
+Featured stock cards (live price, daily change, open/high/low/volume) fetched
+from the Twelve Data API. Each card has a Chart button that opens a 90-day
+closing-price chart in a modal dialog, and a Watchlist button that saves the
+ticker to localStorage. A market news section displays recent headlines below
+the stock grid.
+</p>
+
+<h3>Stocks Page</h3>
+<p>
+A searchable, filterable grid of 20+ stocks. A live search input and sector
+filter buttons compose together to narrow results. Each card shows the same
+statistics as the home cards. A stock count updates dynamically as filters
+are applied.
+</p>
+
+<h3>Budget Planner Page</h3>
+<p>
+An income and expense entry form. Each transaction stores an amount, category,
+date, and description. Submitted entries are saved to localStorage and
+displayed as a running list. Totals (income, expenses, net balance) are
+calculated with Array.reduce() and update on every entry. A confirmation
+message is shown after each submission.
+</p>
+
+<h2>Wireframes</h2>
+
+<h3>Home Page &mdash; Mobile</h3>
+<p>
+Single-column layout. Header with hamburger menu. Featured stock cards
+stacked vertically. Market news below. Footer with copyright and last
+modified date.
+</p>
+<img src="images/siteplan/wireframe-small.svg" alt="Home page mobile wireframe" />
+
+<h3>Home Page &mdash; Tablet</h3>
+<p>
+Double-column layout. Header with inline navigation. Featured stocks in a two-column
+grid. Market news below. Footer with copyright and last
+modified date.
+</p>
+<img src="images/siteplan/wireframe-medium.svg" alt="Home page mobile wireframe" />
+
+<h3>Home Page &mdash; Desktop</h3>
+<p>
+Full-width header with inline navigation. Featured stocks in a three-column
+grid. Market news in a three-column row below. Footer across full width.
+</p>
+<img src="images/siteplan/wireframe-large.svg" alt="Home page desktop wireframe" />
+</main>
+</body>
+</html>

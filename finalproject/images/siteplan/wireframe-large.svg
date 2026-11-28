@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="960" height="680" font-family="Ubuntu, Arial, sans-serif">
+  
+  <rect x="4" y="4" width="952" height="672" rx="8" fill="#ffffff" stroke="#0d2137" stroke-width="3" />
+
+  
+  <rect x="16" y="16" width="928" height="64" rx="4" fill="#0d2137" />
+  <rect x="32" y="32" width="32" height="32" rx="4" fill="#00c896" />
+  <text x="76" y="54" fill="#ffffff" font-size="18" font-weight="700">Personal Finance Dashboard</text>
+  
+  
+  <rect x="650" y="28" width="84" height="40" rx="4" fill="#00c896" />
+  <text x="692" y="53" fill="#0d2137" font-size="14" font-weight="700" text-anchor="middle">Home</text>
+  <text x="786" y="53" fill="#ffffff" font-size="14" font-weight="500" text-anchor="middle">Stocks</text>
+  <text x="876" y="53" fill="#ffffff" font-size="14" font-weight="500" text-anchor="middle">Budget</text>
+
+  
+  <text x="24" y="114" fill="#0d2137" font-size="18" font-weight="700">Featured Stocks</text>
+
+  
+  
+  <rect x="24" y="128" width="292" height="175" rx="6" fill="#f0f4f8" stroke="#0d2137" stroke-width="1.5" />
+  <text x="40" y="156" fill="#0d2137" font-size="16" font-weight="700">AAPL — Apple Inc.</text>
+  <text x="40" y="182" fill="#0d2137" font-size="20" font-weight="700">$182.63</text>
+  <rect x="132" y="165" width="64" height="22" rx="4" fill="#00c896" />
+  <text x="164" y="180" fill="#0d2137" font-size="12" font-weight="700" text-anchor="middle">+1.40%</text>
+  <text x="40" y="208" fill="#1a1a1a" font-size="12">Open: $180.12  |  High: $183.10</text>
+  <text x="40" y="226" fill="#1a1a1a" font-size="12">Low: $179.80   |  Vol: 48.2M</text>
+  <rect x="40" y="246" width="124" height="38" rx="4" fill="#0d2137" />
+  <text x="102" y="270" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">90-Day Chart</text>
+  <rect x="176" y="246" width="124" height="38" rx="4" fill="#ffffff" stroke="#0d2137" stroke-width="1.5" />
+  <text x="238" y="270" fill="#0d2137" font-size="12" font-weight="500" text-anchor="middle">+ Watchlist</text>
+
+  
+  <rect x="334" y="128" width="292" height="175" rx="6" fill="#f0f4f8" stroke="#0d2137" stroke-width="1.5" />
+  <text x="350" y="156" fill="#0d2137" font-size="16" font-weight="700">MSFT — Microsoft</text>
+  <text x="350" y="182" fill="#0d2137" font-size="20" font-weight="700">$415.20</text>
+  <rect x="442" y="165" width="64" height="22" rx="4" fill="#c0392b" />
+  <text x="474" y="180" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">-0.65%</text>
+  <text x="350" y="208" fill="#1a1a1a" font-size="12">Open: $417.90  |  High: $418.50</text>
+  <text x="350" y="226" fill="#1a1a1a" font-size="12">Low: $414.10   |  Vol: 21.4M</text>
+  <rect x="350" y="246" width="124" height="38" rx="4" fill="#0d2137" />
+  <text x="412" y="270" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">90-Day Chart</text>
+  <rect x="486" y="246" width="124" height="38" rx="4" fill="#ffffff" stroke="#0d2137" stroke-width="1.5" />
+  <text x="548" y="270" fill="#0d2137" font-size="12" font-weight="500" text-anchor="middle">+ Watchlist</text>
+
+  
+  <rect x="644" y="128" width="292" height="175" rx="6" fill="#f0f4f8" stroke="#0d2137" stroke-width="1.5" />
+  <text x="660" y="156" fill="#0d2137" font-size="16" font-weight="700">NVDA — NVIDIA Corp.</text>
+  <text x="660" y="182" fill="#0d2137" font-size="20" font-weight="700">$138.45</text>
+  <rect x="752" y="165" width="64" height="22" rx="4" fill="#00c896" />
+  <text x="784" y="180" fill="#0d2137" font-size="12" font-weight="700" text-anchor="middle">+3.12%</text>
+  <text x="660" y="208" fill="#1a1a1a" font-size="12">Open: $134.20  |  High: $139.00</text>
+  <text x="660" y="226" fill="#1a1a1a" font-size="12">Low: $133.95   |  Vol: 64.8M</text>
+  <rect x="660" y="246" width="124" height="38" rx="4" fill="#0d2137" />
+  <text x="722" y="270" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">90-Day Chart</text>
+  <rect x="796" y="246" width="124" height="38" rx="4" fill="#ffffff" stroke="#0d2137" stroke-width="1.5" />
+  <text x="858" y="270" fill="#0d2137" font-size="12" font-weight="500" text-anchor="middle">+ Watchlist</text>
+
+  
+  <text x="24" y="344" fill="#0d2137" font-size="18" font-weight="700">Market News</text>
+
+  
+  
+  <rect x="24" y="358" width="292" height="225" rx="6" fill="#ffffff" stroke="#0d2137" stroke-width="1.5" />
+  <rect x="40" y="372" width="260" height="90" rx="4" fill="#f0f4f8" stroke="#0d2137" stroke-dasharray="4 4" />
+  <text x="170" y="421" fill="#0d2137" font-size="12" text-anchor="middle">Article Image</text>
+  <text x="40" y="486" fill="#0d2137" font-size="14" font-weight="700">Tech Sector Rallies on AI Demand</text>
+  <text x="40" y="508" fill="#1a1a1a" font-size="12">Major indices climb as quarterly</text>
+  <text x="40" y="526" fill="#1a1a1a" font-size="12">earnings exceed analyst forecasts.</text>
+  <text x="40" y="558" fill="#00c896" font-size="12" font-weight="700">Read Full Story →</text>
+
+  
+  <rect x="334" y="358" width="292" height="225" rx="6" fill="#ffffff" stroke="#0d2137" stroke-width="1.5" />
+  <rect x="350" y="372" width="260" height="90" rx="4" fill="#f0f4f8" stroke="#0d2137" stroke-dasharray="4 4" />
+  <text x="480" y="421" fill="#0d2137" font-size="12" text-anchor="middle">Article Image</text>
+  <text x="350" y="486" fill="#0d2137" font-size="14" font-weight="700">Fed Holds Interest Rates Steady</text>
+  <text x="350" y="508" fill="#1a1a1a" font-size="12">Central bank signals cautious</text>
+  <text x="350" y="526" fill="#1a1a1a" font-size="12">approach ahead of inflation data.</text>
+  <text x="350" y="558" fill="#00c896" font-size="12" font-weight="700">Read Full Story →</text>
+
+  
+  <rect x="644" y="358" width="292" height="225" rx="6" fill="#ffffff" stroke="#0d2137" stroke-width="1.5" />
+  <rect x="660" y="372" width="260" height="90" rx="4" fill="#f0f4f8" stroke="#0d2137" stroke-dasharray="4 4" />
+  <text x="790" y="421" fill="#0d2137" font-size="12" text-anchor="middle">Article Image</text>
+  <text x="660" y="486" fill="#0d2137" font-size="14" font-weight="700">Energy Stocks Gain Momentum</text>
+  <text x="660" y="508" fill="#1a1a1a" font-size="12">Crude supply shifts push energy</text>
+  <text x="660" y="526" fill="#1a1a1a" font-size="12">producers higher in morning trade.</text>
+  <text x="660" y="558" fill="#00c896" font-size="12" font-weight="700">Read Full Story →</text>
+
+  
+  <rect x="16" y="604" width="928" height="56" rx="4" fill="#0d2137" />
+  <text x="36" y="637" fill="#ffffff" font-size="13">© 2026 Personal Finance Dashboard | Jayser Pilapil | WDD 231</text>
+  <text x="924" y="637" fill="#00c896" font-size="12" text-anchor="end">Last Modified: MM/DD/YYYY HH:MM:SS</text>
+</svg>

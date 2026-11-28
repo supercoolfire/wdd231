@@ -1,0 +1,11 @@
+1. Project Subject
+
+Personal Finance Dashboard
+
+2. Project Description
+
+The site has three pages. The Home page displays live stock quotes for featured companies and market news fetched from the Twelve Data API. The Stocks page shows a searchable and filterable grid of more than 20 stocks where each card displays the live price, daily change, open, high, and low values along with a Chart button that opens a 90 day closing price chart in a modal dialog. The Budget Planner page has an income and expense entry form where submitted entries are saved in localStorage and displayed as a running list of transactions. Each transaction stores an amount, category, date, and description. Totals are calculated using Array.reduce() and a summary section shows total income, total expenses, and net balance. All JavaScript is organized as ES Modules across multiple files.
+
+3. Reason and Purpose
+
+I chose this subject because I have never built a budget tracking tool before and wanted to learn how to manage user-entered data entirely in the browser using localStorage. The stock tracker portion was already prototyped and satisfies the external API fetch, async/await, modal dialog, and dynamic items requirements. Adding the budget planner introduces form handling, URL parameter reading on a confirmation page, and running financial calculations on data the user creates. Together the two parts form a coherent site a person could use daily to check the market and track their personal spending.
