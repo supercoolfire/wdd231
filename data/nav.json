@@ -8,6 +8,7 @@
             { "tag": "li", "items": [{ "tag": "a", "href": "chamber/index.html",      "textContent": "Chamber Project",    "title": "Chamber Project",    "rel": "noopener" }] },
             { "tag": "li", "items": [{ "tag": "a", "href": "chamber-site-plan.html",  "textContent": "Chamber Site Plan",  "title": "Chamber Site Plan",  "rel": "noopener" }] },
             { "tag": "li", "items": [{ "tag": "a", "href": "finalproject/index.html",              "textContent": "Final Project",      "title": "Final Project",      "rel": "noopener" }] },
+            { "tag": "li", "items": [{ "tag": "a", "href": "finalproject/siteplan.html",  "textContent": "Final Site Plan",  "title": "Final Site Plan",  "rel": "noopener" }] },
             { "tag": "li", "class": "has-submenu", "items": [
                 { "tag": "a", "href": "#", "textContent": "Others", "title": "Others", "class": "submenu-toggle", "aria-haspopup": "true", "aria-expanded": "false" },
                 { "tag": "ul", "class": "submenu", "items": [
