@@ -1,0 +1,36 @@
+@media only screen and (min-width: 40.0625rem) {
+    .discover-card {
+        grid-template-columns: 300px 1fr;
+        grid-template-areas:
+            "photograph name"
+            "photograph description"
+            "photograph location"
+            "button     button";
+    }
+    .discover-card figure img {
+        width: 300px;
+        height: 200px;
+        object-fit: cover;
+    }
+    .discover-card button {
+        grid-area: button;
+        margin: 0;
+        width: 100%;
+        border-radius: 0 0 8px 8px;
+    }
+    /* -- Hover effect: desktop only ------------------------- */
+    .discover-card figure img {
+        transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .discover-card figure img:hover {
+        opacity: 0.85;
+        transform: scale(1.03);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+} /*end media query*/
+
+@media (prefers-reduced-motion: reduce) {
+    .discover-card figure img {
+        transition: none;
+    }
+}

@@ -1,6 +1,6 @@
-﻿@media only screen and (min-width: 900px) {
+﻿@media only screen and (min-width: 64rem) {
     .page, main, nav, .footer-page {
-        max-width: 1100px;
+        max-width: 1200px;
         margin: 0 auto;
     }
     /* **************** HEADER *****************/
@@ -47,6 +47,25 @@
     }
     .hero-content p {
         color: #ffffff;
+    }
+    /* ----------------------------------------------------------- */
+    /*                       D I S C O V E R  — large              */
+    /* ----------------------------------------------------------- */
+    #discover-places {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "item1 item2"
+            "item3 item4"
+            "item5 item6"
+            "item7 item8";
+    }
+    .discover-card figure {
+        padding: 5px;
+    }
+    .discover-card figure img {
+        border-radius: 10px;
     }
     /* **************** FOOTER *****************/
     .footer-page {
