@@ -55,7 +55,7 @@ function displayItemDetails(item) {
       <dt>Tips</dt>
       <dd>${item.tips}</dd>
       <dt>Learn More</dt>
-      <dd><a href="${item.website}" target="_blank" rel="noopener noreferrer">${item.website}</a></dd>
+      <dd><a href="${item.website}" target="_blank" rel="noopener noreferrer">Visit Website</a></dd>
     </dl>
   `;
   modal.querySelector('#discover-modal-close').addEventListener('click', () => modal.close());
@@ -91,6 +91,7 @@ function renderCards(items) {
     img.width = 300;
     img.height = 200;
     img.loading = 'lazy';
+    img.className = 'rickster-egg';
     figure.appendChild(img);
 
     const address = document.createElement('address');
