@@ -1,11 +1,13 @@
-@media only screen and (min-width: 40.0625rem) {
+﻿@media only screen and (min-width: 40.0625rem) {
     .discover-card {
         grid-template-columns: 300px 1fr;
+        grid-template-rows: auto auto 1fr auto;
         grid-template-areas:
-            "photograph name"
+            "name name"
             "photograph description"
             "photograph location"
             "button     button";
+        text-align: center;
     }
     .discover-card figure img {
         width: 300px;
@@ -17,6 +19,7 @@
         margin: 0;
         width: 100%;
         border-radius: 0 0 8px 8px;
+        align-self: end;
     }
     /* -- Hover effect: desktop only ------------------------- */
     .discover-card figure img {
