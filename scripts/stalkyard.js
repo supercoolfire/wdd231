@@ -120,6 +120,45 @@ function renderCourseDropdown(stalkmate, onCourseChange) {
             onCourseChange(select.value);
         });
 
+        // --- Team filter dropdown ---
+        const teamLabel = document.createElement('label');
+        teamLabel.htmlFor = 'team-select';
+        teamLabel.textContent = 'Team: ';
+
+        const teamSelect = document.createElement('select');
+        teamSelect.id = 'team-select';
+
+        const teamAllOpt = document.createElement('option');
+        teamAllOpt.value = 'all';
+        teamAllOpt.textContent = 'All Teams';
+        teamSelect.appendChild(teamAllOpt);
+
+        const teamNoneOpt = document.createElement('option');
+        teamNoneOpt.value = 'none';
+        teamNoneOpt.textContent = 'No Team';
+        teamSelect.appendChild(teamNoneOpt);
+
+        // URL param takes priority over localStorage on initial load
+        const urlTeam = new URLSearchParams(location.search).get('team');
+        const savedTeam = urlTeam || localStorage.getItem('stalkyard-team-filter') || 'all';
+        teamSelect.value = savedTeam;
+        if (urlTeam) localStorage.setItem('stalkyard-team-filter', urlTeam);
+
+        teamSelect.addEventListener('change', () => {
+            localStorage.setItem('stalkyard-team-filter', teamSelect.value);
+            // Update URL param so the current filter is shareable
+            const params = new URLSearchParams(location.search);
+            if (teamSelect.value === 'all') {
+                params.delete('team');
+            } else {
+                params.set('team', teamSelect.value);
+            }
+            const qs = params.toString();
+            history.replaceState(null, '', qs ? '?' + qs : location.pathname);
+            isStalkmateLoading = false;
+            generateStalkmate();
+        });
+
         const hideLabel = document.createElement('label');
         hideLabel.htmlFor = 'hide-fallbacks-toggle';
         hideLabel.textContent = 'Hide no-activity';
@@ -144,6 +183,8 @@ function renderCourseDropdown(stalkmate, onCourseChange) {
         wrapper.appendChild(select);
         wrapper.appendChild(hideCheckbox);
         wrapper.appendChild(hideLabel);
+        wrapper.appendChild(teamLabel);
+        wrapper.appendChild(teamSelect);
         stalkmate.prepend(wrapper);
     }
 
@@ -209,6 +250,7 @@ async function generateStalkmate() {
 
         try {
             items = JSON.parse(rawData);
+            
         } catch {
             try {
                 items = Function(`"use strict"; return (${rawData})`)();
@@ -234,6 +276,39 @@ async function generateStalkmate() {
         
         uniqueItems.sort((a, b) => a.name.localeCompare(b.name));
 
+        // --- Populate team dropdown with teams found in this dataset ---
+        const teamSelEl = document.getElementById('team-select');
+        if (teamSelEl) {
+            const existingTeams = new Set(
+                [...teamSelEl.options].map(o => o.value).filter(v => v !== 'all' && v !== 'none')
+            );
+            const dataTeams = [...new Set(
+                uniqueItems.map(u => u.team).filter(t => t !== undefined && t !== null)
+            )].sort((a, b) => a - b);
+
+            dataTeams.forEach(t => {
+                const val = String(t);
+                if (!existingTeams.has(val)) {
+                    const opt = document.createElement('option');
+                    opt.value = val;
+                    opt.textContent = `Team ${t}`;
+                    const noneOpt = teamSelEl.querySelector('option[value="none"]');
+                    teamSelEl.insertBefore(opt, noneOpt);
+                }
+            });
+
+            const savedTeam = localStorage.getItem('stalkyard-team-filter') || 'all';
+            teamSelEl.value = savedTeam;
+        }
+
+        // --- Apply team filter ---
+        const activeTeam = teamSelEl ? teamSelEl.value : 'all';
+        const filteredItems = activeTeam === 'all'
+            ? uniqueItems
+            : activeTeam === 'none'
+                ? uniqueItems.filter(u => u.team === undefined || u.team === null)
+                : uniqueItems.filter(u => String(u.team) === activeTeam);
+
         // --- PHASE 1: Scaffold Skeleton and Base Component UI Styles First ---
         injectPreviewStyles();
 
@@ -258,7 +333,7 @@ async function generateStalkmate() {
         };
 
         // Construct quick navigation layout
-        for (const item of uniqueItems) {
+        for (const item of filteredItems) {
             const innerHtml = `<li><a href="#${item.username}">${item.name}</a></li>`;
             userNavUl.innerHTML += innerHtml;
         }
@@ -276,7 +351,8 @@ async function generateStalkmate() {
         const pendingSeoTasks = [];
 
         // Structural Skeleton Layout injection loop
-        for (const item of uniqueItems) {
+        for (const item of filteredItems) {
+            
             const username = item.username ? item.username.trim().replace(/\s+/g, '') : '';
             const name = item.name;
             const rawLinks = applyUsername(linkDefs, username);
@@ -295,7 +371,15 @@ async function generateStalkmate() {
 
             const userDivh2 = document.createElement('h2');
             userDivh2.id = `${username}`;
-            userDivh2.textContent = `${name} - ${username}`;
+            const formatCommit = d => new Date(d).toLocaleString("en-US", {
+                month: "short", day: "numeric", year: "numeric",
+                hour: "numeric", minute: "2-digit", hour12: true
+            });
+            const last_commit = item.last_commit ? `- Last commit: ${formatCommit(item.last_commit)}` : '';
+
+
+            userDivh2.textContent = `${name} - ${username} ${last_commit}`;
+            
             userDiv.appendChild(userDivh2);
 
             const cardsDiv = document.createElement('div');

@@ -42,6 +42,10 @@
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
     font-family: "Ubuntu", Arial, sans-serif;
     background-color: var(--body-bg-color);
     color: var(--body-text-color);
@@ -144,6 +148,8 @@ header span {
 
 /* ── Main ─────────────────────────────────────────────────── */
 main {
+    flex: 1;
+
     padding: 1rem;
     background-color: var(--main-bg-color);
 }
@@ -154,6 +160,11 @@ main a {
 
 /* ── Footer ───────────────────────────────────────────────── */
 footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
     background-color: var(--footer-bg-color);
     color: var(--footer-color);
     text-align: center;

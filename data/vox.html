@@ -259,6 +259,10 @@
         <option value="no-username">Missing Username Only</option>
       </select>
 
+      <select id="teamFilter" class="filter-select">
+        <option value="all">All Teams</option>
+      </select>
+
       <label class="checkbox-filter">
         <input type="checkbox" id="noPictureFilter">
         No picture only
@@ -284,6 +288,9 @@
         rosterData = await response.json();
         renderCards(rosterData);
         updateUsernameFilterCounts();
+        populateTeamFilter();
+        applyUrlToFilters();
+        filterData();
       } catch (error) {
         console.error(error);
         document.getElementById('rosterGrid').innerHTML = `
@@ -547,6 +554,14 @@
         const hasNoPicture = !user.avatar || user.avatar.includes('avatar-50.png');
         if (noPictureOnly && !hasNoPicture) return false;
 
+        const selectedTeam = document.getElementById('teamFilter').value;
+        if (selectedTeam !== 'all') {
+          if (selectedTeam === 'none') {
+            if (user.team !== undefined && user.team !== null) return false;
+          } else {
+            if (String(user.team) !== selectedTeam) return false;
+          }
+        }
 
         return matchesSearch && matchesRole && matchesUsernameCondition;
       });
@@ -565,17 +580,75 @@
     sel.options[2].text = `Missing Username Only (${noCount})`;
   }
 
+  // Populate teamFilter <select> with every distinct team number found in the data
+  function populateTeamFilter() {
+    const teams = [...new Set(
+      rosterData
+        .map(u => u.team)
+        .filter(t => t !== undefined && t !== null)
+    )].sort((a, b) => a - b);
+
+    const sel = document.getElementById('teamFilter');
+    while (sel.options.length > 1) sel.remove(1);
+
+    teams.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = String(t);
+      opt.textContent = `Team ${t}`;
+      sel.appendChild(opt);
+    });
+
+    const hasUnassigned = rosterData.some(u => u.team === undefined || u.team === null);
+    if (hasUnassigned) {
+      const opt = document.createElement('option');
+      opt.value = 'none';
+      opt.textContent = 'No Team';
+      sel.appendChild(opt);
+    }
+  }
+
+  // --- Permalink: write current filter state into the URL bar ---
+  function syncUrlToFilters() {
+    const params = new URLSearchParams();
+    const search = document.getElementById('searchBox').value.trim();
+    const role   = document.getElementById('roleFilter').value;
+    const uname  = document.getElementById('usernameFilter').value;
+    const team   = document.getElementById('teamFilter').value;
+    const noPic  = document.getElementById('noPictureFilter').checked;
+
+    if (search)           params.set('q',        search);
+    if (role   !== 'all') params.set('role',      role);
+    if (uname  !== 'all') params.set('username',  uname);
+    if (team   !== 'all') params.set('team',      team);
+    if (noPic)            params.set('noPic',     '1');
+
+    const qs = params.toString();
+    history.replaceState(null, '', qs ? '?' + qs : location.pathname);
+  }
+
+  // --- Permalink: restore filter state from the URL bar ---
+  function applyUrlToFilters() {
+    const params = new URLSearchParams(location.search);
+    if (params.has('q'))        document.getElementById('searchBox').value           = params.get('q');
+    if (params.has('role'))     document.getElementById('roleFilter').value          = params.get('role');
+    if (params.has('username')) document.getElementById('usernameFilter').value      = params.get('username');
+    if (params.has('team'))     document.getElementById('teamFilter').value          = params.get('team');
+    if (params.get('noPic') === '1') document.getElementById('noPictureFilter').checked = true;
+  }
+
     // Hook up event listeners to controls
-    document.getElementById('searchBox').addEventListener('input', filterData);
+    document.getElementById('searchBox').addEventListener('input', () => { filterData(); syncUrlToFilters(); });
     document.getElementById('searchBox').addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         e.target.value = "";
         filterData();
+        syncUrlToFilters();
       }
     });
-    document.getElementById('roleFilter').addEventListener('change', filterData);
-    document.getElementById('usernameFilter').addEventListener('change', filterData);
-    document.getElementById('noPictureFilter').addEventListener('change', filterData);
+    document.getElementById('roleFilter').addEventListener('change', () => { filterData(); syncUrlToFilters(); });
+    document.getElementById('usernameFilter').addEventListener('change', () => { filterData(); syncUrlToFilters(); });
+    document.getElementById('noPictureFilter').addEventListener('change', () => { filterData(); syncUrlToFilters(); });
+    document.getElementById('teamFilter').addEventListener('change', () => { filterData(); syncUrlToFilters(); });
 
     // Initialize page
     loadRoster();

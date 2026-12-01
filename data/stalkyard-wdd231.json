@@ -33,6 +33,9 @@
 
     { "link": "https://{username}.github.io/wdd231/siteplan.html", "text": "W05 Site Plan: Final Project" },
     { "link": "https://{username}.github.io/wdd231/final/siteplan.html", "text": "W05 Site Plan: Final Project" },
+    { "link": "https://{username}.github.io/wdd231/final/site-plan.html", "text": "W05 Site Plan: Final Project" },
+    { "link": "https://{username}.github.io/wdd231/finalproject/siteplan.html", "text": "W05 Site Plan: Final Project" },
+    { "link": "https://{username}.github.io/wdd231/finalproject/site-plan.html", "text": "W05 Site Plan: Final Project" },
     { "link": "https://{username}.github.io/wdd231/chamber/discover.html", "text": "W05 Assignment: Chamber Discover Page" },
 
     { "link": "https://{username}.github.io/wdd231/final/index.html", "text": "W06 Final Project" },
