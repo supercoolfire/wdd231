@@ -9,6 +9,9 @@
             "button     button";
         text-align: center;
     }
+    .discover-card figure {
+        padding: 5px;
+    }
     .discover-card figure img {
         width: 300px;
         height: 200px;
