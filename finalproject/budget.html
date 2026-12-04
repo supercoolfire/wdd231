@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <!-- Meta -->
+    <meta charset="UTF-8">
+    <meta name="author" content="Jayser Pilapil">
+    <meta name="description" content="Budget Planner — track your stock investments, see real gain and loss, and plan your next moves. Past, present, and future in one place.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Title -->
+    <title>Budget Planner | Personal Finance Dashboard</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="images/favicon.ico">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Budget Planner | Personal Finance Dashboard">
+    <meta property="og:description" content="Track investments, calculate gain/loss, and plan your exit strategy.">
+    <meta property="og:image" content="https://supercoolfire.github.io/wdd231/finalproject/images/site-logo.svg">
+    <meta property="og:url" content="https://supercoolfire.github.io/wdd231/finalproject/budget.html">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        media="print" onload="this.media='all'">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/larger.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+    <!-- Scripts -->
+    <script src="scripts/date.js" defer></script>
+    <script src="scripts/theme-toggle.js" defer></script>
+    <script src="scripts/navigation.js" defer></script>
+    <script src="scripts/rickster-egg-v2.js" defer></script>
+    <script src="scripts/budget.mjs" type="module"></script>
+
+    <script src="scripts/rate-status.mjs" type="module"></script>
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <a class="brand-link" href="index.html">
+                <img class="brand-logo" src="images/site-logo.svg" alt="Personal Finance Dashboard logo" width="24" height="24">
+                <span class="brand-name">Finance Dashboard</span>
+            </a>
+            <button id="ham-btn" class="hamburger" aria-label="Toggle navigation" aria-expanded="false"></button>
+            <nav id="nav-bar" class="navigation">
+                <ul id="navigation">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="stocks.html">Stocks</a></li>
+                    <li class="current"><a href="budget.html" aria-current="page">Budget</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>Budget Planner</h1>
+
+        <div class="rate-badges">
+            <p id="td-rate-badge" class="rate-badge" aria-live="polite"></p>
+        </div>
+
+        <!-- PAST — My Investments -->
+        <section id="past-section" class="budget-section">
+            <h2>Past — My Investments</h2>
+            <p class="section-hint">Log stocks you have purchased. The closing price on your purchase date is looked up automatically.</p>
+            <div class="section-actions">
+                <button id="add-investment-btn" class="cta-btn">+ Add Investment</button>
+                <button id="load-demo-btn" class="btn-secondary">Load Demo Data</button>
+            </div>
+            <div id="investment-list" class="investment-grid">
+                <p class="empty-state">No investments logged yet. <a href="stocks.html">Browse stocks</a> to add your first position, or click "Load Demo Data" above.</p>
+            </div>
+        </section>
+
+        <!-- PRESENT — Portfolio Snapshot -->
+        <section id="present-section" class="budget-section">
+            <h2>Present — Portfolio Snapshot</h2>
+            <p class="section-hint">Your current portfolio value vs. what you paid.</p>
+            <div id="portfolio-summary" class="portfolio-summary">
+                <div class="summary-stat">
+                    <span class="summary-label">Total Invested</span>
+                    <span id="total-invested" class="summary-value">--</span>
+                </div>
+                <div class="summary-stat">
+                    <span class="summary-label">Current Value</span>
+                    <span id="current-value" class="summary-value">--</span>
+                </div>
+                <div class="summary-stat">
+                    <span class="summary-label">Net Gain / Loss</span>
+                    <span id="net-gain-loss" class="summary-value">--</span>
+                </div>
+                <div class="summary-stat">
+                    <span class="summary-label">Return %</span>
+                    <span id="return-pct" class="summary-value">--</span>
+                </div>
+            </div>
+            <div id="positions-list" class="positions-list">
+                <!-- Per-symbol position rows populated by budget.mjs -->
+            </div>
+        </section>
+
+        <!-- FUTURE — Sell Planner -->
+        <section id="future-section" class="budget-section">
+            <h2>Future — Sell Planner</h2>
+            <p class="section-hint">Set a target sell price and planned date for each position. See your projected gain or loss.</p>
+            <div id="sell-plans-list" class="sell-plans-list">
+                <p class="empty-state">No sell plans yet. Add a position above and click "Plan Sale" to set a target.</p>
+            </div>
+        </section>
+
+        <!-- Investment modal (Add / Edit / Delete / Plan Sale) -->
+        <dialog id="investment-modal" class="investment-modal">
+            <button class="modal-close" id="inv-modal-close" aria-label="Close">&#x2715;</button>
+            <div id="investment-modal-body" class="modal-body"></div>
+        </dialog>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="social-links">
+                <a href="https://github.com/supercoolfire" aria-label="GitHub profile">
+                    <img src="images/github.svg" alt="GitHub" width="28" height="28">
+                </a>
+                <a href="https://linkedin.com" aria-label="LinkedIn profile">
+                    <img src="images/linkedin.svg" alt="LinkedIn" width="28" height="28">
+                </a>
+            </div>
+            <p>&copy;<span id="currentyear"></span> | Jayser Pilapil | Personal Finance Dashboard | WDD 231</p>
+            <p id="lastModified"></p>
+            <p><a href="#" id="video-link">Watch Demo Video</a><!-- TODO: replace # with YouTube/Loom URL --></p>
+            <p class="disclaimer">Data provided by Twelve Data and Finnhub. For educational use only — not financial advice.</p>
+            <p><a href="attributions.html">Attributions</a></p>
+        </div>
+    </footer>
+</body>
+
+</html>

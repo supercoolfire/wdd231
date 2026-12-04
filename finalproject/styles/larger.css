@@ -1,38 +1,92 @@
+﻿/* ==========================================================================
+   larger.css — Personal Finance Dashboard (responsive overrides)
+   WDD 231 Final Project | Jayser Pilapil
+   ========================================================================== */
+
 @media (min-width: 320px) {
 
-    /* ── Max width + centering ── */
-    .page, main, footer {
-        max-width: 1100px;
-        margin: 0 auto;
-        width: 100%;
-    }
+    /* ── Header: show nav inline, hide hamburger ──────── */
+    #ham-btn { display: none; }
 
-    /* ── Hide hamburger, show nav inline ── */
-    #ham-btn {
-        display: none;
+    .header-inner {
+        grid-template-columns: auto 1fr;
+        grid-template-rows: 1fr;
+        padding: 0.5rem 1rem;
+        margin-right: 40px; /* clear fixed theme-toggle button */
     }
 
     .navigation {
-        display: block;
-        grid-column: unset;
+        grid-column: 2;
+        grid-row: 1;
+        display: flex;
+        justify-content: flex-end;
+        grid-template-rows: unset;
+        background-color: transparent;
     }
 
     .navigation ul {
         display: flex;
+        list-style: none;
         gap: 0.25rem;
+        margin: 0;
+        padding: 0;
         overflow: visible;
     }
 
     .navigation a {
-        border-bottom: none;
         padding: 0.5rem 0.75rem;
+        border-bottom: none;
         border-radius: 4px;
+        font-size: 0.9rem;
+        white-space: nowrap;
     }
 
-    /* ── Header grid: logo | name | nav ── */
-    .page {
-        grid-template-columns: 24px 1fr auto;
+    /* ── Stock grid: multi-column ─────────────────────── */
+    .stock-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+
+    /* ── Controls bar: horizontal ─────────────────────── */
+    .controls-bar {
+        flex-direction: row;
+        flex-wrap: wrap;
         align-items: center;
     }
 
+    .stock-search {
+        width: auto;
+        flex: 1 1 200px;
+    }
+
+    /* ── Hero: larger text ────────────────────────────── */
+    .hero-content h2 { font-size: 2rem; }
+    .hero { padding: 3rem 2rem; }
+
+    /* ── Portfolio summary: 4-column ──────────────────── */
+    .portfolio-summary {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* ── Investment grid: 2-column ────────────────────── */
+    .investment-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+    /* ── Budget sections: side-by-side ───────────────── */
+    #present-section .positions-list,
+    #future-section .sell-plans-list {
+        flex-direction: column;
+    }
+
+    /* ── Footer: horizontal ───────────────────────────── */
+    .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        text-align: left;
+        padding: 0 1rem;
+    }
+
+    .social-links { justify-content: flex-start; }
 }

@@ -1,0 +1,58 @@
+﻿[
+  {
+    "headline": "Fed Signals Pause in Rate Hikes as Inflation Cools",
+    "source": "Reuters",
+    "url": "https://www.reuters.com",
+    "date": "2026-11-28",
+    "summary": "Federal Reserve officials indicated they may hold interest rates steady at the next meeting as recent inflation data showed continued progress toward the 2% target."
+  },
+  {
+    "headline": "NVIDIA Posts Record Data Center Revenue on AI Demand",
+    "source": "Bloomberg",
+    "url": "https://www.bloomberg.com",
+    "date": "2026-11-26",
+    "summary": "NVIDIA reported quarterly data center sales of $22.6 billion, a 112% year-over-year increase driven by surging demand for AI training chips."
+  },
+  {
+    "headline": "Apple Expands Manufacturing Footprint in India and Vietnam",
+    "source": "Wall Street Journal",
+    "url": "https://www.wsj.com",
+    "date": "2026-11-24",
+    "summary": "Apple is accelerating its supply chain diversification, shifting more iPhone and Mac production to India and Vietnam to reduce reliance on Chinese factories."
+  },
+  {
+    "headline": "Tesla Deliveries Beat Estimates for Third Consecutive Quarter",
+    "source": "CNBC",
+    "url": "https://www.cnbc.com",
+    "date": "2026-11-22",
+    "summary": "Tesla delivered 495,000 vehicles in Q3 2026, surpassing analyst estimates of 480,000, buoyed by price cuts and new Model Y variants in key markets."
+  },
+  {
+    "headline": "JPMorgan Raises S&P 500 Year-End Target to 5,800",
+    "source": "Financial Times",
+    "url": "https://www.ft.com",
+    "date": "2026-11-20",
+    "summary": "JPMorgan's equity strategy team raised their year-end S&P 500 price target, citing resilient corporate earnings and easing monetary policy expectations."
+  },
+  {
+    "headline": "Amazon Web Services Launches New AI Developer Platform",
+    "source": "TechCrunch",
+    "url": "https://techcrunch.com",
+    "date": "2026-11-18",
+    "summary": "AWS unveiled a new developer platform integrating large language models directly into cloud workflows, targeting enterprise customers building AI-native applications."
+  },
+  {
+    "headline": "Oil Prices Fall as OPEC+ Considers Increasing Production",
+    "source": "Reuters",
+    "url": "https://www.reuters.com",
+    "date": "2026-11-15",
+    "summary": "Crude oil futures dropped 3% after reports that OPEC+ members are discussing unwinding voluntary production cuts beginning in January 2027."
+  },
+  {
+    "headline": "Microsoft Azure Revenue Grows 29% Driven by AI Workloads",
+    "source": "Bloomberg",
+    "url": "https://www.bloomberg.com",
+    "date": "2026-11-12",
+    "summary": "Microsoft reported Azure cloud revenue grew 29% year-over-year, with AI services accounting for an increasing share of growth across enterprise customers."
+  }
+]

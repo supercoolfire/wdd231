@@ -1,0 +1,25 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#0d2137"/>
+      <stop offset="100%" stop-color="#0a3a5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <!-- Placeholder candlestick chart lines -->
+  <g stroke="#00c896" stroke-width="2" opacity="0.4">
+    <polyline points="80,320 160,280 240,300 320,240 400,260 480,200 560,220 640,160 720,180 800,140 880,120 960,100 1040,80 1120,60" fill="none"/>
+  </g>
+  <g stroke="#00c896" stroke-width="1" opacity="0.15">
+    <line x1="80" y1="360" x2="80" y2="40"/>
+    <line x1="240" y1="360" x2="240" y2="40"/>
+    <line x1="400" y1="360" x2="400" y2="40"/>
+    <line x1="560" y1="360" x2="560" y2="40"/>
+    <line x1="720" y1="360" x2="720" y2="40"/>
+    <line x1="880" y1="360" x2="880" y2="40"/>
+    <line x1="1040" y1="360" x2="1040" y2="40"/>
+  </g>
+  <!-- Hero text placeholder -->
+  <text x="80" y="200" font-family="Ubuntu, Arial, sans-serif" font-size="48" font-weight="700" fill="#ffffff" opacity="0.9">Personal Finance Dashboard</text>
+  <text x="80" y="250" font-family="Ubuntu, Arial, sans-serif" font-size="22" fill="#c8e6ff" opacity="0.8">Replace this image with your own hero photo</text>
+</svg>

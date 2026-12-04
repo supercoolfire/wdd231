@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <!-- Meta -->
+    <meta charset="UTF-8">
+    <meta name="author" content="Jayser Pilapil">
+    <meta name="description" content="Attributions and credits for data sources, fonts, and libraries used in Personal Finance Dashboard.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Title -->
+    <title>Attributions | Personal Finance Dashboard</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="images/favicon.ico">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Attributions | Personal Finance Dashboard">
+    <meta property="og:description" content="Credits for data sources and libraries used.">
+    <meta property="og:image" content="https://supercoolfire.github.io/wdd231/finalproject/images/site-logo.svg">
+    <meta property="og:url" content="https://supercoolfire.github.io/wdd231/finalproject/attributions.html">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        media="print" onload="this.media='all'">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/larger.css">
+
+    <!-- Scripts -->
+    <script src="scripts/date.js" defer></script>
+    <script src="scripts/theme-toggle.js" defer></script>
+    <script src="scripts/navigation.js" defer></script>
+    <script src="scripts/rate-status.mjs" type="module"></script>
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <a class="brand-link" href="index.html">
+                <img class="brand-logo" src="images/site-logo.svg" alt="Personal Finance Dashboard logo" width="24" height="24">
+                <span class="brand-name">Finance Dashboard</span>
+            </a>
+            <button id="ham-btn" class="hamburger" aria-label="Toggle navigation" aria-expanded="false"></button>
+            <nav id="nav-bar" class="navigation">
+                <ul id="navigation">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="stocks.html">Stocks</a></li>
+                    <li><a href="budget.html">Budget</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>Attributions</h1>
+
+        <section>
+            <h2>Data Sources</h2>
+            <ul>
+                <li><strong>Twelve Data</strong> — Real-time stock quotes and historical time series data. Free Basic plan (8 credits/min, 800/day). <a href="https://twelvedata.com" target="_blank" rel="noopener">twelvedata.com</a></li>
+                <li><strong>Finnhub</strong> — Real-time stock quotes and company profiles. Free tier (60 req/min). <a href="https://finnhub.io" target="_blank" rel="noopener">finnhub.io</a></li>
+            </ul>
+            <p class="disclaimer">Market data is for educational purposes only and is not financial advice. All investment decisions are the user's own responsibility.</p>
+        </section>
+
+        <section>
+            <h2>Libraries and Fonts</h2>
+            <ul>
+                <li><strong>Chart.js 4.4.3</strong> — JavaScript charting library. MIT License. <a href="https://www.chartjs.org" target="_blank" rel="noopener">chartjs.org</a></li>
+                <li><strong>Normalize.css 8.0.1</strong> — CSS reset. MIT License. <a href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" target="_blank" rel="noopener">cdnjs.cloudflare.com</a></li>
+                <li><strong>Ubuntu</strong> — Font family by Dalton Maag. Ubuntu Font Licence. <a href="https://fonts.google.com/specimen/Ubuntu" target="_blank" rel="noopener">Google Fonts</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Course</h2>
+            <p>Built for WDD 231 Web Frontend Development I at BYU-Idaho, Block 5 2026. Student: Jayser Pilapil.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="social-links">
+                <a href="https://github.com/supercoolfire" aria-label="GitHub profile">
+                    <img src="images/github.svg" alt="GitHub" width="28" height="28">
+                </a>
+                <a href="https://linkedin.com" aria-label="LinkedIn profile">
+                    <img src="images/linkedin.svg" alt="LinkedIn" width="28" height="28">
+                </a>
+            </div>
+            <p>&copy;<span id="currentyear"></span> | Jayser Pilapil | Personal Finance Dashboard | WDD 231</p>
+            <p id="lastModified"></p>
+            <p><a href="#" id="video-link">Watch Demo Video</a><!-- TODO: replace # with YouTube/Loom URL --></p>
+        </div>
+    </footer>
+</body>
+
+</html>

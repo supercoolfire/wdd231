@@ -1,19 +1,24 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
 
 <head>
     <!-- Meta -->
     <meta charset="UTF-8">
     <meta name="author" content="Jayser Pilapil">
-    <meta name="description" content="WDD 231 Web Frontend Development I — Jayser Pilapil boilerplate page template for course exercises.">
-    <meta name="keywords" content="Jayser Pilapil, BYU-Idaho, WDD 231, Web Frontend Development I, boilerplate">
+    <meta name="description" content="Personal Finance Dashboard — live stock quotes, market overview, and investment planning. Powered by Twelve Data and Finnhub.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Title -->
-    <title>Boilerplate | WDD 231 – Web Frontend Development I – Jayser Pilapil</title>
+    <title>Home | Personal Finance Dashboard</title>
 
     <!-- Favicon -->
     <link rel="icon" href="images/favicon.ico">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Home | Personal Finance Dashboard">
+    <meta property="og:description" content="Live stock quotes, market overview, and investment planning.">
+    <meta property="og:image" content="https://supercoolfire.github.io/wdd231/finalproject/images/site-logo.svg">
+    <meta property="og:url" content="https://supercoolfire.github.io/wdd231/finalproject/">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,52 +32,130 @@
     <!-- CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
     <link rel="stylesheet" href="styles/small.css">
-    <link rel="stylesheet" href="styles/larger.css" media="(min-width: 640px)">
-    <link rel="stylesheet" href="styles/modal-click-origin.css">
+    <link rel="stylesheet" href="styles/larger.css">
 
-    <!-- Data preloads -->
-    <link rel="preload" href="data/nav.json" as="fetch" crossorigin>
+    <!-- Chart.js (required by modal.mjs for the 90-day price chart) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 
     <!-- Scripts -->
-    <script src="scripts/hydrate-v6.js" data-file="data/nav.json" defer></script>
     <script src="scripts/date.js" defer></script>
     <script src="scripts/theme-toggle.js" defer></script>
     <script src="scripts/navigation.js" defer></script>
-    <script src="scripts/modal-click-origin.js" defer></script>
     <script src="scripts/rickster-egg-v2.js" defer></script>
-    <script src="scripts/boilerplate.js" defer></script>
+    <script src="scripts/home.mjs" type="module"></script>
+    <script src="scripts/modal-click-origin-v2.js" defer></script>
+
+    <script src="scripts/rate-status.mjs" type="module"></script>
 </head>
 
 <body>
     <header>
-        <div class="page">
-            <a href="index.html"><img src="images/site-logo.svg" alt="site" width="24" height="24"></a>
-            <span>Jayser Pilapil</span>
+        <div class="header-inner">
+            <a class="brand-link" href="index.html">
+                <img class="brand-logo modal-click-origin" src="images/site-logo.svg" alt="Personal Finance Dashboard logo" width="24" height="24">
+                <span class="brand-name">Finance Dashboard</span>
+            </a>
             <button id="ham-btn" class="hamburger" aria-label="Toggle navigation" aria-expanded="false"></button>
             <nav id="nav-bar" class="navigation">
-                <ul>
-                    <li class="loading-dots"><a href="index.html" aria-current="page">Loading menu...</a></li>
+                <ul id="navigation">
+                    <li class="current"><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="stocks.html">Stocks</a></li>
+                    <li><a href="budget.html">Budget</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main>
-        <div class="loading-dots light">Loading main</div>
-        <div class="loading-dots dark">Loading dark main</div>
+        <h1>Market Overview</h1>
 
-        <div class="foo bar light">Good morning! It's time to sleep, click that dark mode button</div>  
-        <div class="foo bar dark">Good evening! It's time to wake up, click that light mode button</div>
+        <!-- Hero + CTA -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Track the Market.<br>Plan Your Portfolio.</h2>
+                <p>Live stock quotes, investment tracking, and budget planning — all in your browser.</p>
+                <a href="stocks.html" class="cta-btn">Browse Stocks</a>
+            </div>
+        </section>
 
+        <!-- Rate limit info -->
+        <div class="rate-badges">
+            <p id="td-rate-badge" class="rate-badge" aria-live="polite"></p>
+        </div>
+        <div class="home-grid">
+            <!-- Featured Stocks -->
+            <section class="featured-stocks">
+                <h2>Featured Stocks</h2>
+                <p class="section-hint">6 randomly selected stocks — refreshes on each page load.</p>
+                <div id="featured-cards" class="stock-grid">
+                    <p class="loading-msg loading-dots">Loading quotes</p>
+                </div>
+            </section>
+
+            <!-- Market News -->
+            <section class="market-news">
+                <h2>Market News</h2>
+                <ul id="news-list" class="news-list">
+                    <li class="loading-msg loading-dots">Loading news</li>
+                </ul>
+            </section>
+
+            <!-- Newsletter Form -->
+            <section class="newsletter">
+                <h2>Stay Updated</h2>
+                <form action="thankyou.html" method="get" id="newsletter-form" novalidate>
+                    <label for="sub-name">
+                        Name
+                        <input type="text" id="sub-name" name="name" autocomplete="name"
+                            required aria-required="true" placeholder="Your name">
+                    </label>
+                    <label for="sub-email">
+                        Email
+                        <input type="email" id="sub-email" name="email" autocomplete="email"
+                            required aria-required="true" placeholder="your@email.com">
+                    </label>
+                    <fieldset>
+                        <legend>Interests</legend>
+                        <label><input type="checkbox" name="interests" value="stocks"> Stocks</label>
+                        <label><input type="checkbox" name="interests" value="crypto"> Crypto</label>
+                        <label><input type="checkbox" name="interests" value="budgeting"> Budgeting</label>
+                        <label><input type="checkbox" name="interests" value="news"> Market News</label>
+                    </fieldset>
+                    <button type="submit" class="cta-btn">Subscribe</button>
+                </form>
+            </section>
+        </div>
+        <!-- Stock detail modal -->
+        <dialog id="stock-modal" class="stock-modal">
+            <button class="modal-close" id="modal-close" aria-label="Close">&#x2715;</button>
+            <div id="modal-body" class="modal-body"></div>
+        </dialog>
+
+        <!-- Investment modal -->
+        <dialog id="investment-modal" class="investment-modal">
+            <button class="modal-close" id="inv-modal-close" aria-label="Close">&#x2715;</button>
+            <div id="investment-modal-body" class="modal-body"></div>
+        </dialog>
     </main>
 
     <footer>
-        <p>
-            &copy;<span id="currentyear"></span> | Jayser Pilapil | United State of Calamity
-        </p>
-        <p id="lastModified"></p>
-        <p><a href="siteplan.html">Site plan</a></p>
+        <div class="footer-inner">
+            <div class="social-links">
+                <a href="https://github.com/supercoolfire" aria-label="GitHub profile">
+                    <img src="images/github.svg" alt="GitHub" width="28" height="28">
+                </a>
+                <a href="https://linkedin.com" aria-label="LinkedIn profile">
+                    <img src="images/linkedin.svg" alt="LinkedIn" width="28" height="28">
+                </a>
+            </div>
+            <p>&copy;<span id="currentyear"></span> | Jayser Pilapil | Personal Finance Dashboard | WDD 231</p>
+            <p id="lastModified"></p>
+            <p><a href="#" id="video-link">Watch Demo Video</a><!-- TODO: replace # with YouTube/Loom URL --></p>
+            <p class="disclaimer">Data provided by Twelve Data and Finnhub. For educational use only — not financial advice.</p>
+            <p><a href="siteplan.html">Site Plan</a> | <a href="attributions.html">Attributions</a></p>
+        </div>
     </footer>
 </body>
 
 </html>
+
