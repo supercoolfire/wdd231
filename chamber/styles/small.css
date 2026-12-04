@@ -802,9 +802,9 @@ button:hover {
 /* ----------------------------------------------------------- */
 footer {
     text-align: center;
-    padding: 0;
     margin: 0;
     color: var(--body-text-color);
+    padding: 1rem;
 }
 footer .footer-page p {
     margin: 0;
