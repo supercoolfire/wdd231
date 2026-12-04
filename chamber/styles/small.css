@@ -89,7 +89,7 @@ header {
     display: grid;
     grid-template-columns: 24px auto 44px;
     padding: 5px 55px 5px 10px;
-    align-items: end;
+    align-items: center;
     border-bottom: solid 1px var(--page-border-bottom);
     column-gap: 8px;
     background-color: var(--header-page-background-color);
