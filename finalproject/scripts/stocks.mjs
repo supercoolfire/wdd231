@@ -118,7 +118,7 @@ const buildCard = (s) => {
     const q       = s.quote;
     const dir     = q ? dirClass(q.changeAmount)        : 'flat';
     const price   = q ? formatPrice(q.currentPrice)     : '<span class="loading-dots">Loading</span>';
-    const chg     = q ? formatChange(q.changeAmountp)   : '—';
+    const chg     = q ? formatChange(q.changePercent)   : '-';
     const watched = inWatchlist(s.symbol);
 
     return `
@@ -159,12 +159,12 @@ const buildRow = (s) => {
 
     return `
         <tr data-symbol="${s.symbol}">
-            <td><strong>${s.symbol}</strong></td>
-            <td>${s.name}</td>
-            <td>${s.sector}</td>
-            <td class="${dir}">${q ? formatPrice(q.currentPrice) : '<span class="loading-dots">...</span>'}</td>
-            <td class="${dir}">${q ? formatChange(q.changeAmountp) : '—'}</td>
-            <td>${s.exchange}</td>
+            <td data-label="Ticker"><strong>${s.symbol}</strong></td>
+            <td data-label="Company">${s.name}</td>
+            <td data-label="Sector">${s.sector}</td>
+            <td data-label="Price" class="${dir}">${q ? formatPrice(q.currentPrice) : '<span class="loading-dots">...</span>'}</td>
+            <td data-label="Change" class="${dir}">${q ? formatChange(q.changePercent) : '-'}</td>
+            <td data-label="Exchange">${s.exchange}</td>
             <td class="table-actions">
                 <button class="action-button button-details" data-symbol="${s.symbol}">Details</button>
                 <button class="action-button button-track"   data-symbol="${s.symbol}" data-price="${q ? q.currentPrice : 0}">Track</button>
@@ -181,7 +181,7 @@ const buildRow = (s) => {
  */
 const renderAll = () => {
     const cards  = document.querySelector('#stock-cards');
-    const tbody  = document.querySelector('#stock-tbody');
+    const tableWrap = document.querySelector('#stock-table-wrap');
     const filtered = getFiltered();
 
     if (cards) {
@@ -200,6 +200,8 @@ const renderAll = () => {
             btn.addEventListener('click', () => toggleWatchlist(btn))
         );
     }
+
+    const tbody = tableWrap ? tableWrap.querySelector('tbody') : null;
 
     if (tbody) {
         tbody.innerHTML = filtered.length

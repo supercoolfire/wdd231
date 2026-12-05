@@ -1,18 +1,21 @@
-﻿/* ==========================================================================
-   larger.css — Personal Finance Dashboard (responsive overrides)
+/* ==========================================================================
+   larger.css -- Personal Finance Dashboard (responsive overrides)
    WDD 231 Final Project | Jayser Pilapil
+
+   ONE breakpoint: 64rem (1024px) -- matches the chamber pattern exactly.
+   Media query values use rem only, no px.
    ========================================================================== */
 
-@media (min-width: 320px) {
+@media (min-width: 64rem) {
 
-    /* ── Header: show nav inline, hide hamburger ──────── */
+    /* Header: hide hamburger, show inline nav */
     #ham-btn { display: none; }
 
     .header-inner {
         grid-template-columns: auto 1fr;
         grid-template-rows: 1fr;
         padding: 0.5rem 1rem;
-        margin-right: 40px; /* clear fixed theme-toggle button */
+        margin-right: 2.5rem;
     }
 
     .navigation {
@@ -21,7 +24,7 @@
         display: flex;
         justify-content: flex-end;
         grid-template-rows: unset;
-        background-color: transparent;
+        background-color: var(--header-bg-color);
     }
 
     .navigation ul {
@@ -41,44 +44,34 @@
         white-space: nowrap;
     }
 
-    /* ── Stock grid: multi-column ─────────────────────── */
+    /* Stock grid: multi-column */
     .stock-grid {
         grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     }
 
-    /* ── Controls bar: horizontal ─────────────────────── */
-    .controls-bar {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-    }
+    /* Menu bar: horizontal layout */
+    .menu { justify-content: flex-start; }
 
     .stock-search {
         width: auto;
         flex: 1 1 200px;
     }
 
-    /* ── Hero: larger text ────────────────────────────── */
+    /* Hero: larger text */
     .hero-content h2 { font-size: 2rem; }
     .hero { padding: 3rem 2rem; }
 
-    /* ── Portfolio summary: 4-column ──────────────────── */
+    /* Portfolio summary: 4-column */
     .portfolio-summary {
         grid-template-columns: repeat(4, 1fr);
     }
 
-    /* ── Investment grid: 2-column ────────────────────── */
+    /* Investment grid: 2-column */
     .investment-grid {
         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     }
 
-    /* ── Budget sections: side-by-side ───────────────── */
-    #present-section .positions-list,
-    #future-section .sell-plans-list {
-        flex-direction: column;
-    }
-
-    /* ── Footer: horizontal ───────────────────────────── */
+    /* Footer: horizontal */
     .footer-inner {
         flex-direction: row;
         justify-content: space-between;
