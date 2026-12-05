@@ -196,7 +196,7 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
 }
 .cta-btn:hover { opacity: 0.88; text-decoration: none; color: var(--secondary-text); }
 
-.btn-secondary {
+.button-secondary {
     display: inline-block;
     padding: 0.5rem 1.2rem;
     background-color: var(--accent2-bg);
@@ -210,7 +210,7 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
     cursor: pointer;
     transition: opacity 0.2s ease;
 }
-.btn-secondary:hover { opacity: 0.85; }
+.button-secondary:hover { opacity: 0.85; }
 
 /* ----------------------------------------------------------- */
 /*                        S T O C K S                          */
