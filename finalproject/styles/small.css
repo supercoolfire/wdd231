@@ -8,6 +8,10 @@
    Primary #0d2137 | Secondary #00c896 | Accent1 #c0392b | Accent2 #f0f4f8
    Contrast: white on primary 16.28:1 ✅ | #0d2137 on secondary 7.52:1 ✅ | white on accent1 5.44:1 ✅ */
 :root, [data-theme="light"] {
+  --toggle-btn-bg:     #333333;
+  --toggle-text-color: #f0f0f0;
+  --body-text-color:   #333333;
+
     --primary-bg:     #0d2137;
     --secondary-bg:   #00c896;
     --accent1-bg:     #A10B0B;
@@ -16,6 +20,8 @@
     --secondary-text: #0d2137;
     --accent1-text:   #ffffff;
     --accent2-text:   #0d2137;
+    --price-up:       #007a4d;
+    --price-down-text: #dd0a0a;
     --nav-hover:      rgba(255, 255, 255, 0.15);
     --backdrop:       rgba(13, 33, 55, 0.72);
     --shadow-dark:    rgba(0, 0, 0, 0.18);
@@ -26,14 +32,20 @@
    --accent2-bg = page bg (Apple System Background #000000).
    --primary-bg = card/surface bg (Apple Secondary Background #1c1c1e). */
 [data-theme="dark"] {
+  --toggle-btn-bg:     #e0e0e0;
+  --toggle-text-color: #333333;
+  --body-text-color:   #f0f0f0;
+
     --primary-bg:     #1c1c1e;
     --secondary-bg:   #30d158;
-    --accent1-bg:     #A10B0B;
-    --accent2-bg:     #000000;
+    --accent1-bg:     #A60B0B;
+    --accent2-bg:     #212121;
     --primary-text:   #ffffff;
     --secondary-text: #000000;
     --accent1-text:   #ffffff;
     --accent2-text:   #ffffff;
+    --price-up:       #008664;
+    --price-down-text: #FF0C0C;
     --nav-hover:      rgba(255, 255, 255, 0.1);
     --backdrop:       rgba(0, 0, 0, 0.8);
     --shadow-dark:    rgba(255, 255, 255, 0.08);
@@ -66,81 +78,94 @@ main a { text-decoration: underline; }
 main .cta-btn { text-decoration: none; }
 
 h1 { font-size: 1.8rem; margin: 1rem 0 1.25rem; }
-h2 { font-size: 1.25rem; margin: 0 0 0.75rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--primary-bg); }
+h2 { font-size: 1.25rem; margin: 0 0 0.75rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--primary-text); }
 h3 { font-size: 1rem; margin: 0 0 0.4rem; }
 
 /* ── Header ────────────────────────────────────────────── */
 header {
-    background-color: var(--primary-bg);
-    color: var(--primary-text);
-    position: sticky;
-    top: 0;
-    z-index: 50;
+    background-color: var(--primary-text);
 }
-
-.header-inner {
+.page {
     display: grid;
-    grid-template-columns: 1fr 44px;
-    grid-template-rows: auto auto;
+    grid-template-columns: 24px auto 44px;
+    padding: 5px 55px 5px 10px;
     align-items: center;
-    padding: 0.5rem 3.5rem 0.5rem 1rem;
-    column-gap: 0.5rem;
+    border-bottom: solid 1px var(--secondary-bg);
+    column-gap: 8px;
+    background-color: var(--primary-bg);
 }
-
-.brand-link {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    text-decoration: none;
+header img {
+    display: block;
+    width: 24px;
+    height: auto;
+    padding-bottom: 5px;
+}
+header span {
+    font-size: 1.2rem;
     color: var(--primary-text);
-    grid-column: 1;
-    grid-row: 1;
 }
-.brand-link:hover { opacity: 0.9; text-decoration: none; color: var(--primary-text); }
-.brand-logo { width: 24px; height: 24px; flex-shrink: 0; }
-.brand-name { font-size: 1rem; font-weight: 700; white-space: nowrap; }
-
-/* ── Hamburger ─────────────────────────────────────────── */
-#ham-btn {
-    grid-column: 2;
-    grid-row: 1;
-    width: 44px;
-    height: 44px;
+main a {
+    color: var(--navigation-a-color);
+    text-decoration: underline;
+}
+/* **************** HAMBURGER *****************/
+.hamburger {
     background: none;
     border: none;
+    color: var(--accent1-text);
     cursor: pointer;
-    color: var(--primary-text);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.6rem;
+    transition: background-color 0.2s ease;
 }
-#ham-btn::after { content: "\2630"; }
-#ham-btn.show::after { content: "\00D7"; font-family: Verdana, sans-serif; }
+.hamburger::after {
+    content: "\2630";
+    font-size: 2rem;
+}
+.hamburger.show::after {
+    content: "\00D7";
+    font-size: 2rem;
+}
 
-/* ── Navigation ────────────────────────────────────────── */
+/* **************** NAVIGATION *****************/
 .navigation {
-    grid-column: 1 / -1;
-    grid-row: 2;
     display: grid;
     grid-template-rows: 0fr;
     transition: grid-template-rows 0.3s ease;
-    background-color: var(--primary-bg);
+    grid-column: 1 / -1;
+    margin: 0;
 }
-.navigation.show { grid-template-rows: 1fr; }
-.navigation ul { list-style: none; margin: 0; padding: 0; overflow: hidden; }
+.navigation.show {
+    grid-template-rows: 1fr;
+}
+.navigation ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
 .navigation a {
     display: block;
-    padding: 0.75rem 1rem;
-    color: var(--primary-text);
+    padding: 0.8rem 10px;
+    color: var(--accent1-text);
     text-decoration: none;
-    transition: background-color 0.2s ease;
+    border-bottom: solid 1px var(--secondary-bg);
 }
-.navigation a:hover { background-color: var(--nav-hover); text-decoration: none; }
-.navigation li.current a,
-.navigation li a[aria-current="page"] {
-    background-color: var(--secondary-bg);
-    color: var(--secondary-text);
+.navigation li.current {
+    color: var(--accent1-bg);
+    background-color: var(--accent1-bg);
+}
+.navigation li:hover,
+.navigation a:hover {
+    background-color: var(--accent2-text);
+    color: var(--accent2-bg);
+
+}   
+
+h1 {
+    margin-left: 10px;
+    color: var(--site-name-color);
+}
+h2 {
+    color: var(--body-text-color);
 }
 
 /* ── Main ──────────────────────────────────────────────── */
@@ -164,7 +189,7 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
     line-height: 1.3;
 }
 .hero-content p {
-    color: var(--accent2-bg);
+    color: var(--primary-text);
     margin: 0 0 1.25rem;
     font-size: 1rem;
 }
@@ -190,7 +215,8 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
     display: inline-block;
     padding: 0.5rem 1.2rem;
     background-color: var(--accent2-bg);
-    color: var(--primary-bg);
+    color: var(--accent2-text);
+    box-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
     border: 1px solid var(--primary-bg);
     border-radius: 6px;
     font-family: inherit;
@@ -299,7 +325,7 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
 
 .stock-card {
     background-color: var(--accent2-bg);
-    border: 1px solid var(--primary-bg);
+    border: 1px solid var(--toggle-btn-bg);
     border-radius: 10px;
     padding: 1rem 1.1rem;
     box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
@@ -318,13 +344,13 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
 
 .card-header { display: flex; justify-content: space-between; align-items: flex-start; }
 .card-symbol { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.03em; }
-.card-exchange { font-size: 0.72rem; color: var(--primary-bg); font-weight: 600; text-transform: uppercase; }
+.card-exchange { font-size: 0.72rem; color: var(--accent2-text); font-weight: 600; text-transform: uppercase; }
 .card-name { font-size: 0.88rem; color: var(--accent2-text); margin: 0; }
 .card-desc { font-size: 0.8rem; color: var(--accent2-text); margin: 0; line-height: 1.4; }
 
 .card-price { font-size: 1.4rem; font-weight: 700; margin: 0; }
-.card-price.up   { color: var(--primary-bg); }
-.card-price.down { color: var(--accent1-bg); }
+.card-price.up   { color: var(--price-up); }
+.card-price.down { color: var(--price-down-text); }
 .card-price.flat { color: var(--accent2-text); }
 
 .card-change {
@@ -338,7 +364,7 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
 .card-change.down { background-color: var(--accent1-bg);   color: var(--accent1-text); }
 .card-change.flat { background-color: var(--primary-bg);   color: var(--primary-text); }
 
-.card-sector { font-size: 0.75rem; color: var(--primary-bg); }
+.card-sector { font-size: 0.75rem; color: var(--accent2-text); }
 
 .card-stats {
     display: grid;
@@ -369,7 +395,7 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
 
 .button-watchlist {
     background-color: transparent;
-    color: var(--primary-bg);
+    color: var(--accent2-text);
     border: 1px solid var(--primary-bg);
 }
 .button-watchlist.saved {
@@ -698,7 +724,7 @@ footer {
     padding: 1.25rem 1rem;
     text-align: center;
 }
-.footer-inner { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.footer-page { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
 footer p { margin: 0; font-size: 0.82rem; }
 footer a { color: var(--primary-text); }
 footer a:hover { color: var(--accent2-bg); }

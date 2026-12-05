@@ -1,47 +1,30 @@
-/* ==========================================================================
-   larger.css -- Personal Finance Dashboard (responsive overrides)
-   WDD 231 Final Project | Jayser Pilapil
-
-   ONE breakpoint: 64rem (1024px) -- matches the chamber pattern exactly.
-   Media query values use rem only, no px.
-   ========================================================================== */
-
-@media (min-width: 64rem) {
-
-    /* Header: hide hamburger, show inline nav */
-    #ham-btn { display: none; }
-
-    .header-inner {
-        grid-template-columns: auto 1fr;
-        grid-template-rows: 1fr;
-        padding: 0.5rem 1rem;
-        margin-right: 2.5rem;
+@media only screen and (min-width: 64rem) {
+    .page, main, nav, .footer-page {
+        max-width: 1200px;
+        margin: 0 auto;
     }
-
+    /* **************** HEADER *****************/
+    .page {
+        grid-template-columns: 24px auto auto;
+    }
+    .hamburger {
+        display: none;
+    }
     .navigation {
-        grid-column: 2;
-        grid-row: 1;
-        display: flex;
-        justify-content: flex-end;
-        grid-template-rows: unset;
-        background-color: var(--header-bg-color);
+        display: block;
+        border-bottom: solid 1px #eee;
+        grid-column: auto;
+        justify-self: end;
     }
-
     .navigation ul {
         display: flex;
-        list-style: none;
-        gap: 0.25rem;
-        margin: 0;
-        padding: 0;
-        overflow: visible;
     }
-
+    .navigation ul li {
+        padding: 5px;
+    }
     .navigation a {
-        padding: 0.5rem 0.75rem;
-        border-bottom: none;
-        border-radius: 4px;
-        font-size: 0.9rem;
-        white-space: nowrap;
+        border: none;
+        padding: 5px;
     }
 
 
@@ -55,12 +38,9 @@
 
 
     /* Footer: horizontal */
-    .footer-inner {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: flex-start;
-        flex-wrap: wrap;
-        text-align: left;
+    .footer-page {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
         padding: 0 1rem;
     }
 
