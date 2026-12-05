@@ -69,13 +69,13 @@
 
         <!-- Controls: Grid/List + search together (chamber .menu pattern) -->
         <div class="menu">
-            <button id="grid-btn" class="toggle-btn" aria-pressed="true">Grid</button>
-            <button id="list-btn" class="toggle-btn" aria-pressed="false">List</button>
-            <span class="stock-search-wrap">
+            <button id="grid" aria-pressed="true">Grid</button>
+            <button id="list" aria-pressed="false">List</button>
+            <div class="member-search-wrap">
                 <label class="visually-hidden" for="stock-search">Search stocks</label>
                 <input type="search" id="stock-search" class="stock-search"
                     placeholder="Search by name or ticker..." autocomplete="off">
-            </span>
+            </div>
         </div>
         <!-- Sector filters below menu -->
         <div id="sector-filters" class="filter-buttons">

@@ -258,9 +258,21 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
 }
 .refresh-btn:hover { opacity: 0.85; }
 
-/* ── Controls bar ──────────────────────────────────────── */
-.controls-bar { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
+/* ----------------------------------------------------------- */
+/*                        S T O C K S                          */
+/* ----------------------------------------------------------- */
 
+/* **************** MENU (grid/list buttons) *****************/
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem auto;
+    justify-content: center;
+}
+
+/* **************** SEARCH *****************/
 .stock-search {
     width: 100%;
     padding: 0.5rem 0.9rem;
@@ -275,9 +287,11 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
 .stock-search:focus { outline: none; border-color: var(--secondary-bg); box-shadow: 0 0 0 2px var(--shadow-dark); }
 .stock-search::placeholder { color: var(--accent2-text); }
 
+/* **************** FILTER BUTTONS *****************/
 .filter-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
-.filter-btn, .filter-button {
+.filter-btn, .filter-button,
+#grid, #list {
     padding: 0.35rem 0.85rem;
     background-color: var(--primary-bg);
     color: var(--primary-text);
@@ -289,31 +303,11 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
     font-weight: 600;
     transition: opacity 0.2s ease;
 }
-.filter-btn:hover, .filter-button:hover { opacity: 0.85; }
+.filter-btn:hover, .filter-button:hover,
+#grid:hover, #list:hover { opacity: 0.85; }
 .filter-btn.active, .filter-button.active,
-.filter-btn[aria-pressed="true"], .filter-button[aria-pressed="true"] {
-    background-color: var(--secondary-bg);
-    color: var(--secondary-text);
-    outline: 2px solid var(--secondary-bg);
-    outline-offset: 2px;
-}
-
-.view-toggle { display: flex; gap: 0.4rem; }
-
-.toggle-btn {
-    padding: 0.35rem 0.85rem;
-    background-color: var(--primary-bg);
-    color: var(--primary-text);
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 0.82rem;
-    font-weight: 600;
-    transition: opacity 0.2s ease;
-}
-.toggle-btn:hover { opacity: 0.85; }
-.toggle-btn[aria-pressed="true"] {
+.filter-btn[aria-pressed="true"], .filter-button[aria-pressed="true"],
+#grid[aria-pressed="true"], #list[aria-pressed="true"] {
     background-color: var(--secondary-bg);
     color: var(--secondary-text);
     outline: 2px solid var(--secondary-bg);

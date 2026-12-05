@@ -245,8 +245,8 @@ const updateCount = () => {
  * Wire grid/table toggle buttons.
  */
 const initToggle = () => {
-    const gridBtn      = document.querySelector('#grid-btn');
-    const listBtn     = document.querySelector('#list-btn');
+    const gridBtn      = document.querySelector('#grid');
+    const listBtn     = document.querySelector('#list');
     const container    = document.querySelector('#stock-container');
     if (!gridBtn || !listBtn || !container) return;
 
