@@ -875,9 +875,6 @@ footer a:hover { color: #ffffff; }
     border: 0;
 }
 
-/* ── Section hint ──────────────────────────────────────── */
-.section-hint { font-size: 0.88rem; color: var(--muted-text-color); margin: 0 0 1rem; }
-
 /* ── Modal chart (90-day Chart.js line chart) ──────────── */
 .modal-chart-wrap {
     margin: 1rem 0 0.75rem;

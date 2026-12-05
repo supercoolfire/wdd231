@@ -26,8 +26,8 @@
     <link rel="preload" as="style"
         href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap">
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
-        media="print" onload="this.media='all'">
+    href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap">
+
 
     <!-- CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
@@ -36,7 +36,7 @@
     <link rel="stylesheet" href="styles/larger.css">
 
     <!-- Chart.js (required by modal.mjs for the 90-day price chart) -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
 
     <!-- Scripts -->
     <script src="scripts/date.js" defer></script>
@@ -53,7 +53,7 @@
     <header>
         <div class="header-inner">
             <a class="brand-link" href="index.html">
-                <img class="brand-logo modal-click-origin" src="images/site-logo.svg" alt="Personal Finance Dashboard logo" width="24" height="24">
+                <img class="brand-logo modal-click-origin" src="images/site-logo.svg" alt="" width="24" height="24">
                 <span class="brand-name">Finance Dashboard</span>
             </a>
             <button id="ham-btn" class="hamburger" aria-label="Toggle navigation" aria-expanded="false"></button>
@@ -155,10 +155,10 @@
         <div class="footer-inner">
             <div class="social-links">
                 <a href="https://github.com/supercoolfire" aria-label="GitHub profile">
-                    <img src="images/github.svg" alt="GitHub" width="28" height="28">
+                    <img src="images/github.svg" alt="" width="28" height="28">
                 </a>
                 <a href="https://linkedin.com" aria-label="LinkedIn profile">
-                    <img src="images/linkedin.svg" alt="LinkedIn" width="28" height="28">
+                    <img src="images/linkedin.svg" alt="" width="28" height="28">
                 </a>
             </div>
             <p>&copy;<span id="currentyear"></span> | Jayser Pilapil | Personal Finance Dashboard | WDD 231</p>
