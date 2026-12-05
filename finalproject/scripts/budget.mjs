@@ -24,6 +24,7 @@
 
 import { fetchQuotes, fetchCandles, formatPrice, formatChange, getPriceOnDate,
          getCandleMinDate, getCandleMaxDate, dirClass } from './api-twelvedata.mjs';
+import { stocks as tickerSymbols } from '../data/ticker-symbols.mjs';
 
 const STORAGE_KEY = 'pfd-investments';
 
@@ -36,15 +37,8 @@ const saveInvestments = (list) => localStorage.setItem(STORAGE_KEY, JSON.stringi
 /** Generate a simple unique id. */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
-/** Load tickers for the select dropdown. */
-let tickersCache = null;
-const getTickers = async () => {
-    if (tickersCache) return tickersCache;
-    const res = await fetch('data/tickers.json');
-    if (!res.ok) throw new Error('Could not load tickers.json');
-    tickersCache = await res.json();
-    return tickersCache;
-};
+/** Load tickers for the select dropdown — synchronous, from static ES module. */
+const getTickers = () => tickerSymbols;
 
 /* ============================================================
    Investment Modal (Add / Edit / Delete / Plan Sale)
@@ -82,9 +76,9 @@ export const openInvestmentModal = async (symbol, currentPrice, mode, existingEn
         return;
     }
 
-    // Add or Edit — load tickers for select
+    // Add or Edit — load tickers from static module
     try {
-        const tickers = await getTickers();
+        const tickers = getTickers();
         body.innerHTML = renderInvForm(symbol, currentPrice, mode, existingEntry, tickers);
         modal.showModal();
         wireInvForm(tickers);

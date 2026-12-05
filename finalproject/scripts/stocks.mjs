@@ -2,13 +2,13 @@
  * stocks.mjs — Personal Finance Dashboard: Stocks browse page
  * Author: Jayser Pilapil
  * Date: 2026-12-04
- * Description: Renders all 23 stocks from tickers.json (W06 15+ items requirement),
+ * Description: Renders all 23 stocks from ticker-symbols.mjs (W06 15+ items requirement),
  *              fetches live quotes via Twelve Data (batch), provides grid/table toggle,
  *              live search, sector filter, watchlist star, and opens the stock detail modal.
  * Version: 1.0
  *
  * Features:
- * - 23 stocks from tickers.json — static render first (instant), live prices fill in
+ * - 23 stocks from ticker-symbols.mjs — static render first (instant), live prices fill in
  * - Grid / List toggle with aria-pressed
  * - Live search + sector filter composing together
  * - Watchlist star (localStorage)
@@ -23,6 +23,7 @@ import { fetchQuotesHarmony, clearQuoteCache, formatPrice, formatChange, dirClas
 import { inWatchlist, addToWatchlist, removeFromWatchlist } from './watchlist.mjs';
 import { openStockModal, initStockModal } from './modal.mjs';
 import { openInvestmentModal, initInvestmentModal } from './budget.mjs';
+import { stocks as tickerSymbols } from '../data/ticker-symbols.mjs';
 
 let allStocks    = [];
 let activeFilter = 'All';
@@ -30,28 +31,24 @@ let searchQuery  = '';
 let activeView   = 'grid';
 
 /**
- * Load tickers, render static cards immediately, then fill in live prices.
+ * Load stocks from the static data module, render cards immediately,
+ * then fill in live prices from the API.
  */
 const loadStocks = async () => {
     const container = document.querySelector('#stock-cards');
-    const tbody     = document.querySelector('#stock-tbody');
     if (!container) return;
 
+    // Seed allStocks from the static ES module — no fetch(), no async wait
+    allStocks = tickerSymbols.map(t => ({ ...t, quote: null }));
+
+    // Render immediately with static data (names, sectors, exchange all available)
+    renderFilterButtons();
+    renderAll();
+    updateCount();
+
+    // Fetch live quotes — TD primary, per-symbol Finnhub fallback via orchestrator
     try {
-        const res = await fetch('data/tickers.json');
-        if (!res.ok) throw new Error(`tickers.json: ${res.status}`);
-        const tickers = await res.json();
-
-        // Seed allStocks with static data — quotes start as placeholder
-        allStocks = tickers.map(t => ({ ...t, quote: null }));
-
-        // Render immediately (no API wait)
-        renderFilterButtons();
-        renderAll();
-        updateCount();
-
-        // Fetch live quotes — TD primary, per-symbol Finnhub fallback via orchestrator
-        const symbols  = tickers.map(t => t.symbol);
+        const symbols  = tickerSymbols.map(t => t.symbol);
         const quoteMap = await fetchQuotesHarmony(symbols);
 
         allStocks = allStocks.map(s => ({ ...s, quote: quoteMap[s.symbol] || null }));
@@ -59,10 +56,9 @@ const loadStocks = async () => {
         updateCount();
 
     } catch (error) {
-        // tickers.json fetch failed — show error in rate badge, keep static cards
         const badge = document.querySelector('#td-rate-badge');
         if (badge) {
-            badge.textContent = `Error loading stocks: ${error.message}`;
+            badge.textContent = `Error loading quotes: ${error.message}`;
             badge.className = 'rate-badge rate-limit-warning';
         }
         console.error('loadStocks error:', error);

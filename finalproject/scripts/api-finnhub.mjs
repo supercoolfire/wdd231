@@ -81,6 +81,9 @@ const apiFetch = async (url, useCache = false) => {
         }
         const responseData = await httpResponse.json();
 
+        // console.log('api-finhub fetch');
+        // console.log(responseData);
+
         if (useCache) {
             sessionStorage.setItem(url, JSON.stringify({ data: responseData, timestamp: Date.now() }));
         }

@@ -2,7 +2,7 @@
  * home.mjs — Personal Finance Dashboard: Home page
  * Author: Jayser Pilapil
  * Date: 2026-12-04
- * Description: Randomly selects 6 stocks from tickers.json (Fisher-Yates shuffle),
+ * Description: Randomly selects 6 stocks from ticker-symbols.mjs (Fisher-Yates shuffle),
  *              fetches live quotes via Twelve Data, renders featured stock cards,
  *              renders static news from news.json, and wires the stock detail modal.
  * Version: 1.0
@@ -23,6 +23,7 @@ import { fetchProfile } from './api-finnhub.mjs';
 import { inWatchlist, addToWatchlist, removeFromWatchlist } from './watchlist.mjs';
 import { openStockModal, initStockModal } from './modal.mjs';
 import { openInvestmentModal, initInvestmentModal } from './budget.mjs';
+import { stocks as tickerSymbols } from '../data/ticker-symbols.mjs';
 
 /** Fisher-Yates shuffle — returns a new array in random order. */
 const shuffle = (arr) => {
@@ -64,18 +65,14 @@ const buildCard = (ticker, quote) => {
 };
 
 /**
- * Fetch tickers.json, shuffle, pick 6, fetch live quotes, render cards.
+ * Shuffle ticker-symbols.mjs data, pick 6, fetch live quotes, render cards.
  */
 const loadFeatured = async () => {
     const container = document.querySelector('#featured-cards');
     if (!container) return;
 
     try {
-        const res = await fetch('data/tickers.json');
-        if (!res.ok) throw new Error(`tickers.json: ${res.status}`);
-        const tickers = await res.json();
-
-        const featured = shuffle(tickers).slice(0, 6);
+        const featured = shuffle(tickerSymbols).slice(0, 6);
         const symbols  = featured.map(t => t.symbol);
 
         // Render placeholders immediately
