@@ -16,8 +16,19 @@
     }
 
     /* Hero: larger text at tablet width */
+    .hero { 
+        position: relative;
+        padding: 3rem 2rem; 
+    }
+    @media (min-width: 822px) { 
+    .hero-content {
+        position: absolute;
+        left: 84px;
+        bottom: 117px;
+    }
+        
+    }
     .hero-content h2 { font-size: 2rem; }
-    .hero { padding: 3rem 2rem; }
 
     /* Investment grid: 2-column at tablet width */
     .investment-grid {

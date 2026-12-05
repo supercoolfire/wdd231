@@ -18,6 +18,7 @@
  */
 
 import { fetchQuotesHarmony, formatPrice, formatChange, dirClass } from './api.mjs';
+import Carousel from './carousel.js';
 import { fetchProfile } from './api-finnhub.mjs';
 import { inWatchlist, addToWatchlist, removeFromWatchlist } from './watchlist.mjs';
 import { openStockModal, initStockModal } from './modal.mjs';
@@ -159,6 +160,13 @@ const loadNews = async () => {
 /**
  * Initialisation
  */
+// Hero image carousel — stalkyard pattern (JS-injected CSS, JSON-driven)
+new Carousel({
+    target: '#carousel',
+    images: './images/heroes',
+    dataSource: 'data/heroes.json'
+});
+
 loadFeatured();
 loadNews();
 initStockModal();
