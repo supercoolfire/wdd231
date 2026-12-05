@@ -629,7 +629,24 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
 #newsletter-form legend { font-size: 0.85rem; font-weight: 600; padding: 0 0.4rem; }
 #newsletter-form fieldset label { display: flex; flex-direction: row; align-items: center; gap: 0.5rem; font-weight: 400; margin-bottom: 0.4rem; }
 
-/* ── Budget page sections ──────────────────────────────── */
+/* ----------------------------------------------------------- */
+/*                        B U D G E T                          */
+/* ----------------------------------------------------------- */
+
+/* **************** VISIT BANNER *****************/
+.visit-banner {
+    margin: 0.75rem 0 1rem;
+    padding: 0.6rem 1rem;
+    background-color: var(--accent2-bg);
+    border: 1px solid var(--primary-bg);
+    border-radius: 8px;
+    color: var(--accent2-text);
+    font-style: italic;
+    text-align: center;
+    min-height: 1.5em;
+}
+
+/* **************** BUDGET PAGE SECTIONS *****************/
 .budget-section { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--primary-bg); }
 .budget-section:last-of-type { border-bottom: none; }
 
