@@ -20,7 +20,7 @@
     --secondary-text: #0d2137;
     --accent1-text:   #ffffff;
     --accent2-text:   #0d2137;
-    --price-up:       #007a4d;
+    --price-up:       #005e46;
     --price-down-text: #dd0a0a;
     --nav-hover:      rgba(255, 255, 255, 0.15);
     --backdrop:       rgba(13, 33, 55, 0.72);
@@ -44,8 +44,8 @@
     --secondary-text: #000000;
     --accent1-text:   #ffffff;
     --accent2-text:   #ffffff;
-    --price-up:       #008664;
-    --price-down-text: #FF0C0C;
+    --price-up:       #00c392;
+    --price-down-text: #ff8a8a;
     --nav-hover:      rgba(255, 255, 255, 0.1);
     --backdrop:       rgba(0, 0, 0, 0.8);
     --shadow-dark:    rgba(255, 255, 255, 0.08);
@@ -682,8 +682,8 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
 
 .inv-card-value  { font-size: 1.1rem; font-weight: 700; margin: 0.25rem 0; }
 .inv-card-gain   { font-size: 0.9rem; font-weight: 700; }
-.inv-card-gain.up   { color: var(--primary-bg); }
-.inv-card-gain.down { color: var(--accent1-bg); }
+.inv-card-gain.up   { color: var(--price-up); }
+.inv-card-gain.down { color: var(--price-down-text); }
 
 .inv-card-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem; }
 
@@ -702,8 +702,8 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
 }
 .summary-label { font-size: 0.75rem; color: var(--accent2-text); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
 .summary-value { font-size: 1.3rem; font-weight: 700; }
-.summary-value.up   { color: var(--primary-bg); }
-.summary-value.down { color: var(--accent1-bg); }
+.summary-value.up   { color: var(--price-up); }
+.summary-value.down { color: var(--price-down-text); }
 
 /* Per-symbol positions list */
 .positions-list, .sell-plans-list { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
@@ -722,8 +722,8 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
 }
 .position-symbol  { font-weight: 700; min-width: 60px; }
 .position-gain    { font-weight: 700; }
-.position-gain.up   { color: var(--secondary-bg); }
-.position-gain.down { color: var(--accent1-bg); }
+.position-gain.up   { color: var(--price-up); }
+.position-gain.down { color: var(--price-down-text); }
 
 /* ── Thank-you page ─────────────────────────────────────── */
 .thankyou-card {

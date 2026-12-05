@@ -85,7 +85,7 @@ export default class Carousel {
                     <source media="(max-width: 500px)" srcset="${basePath}-small.webp" width="500" height="281">
                     <source media="(max-width: 1000px)" srcset="${basePath}-medium.webp" width="1000" height="563">
                     <source media="(min-width: 1001px)" srcset="${basePath}-large.webp" width="1500" height="844">
-                    <img src="${basePath}-large.webp" alt="Carousel Image" loading="lazy" width="1500" height="844">
+                    <img src="${basePath}-large.webp" alt="" loading="lazy" width="1500" height="844">
                 </picture>
             `;
             track.appendChild(slide);
