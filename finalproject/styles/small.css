@@ -227,7 +227,11 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
 }
 .btn-secondary:hover { opacity: 0.85; }
 
-/* ── Rate limit badges ─────────────────────────────────── */
+/* ----------------------------------------------------------- */
+/*                        S T O C K S                          */
+/* ----------------------------------------------------------- */
+
+/* **************** RATE LIMIT BADGES *****************/
 .rate-badges {
     display: flex;
     flex-wrap: wrap;
@@ -243,6 +247,7 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
 .rate-badge { margin: 0; color: var(--accent2-text); font-size: 0.8rem; }
 .rate-badge.rate-limit-warning { color: var(--accent1-bg); font-weight: 700; }
 
+/* **************** REFRESH BUTTON *****************/
 .refresh-btn {
     padding: 0.3rem 0.8rem;
     background-color: var(--primary-bg);
@@ -258,10 +263,6 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
 }
 .refresh-btn:hover { opacity: 0.85; }
 
-/* ----------------------------------------------------------- */
-/*                        S T O C K S                          */
-/* ----------------------------------------------------------- */
-
 /* **************** MENU (grid/list buttons) *****************/
 .menu {
     display: flex;
@@ -270,6 +271,15 @@ main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem;
     gap: 0.5rem;
     margin: 1rem auto;
     justify-content: center;
+}
+
+/* **************** CATEGORY CONTROLS (sector filters) *****************/
+.category-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.25rem;
 }
 
 /* **************** SEARCH *****************/
