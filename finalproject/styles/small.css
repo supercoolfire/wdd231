@@ -74,7 +74,6 @@ body {
 
 a { color: var(--primary-bg); text-decoration: none; }
 a:hover { color: var(--primary-bg); text-decoration: underline; }
-main a { text-decoration: underline; }
 main .cta-btn { text-decoration: none; }
 
 h1 { font-size: 1.8rem; margin: 1rem 0 1.25rem; }
@@ -82,9 +81,6 @@ h2 { font-size: 1.25rem; margin: 0 0 0.75rem; padding-bottom: 0.4rem; border-bot
 h3 { font-size: 1rem; margin: 0 0 0.4rem; }
 
 /* ── Header ────────────────────────────────────────────── */
-header {
-    background-color: var(--primary-text);
-}
 .page {
     display: grid;
     grid-template-columns: 24px auto 44px;
@@ -103,10 +99,6 @@ header img {
 header span {
     font-size: 1.2rem;
     color: var(--primary-text);
-}
-main a {
-    color: var(--navigation-a-color);
-    text-decoration: underline;
 }
 /* **************** HAMBURGER *****************/
 .hamburger {
@@ -160,13 +152,6 @@ main a {
 
 }   
 
-h1 {
-    margin-left: 10px;
-    color: var(--site-name-color);
-}
-h2 {
-    color: var(--body-text-color);
-}
 
 /* ── Main ──────────────────────────────────────────────── */
 main { flex: 1; background-color: var(--accent2-bg); padding: 1.25rem 1rem 2rem; }
