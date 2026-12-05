@@ -44,32 +44,15 @@
         white-space: nowrap;
     }
 
-    /* Stock grid: multi-column */
-    .stock-grid {
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    }
 
-    /* Menu bar: horizontal layout */
-    .menu { justify-content: flex-start; }
 
-    .stock-search {
-        width: auto;
-        flex: 1 1 200px;
-    }
 
-    /* Hero: larger text */
-    .hero-content h2 { font-size: 2rem; }
-    .hero { padding: 3rem 2rem; }
 
     /* Portfolio summary: 4-column */
     .portfolio-summary {
         grid-template-columns: repeat(4, 1fr);
     }
 
-    /* Investment grid: 2-column */
-    .investment-grid {
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    }
 
     /* Footer: horizontal */
     .footer-inner {

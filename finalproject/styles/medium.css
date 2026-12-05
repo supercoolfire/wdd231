@@ -1,0 +1,27 @@
+@media only screen and (min-width: 40.0625rem) {
+
+    /* Stock grid: multi-column at tablet width */
+    .stock-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+
+    /* Controls bar: horizontal at tablet width */
+    .menu {
+        justify-content: flex-start;
+    }
+
+    .stock-search {
+        width: auto;
+        flex: 1 1 200px;
+    }
+
+    /* Hero: larger text at tablet width */
+    .hero-content h2 { font-size: 2rem; }
+    .hero { padding: 3rem 2rem; }
+
+    /* Investment grid: 2-column at tablet width */
+    .investment-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+} /* end media query */
