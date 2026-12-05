@@ -68,17 +68,19 @@
     <main>
         <h1>Browse Stocks</h1>
 
-        <div class="controls-bar">
-            <label class="visually-hidden" for="stock-search">Search stocks</label>
-            <input type="search" id="stock-search" class="stock-search"
-                placeholder="Search by name or ticker..." autocomplete="off">
-            <div id="sector-filters" class="filter-buttons">
-                <!-- Populated by stocks.mjs -->
-            </div>
-            <div class="view-toggle">
-                <button id="grid-btn" class="toggle-btn" aria-pressed="true">Grid</button>
-                <button id="list-btn" class="toggle-btn" aria-pressed="false">List</button>
-            </div>
+        <!-- Controls: Grid/List + search together (chamber .menu pattern) -->
+        <div class="menu">
+            <button id="grid-btn" class="toggle-btn" aria-pressed="true">Grid</button>
+            <button id="list-btn" class="toggle-btn" aria-pressed="false">List</button>
+            <span class="stock-search-wrap">
+                <label class="visually-hidden" for="stock-search">Search stocks</label>
+                <input type="search" id="stock-search" class="stock-search"
+                    placeholder="Search by name or ticker..." autocomplete="off">
+            </span>
+        </div>
+        <!-- Sector filters below menu -->
+        <div id="sector-filters" class="filter-buttons">
+            <!-- Populated by stocks.mjs -->
         </div>
 
         <div class="rate-badges">
@@ -95,12 +97,12 @@
                 <table id="stock-table" class="stock-table">
                     <thead>
                         <tr>
-                            <th scope="col" data-col="symbol">Ticker</th>
-                            <th scope="col" data-col="name">Company</th>
-                            <th scope="col" data-col="sector">Sector</th>
-                            <th scope="col" data-col="price">Price</th>
-                            <th scope="col" data-col="change">Change</th>
-                            <th scope="col" data-col="exchange">Exchange</th>
+                            <th scope="col">Ticker</th>
+                            <th scope="col">Company</th>
+                            <th scope="col">Sector</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Change</th>
+                            <th scope="col">Exchange</th>
                             <th scope="col">Actions</th>
                         </tr>
                     </thead>
