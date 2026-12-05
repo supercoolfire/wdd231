@@ -32,6 +32,7 @@
     <!-- CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
     <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/medium.css">
     <link rel="stylesheet" href="styles/larger.css">
 
     <!-- Chart.js (required by modal.mjs for the 90-day price chart) -->
@@ -71,6 +72,18 @@
 
         <!-- Hero + CTA -->
         <section class="hero">
+            <!-- Hero carousel (stalkyard pattern — carousel.js + data/heroes.json).
+                 Static her0 default below is the hydration fallback: the audit tool
+                 and no-JS clients see a real, optimized, alt-attributed hero image;
+                 carousel.js replaces it with the full carousel on load. -->
+            <div id="carousel">
+                <picture>
+                    <source media="(max-width: 500px)" srcset="images/heroes/her0-small.webp" width="600" height="315">
+                    <source media="(max-width: 1000px)" srcset="images/heroes/her0-medium.webp" width="1000" height="525">
+                    <source media="(min-width: 1001px)" srcset="images/heroes/her0-large.webp" width="1500" height="787">
+                    <img src="images/heroes/her0-large.webp" alt="Financial markets trading hero image" width="1500" height="787">
+                </picture>
+            </div>
             <div class="hero-content">
                 <h2>Track the Market.<br>Plan Your Portfolio.</h2>
                 <p>Live stock quotes, investment tracking, and budget planning — all in your browser.</p>
