@@ -26,6 +26,20 @@
     --backdrop:       rgba(13, 33, 55, 0.72);
     --shadow-dark:    rgba(0, 0, 0, 0.18);
     --shadow-light:   rgba(255, 255, 255, 0.85);
+
+    --form-bg:                #f0f4f8;
+    --form-border:            #0d2137;
+    --form-border-focus:      #00c896;
+    --form-text:              #0d2137;
+    --form-placeholder:       rgba(0, 0, 0, 0.3);
+    --form-input-bg:          #ffffff;
+    --form-required:          #d70000;
+    --form-required-complied: #20208F;
+    --form-filled-bg:         #20208F;
+    --form-filled-color:      #f0f4f8;
+    --form-submit-bg:         #00c896;
+    --form-submit-text:       #0d2137;
+    --form-submit-hover:      #0adfa9;
 }
 
 /* Dark: Apple HIG system colors (iOS 15-18).
@@ -50,6 +64,20 @@
     --backdrop:       rgba(0, 0, 0, 0.8);
     --shadow-dark:    rgba(255, 255, 255, 0.08);
     --shadow-light:   #000000;
+
+    --form-bg:                #1c1c1e;
+    --form-border:            #30d158;
+    --form-border-focus:      #30d158;
+    --form-text:              #ffffff;
+    --form-placeholder:       rgba(200, 200, 200, 0.3);
+    --form-input-bg:          #2c2c2e;
+    --form-required:          #ff6b6b;
+    --form-required-complied: #64D2FF;
+    --form-filled-bg:         #64D2FF;
+    --form-filled-color:      #000000;
+    --form-submit-bg:         #30d158;
+    --form-submit-text:       #000000;
+    --form-submit-hover:      rgb(45, 233, 92);
 }
 
 
@@ -192,8 +220,8 @@ main {
 .cta-btn {
     display: inline-block;
     padding: 0.6rem 1.5rem;
-    background-color: var(--secondary-bg);
-    color: var(--secondary-text);
+    background-color: var(--form-submit-bg);
+    color: var(--form-submit-text);
     border: none;
     border-radius: 6px;
     font-family: inherit;
@@ -201,10 +229,10 @@ main {
     font-weight: 700;
     cursor: pointer;
     text-decoration: none;
-    transition: opacity 0.2s ease;
 }
-.cta-btn:hover { opacity: 0.88; text-decoration: none; color: var(--secondary-text); }
-
+.cta-btn:hover {
+    background-color: var(--form-submit-hover);
+}
 .button-secondary {
     display: inline-block;
     padding: 0.5rem 1.2rem;
@@ -602,29 +630,186 @@ main {
 .news-meta { font-size: 0.75rem; color: var(--accent2-text); margin: 0.2rem 0 0; }
 .news-summary { font-size: 0.85rem; margin: 0.35rem 0 0; }
 
-/* ── Newsletter form ───────────────────────────────────── */
-.newsletter {
-    margin-top: 2rem;
-    padding: 1.5rem;
-    background-color: var(--accent2-bg);
-    border: 1px solid var(--primary-bg);
+/* ----------------------------------------------------------- */
+/*                     NEWSLETTER FORM                         */
+/* ----------------------------------------------------------- */
+#newsletter-form {
+input, label {
+    display: block;
+    padding: 5px;
+    margin: 0px;
+    color: var(--form-text);
+}
+input, select, textarea {
+    margin: 0;
+}
+    input[type=text],
+    .phone-number-box:has(input[type=tel]),
+    input[type=email]{
+    width: 100%;
     border-radius: 10px;
-    box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
-}
-#newsletter-form label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.9rem; }
-#newsletter-form input[type="text"], #newsletter-form input[type="email"] {
-    padding: 0.45rem 0.75rem;
-    border: 1px solid var(--primary-bg);
-    border-radius: 5px;
+    padding: 0.9rem 0.75rem;
+    background-color: var(--form-bg);
+    border: 1px solid var(--form-border);
     font-family: inherit;
-    font-size: 0.9rem;
-    background-color: var(--accent2-bg);
-    color: var(--accent2-text);
+    font-size: 1rem;
+    color: var(--form-text);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-#newsletter-form input:focus { outline: none; border-color: var(--secondary-bg); }
-#newsletter-form fieldset { border: 1px solid var(--primary-bg); border-radius: 5px; padding: 0.75rem; margin-bottom: 1rem; }
-#newsletter-form legend { font-size: 0.85rem; font-weight: 600; padding: 0 0.4rem; }
-#newsletter-form fieldset label { display: flex; flex-direction: row; align-items: center; gap: 0.5rem; font-weight: 400; margin-bottom: 0.4rem; }
+input[type="tel"]:not(:placeholder-shown):invalid {
+    background-color: var(--form-required-complied);
+}
+input:focus,
+.phone-number-box:has(input:focus) {
+    outline: none;
+    border-color: var(--form-border-focus);
+    box-shadow: 0 0 0 2px var(--form-border);
+}
+input:required, 
+.phone-number-box:has(input:required) { 
+    border-left: 10px solid var(--form-required); 
+}
+input:required:valid, 
+.phone-number-box:has(input:required:valid) { 
+    border-left: 5px solid var(--form-required-complied); 
+}
+input:not(:placeholder-shown),
+.phone-number-box:has(input:not(:placeholder-shown)),
+.phone-number-box:has(input:not(:placeholder-shown)) > .phone-number-label,
+textarea:not(:placeholder-shown) {
+    background-color: var(--form-required-complied);
+    color: var(--form-bg);
+}
+
+input::placeholder {
+    color: var(--form-placeholder);
+    opacity: 1;
+}
+
+/* -- Phone field: Code box + Phone number box -- */
+.phone-field {
+    display: flex;
+    gap: 0.75rem;
+    align-items: stretch;
+}
+.phone-code-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid var(--form-border);
+    border-radius: 10px;
+    background-color: var(--form-bg);
+    padding: 0.4rem 0.6rem 0.3rem;
+    flex-shrink: 0;
+    min-width: 90px;
+    cursor: pointer;
+}
+.phone-code-label {
+    font-size: 0.7rem;
+    color: var(--form-text);
+    margin: 0 0 0.2rem;
+}
+.phone-code-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.phone-code-inner img {
+    width: 28px;
+    height: auto;
+    display: block;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+.phone-code-inner span {
+    font-size: 1rem;
+    color: var(--form-text);
+    font-weight: 500;
+}
+/* Invisible select overlays the entire code box ? parent selector beats generic form rules */
+.phone-code-box select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 10px;
+    background: none;
+    box-shadow: none;
+    cursor: pointer;
+}
+.phone-number-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* border: 1px solid var(--card-border); */
+    border-radius: 10px;
+    /* background-color: var(--card-background-color); */
+    padding: 0.4rem 0.75rem 0.3rem;
+}
+.phone-number-label {
+    font-size: 0.7rem;
+    color: var(--form-text);
+    margin: 0 0 0.2rem;
+}
+.phone-number-box input[type="tel"] {
+    border: none;
+    background: none;
+    padding: 0;
+    width: 100%;
+    font-size: 1rem;
+    /* color: var(--card-color); */
+    border-radius: 0;
+    box-shadow: none;
+}
+.phone-number-box input[type="tel"]:focus {
+    outline: none;
+    box-shadow: none;
+    border: none;
+}
+
+input[type="submit"],
+button {
+    padding: 0.5rem 1rem;
+    font-weight: 700;
+    border-radius: 10px;
+    color: var(--form-submit-text);
+    background-color: var(--form-submit-bg);
+    cursor: pointer;
+}
+
+fieldset {
+    border: 1px solid var(--form-border);
+    border-radius: 5px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+}
+legend {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0 0.4rem;
+    color: var(--form-text);
+}
+fieldset label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+}
+
+input[type="submit"]:hover,
+button:hover {
+    background-color: var(--form-submit-hover);
+}
+}
+
 
 /* ----------------------------------------------------------- */
 /*                        B U D G E T                          */

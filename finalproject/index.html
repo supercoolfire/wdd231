@@ -47,6 +47,7 @@
     <script src="scripts/modal-click-origin-v2.js" defer></script>
 
     <script src="scripts/rate-status.mjs" type="module"></script>
+    <script src="scripts/newsletter.mjs" type="module"></script>
 </head>
 
 <body>
@@ -85,7 +86,7 @@
             <div class="hero-content">
                 <h2>Track the Market.<br>Plan Your Portfolio.</h2>
                 <p>Live stock quotes, investment tracking, and budget planning — all in your browser.</p>
-                <a href="stocks.html" class="cta-btn">Browse Stocks</a>
+                <button href="stocks.html" class="cta-btn">Browse Stocks</button>
             </div>
         </section>
 
@@ -115,16 +116,68 @@
             <section class="newsletter">
                 <h2>Stay Updated</h2>
                 <form action="thankyou.html" method="get" id="newsletter-form" novalidate>
-                    <label for="sub-name">
-                        Name
-                        <input type="text" id="sub-name" name="name" autocomplete="name"
-                            required aria-required="true" placeholder="Your name">
+
+                    <label>
+                        First Name *
+                        <input type="text" name="firstName" id="nl-first-name"
+                            required
+                            title="Enter your first name"
+                            placeholder="Oompa"
+                            autocomplete="given-name">
                     </label>
-                    <label for="sub-email">
-                        Email
-                        <input type="email" id="sub-email" name="email" autocomplete="email"
-                            required aria-required="true" placeholder="your@email.com">
+
+                    <label>
+                        Last Name *
+                        <input type="text" name="lastName" id="nl-last-name"
+                            required
+                            title="Enter your last name"
+                            placeholder="Loompa"
+                            autocomplete="family-name">
                     </label>
+
+                    <label>
+                        Email Address *
+                        <input type="email" name="email" id="nl-email"
+                            required
+                            title="Enter a valid email address"
+                            placeholder="oompa.loompa@example-chocolate.com"
+                            autocomplete="email">
+                    </label>
+
+                    <!-- Phone: label + div as siblings (div inside label is invalid HTML) -->
+                    <label class="field-label">Phone Number *</label>
+                    <div class="phone-field">
+                        <div class="phone-code-box">
+                            <span class="phone-code-label">Code</span>
+                            <div class="phone-code-inner">
+                                <img id="country-flag"
+                                    src="images/flag-placeholder.webp"
+                                    alt="Country flag"
+                                    width="28"
+                                    height="14"
+                                    aria-hidden="true">
+                                <span id="dial-code-display" class="loading-dots"></span>
+                            </div>
+                            <label for="country-code" class="visually-hidden">Country dial code</label>
+                            <select id="country-code"
+                                name="countryCode"
+                                aria-label="Country dial code"
+                                title="Select your country dial code">
+                                <option value="">Loading…</option>
+                            </select>
+                        </div>
+                        <div class="phone-number-box">
+                            <span class="phone-number-label">Phone number</span>
+                            <label for="phone" class="visually-hidden">Phone number</label>
+                            <input type="tel" name="phone" id="phone"
+                                required
+                                title="Enter your mobile phone number"
+                                autocomplete="tel"
+                                placeholder="555 555 5555"
+                                pattern="\d{3} \d{3} \d{4}">
+                        </div>
+                    </div>
+
                     <fieldset>
                         <legend>Interests</legend>
                         <label><input type="checkbox" name="interests" value="stocks"> Stocks</label>
@@ -132,7 +185,11 @@
                         <label><input type="checkbox" name="interests" value="budgeting"> Budgeting</label>
                         <label><input type="checkbox" name="interests" value="news"> Market News</label>
                     </fieldset>
-                    <button type="submit" class="cta-btn">Subscribe</button>
+
+                    <input type="hidden" name="timestamp" id="nl-timestamp">
+
+                    <input type="submit" value="Subscribe" class="form-submit">
+
                 </form>
             </section>
         </div>
