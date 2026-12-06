@@ -20,7 +20,7 @@
  */
 
 const RATE_WINDOW_MS = 60 * 1000;  // Both APIs reset every 60 seconds
-const TD_MAX_CALLS   = 8;
+const TD_MAX_CALLS   = 6;
 const FH_MAX_CALLS   = 60;
 
 const TD_CALLS_KEY   = 'pfd-td-calls';
@@ -74,7 +74,7 @@ const buildStatusRow = (label, callCount, maxCalls, secsLeft) => {
     const statusClass    = isLimitHit ? 'rate-status-row limit-hit' : (isWarning ? 'rate-status-row warning' : 'rate-status-row');
     const countDisplay   = isLimitHit
         ? `Rate limit hit — resets in ${secsLeft}s`
-        : `${callCount}/${maxCalls} calls this minute — ${remaining} remaining`;
+        : `${callCount}/${maxCalls} calls this minute -- ${remaining} remaining`;
 
     return `<span class="${statusClass}" data-api="${label.toLowerCase().replace(' ','-')}">
         <strong>${label}:</strong> ${countDisplay}

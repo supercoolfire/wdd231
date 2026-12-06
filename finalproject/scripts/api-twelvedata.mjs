@@ -27,7 +27,7 @@ import { recordRateLimitHit } from './api.mjs';
 const TWELVEDATA_API_KEY   = 'ddc10ba2cc084255bb75ed79ec212501';
 const TWELVEDATA_BASE_URL  = 'https://api.twelvedata.com';
 const QUOTE_CACHE_TTL_MS   = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
-const BATCH_SIZE           = 8;                    // Twelve Data free tier: 8 req/min
+const BATCH_SIZE           = 3;                    // Twelve Data free tier: 8 req/min
 
 const TD_CALLS_STORAGE_KEY = 'pfd-td-calls';
 
@@ -47,28 +47,36 @@ const readTdCallState = () => {
     return stored;
 };
 
-/**
- * Track one outgoing Twelve Data call.
- * Writes updated count + window start to localStorage so the status bar
- * on any page can read the current state without making additional API calls.
- */
-const trackCall = () => {
-    const state = readTdCallState();
-    state.count++;
-    localStorage.setItem(TD_CALLS_STORAGE_KEY, JSON.stringify(state));
-};
-
 const updateRateBadge = () => {};  // Legacy no-op — rate-status.mjs handles display
 
 /**
  * Core fetch wrapper — async/await + try/catch + response.ok check.
  * Returns null on failure so fetchQuotes can collect partial results across batches
  * without throwing away symbols that were already fetched successfully.
+ * Checks the call count BEFORE sending — if the limit is already reached, records
+ * the cooldown and returns null immediately so no 429 is ever sent to TD.
  * @param {string} url
  * @returns {Promise<object|null>}
  */
 const apiFetch = async (url) => {
-    trackCall();
+    // Claim a slot atomically — increment first, then check.
+    // Reading then separately incrementing is a race condition when multiple
+    // batch calls are in-flight simultaneously: both pass the check at count=7
+    // before either has written count=8, and both fire requests, causing a 429.
+    // Incrementing first means each concurrent call claims its own slot and the
+    // first call that pushes count above BATCH_SIZE blocks itself without sending.
+    const state = readTdCallState();
+    state.count++;
+    localStorage.setItem(TD_CALLS_STORAGE_KEY, JSON.stringify(state));
+
+    // console.log(`api-twelvedata state.count: ${state.count}`);
+
+    if (state.count >= BATCH_SIZE) {
+        recordRateLimitHit('td');
+        // console.warn('Twelve Data: call limit reached — request blocked, Finnhub will fill gap');
+        return null;
+    }
+
     try {
         const httpResponse = await fetch(url);
         if (!httpResponse.ok) {

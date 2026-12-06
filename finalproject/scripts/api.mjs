@@ -55,7 +55,12 @@ const FH_RATE_LIMIT_HIT_KEY = 'pfd-fh-rate-limit-hit';
  * @param {'td'|'fh'} apiSource
  */
 export const recordRateLimitHit = (apiSource) => {
-    const storageKey = apiSource === 'td' ? TD_RATE_LIMIT_HIT_KEY : FH_RATE_LIMIT_HIT_KEY;
+    let storageKey;
+    if (apiSource === 'td') {
+        storageKey = TD_RATE_LIMIT_HIT_KEY;
+    } else {
+        storageKey = FH_RATE_LIMIT_HIT_KEY;
+    }
     localStorage.setItem(storageKey, Date.now().toString());
 };
 
@@ -66,19 +71,33 @@ export const recordRateLimitHit = (apiSource) => {
  * @returns {number} ms remaining, 0 if window expired
  */
 export const getMsUntilReset = (apiSource) => {
-    const storageKey = apiSource === 'td' ? TD_RATE_LIMIT_HIT_KEY : FH_RATE_LIMIT_HIT_KEY;
-    const hitTime = parseInt(localStorage.getItem(storageKey) || '0', 10);
+    let storageKey;
+    if (apiSource === 'td') {
+        storageKey = TD_RATE_LIMIT_HIT_KEY;
+    } else {
+        storageKey = FH_RATE_LIMIT_HIT_KEY;
+    }
+    const hitTime   = parseInt(localStorage.getItem(storageKey) || '0', 10);
     if (!hitTime) return 0;
     const elapsed   = Date.now() - hitTime;
     const remaining = RATE_LIMIT_WINDOW_MS - elapsed;
-    return remaining > 0 ? remaining : 0;
+    let result;
+    if (remaining > 0) {
+        result = remaining;
+    } else {
+        result = 0;
+    }
+    return result;
 };
 
 /**
  * Returns true if both APIs are currently in a rate-limit cooldown.
  */
-export const bothApisOnCooldown = () =>
-    getMsUntilReset('td') > 0 && getMsUntilReset('fh') > 0;
+export const bothApisOnCooldown = () => {
+    const tdOnCooldown = getMsUntilReset('td') > 0;
+    const fhOnCooldown = getMsUntilReset('fh') > 0;
+    return tdOnCooldown && fhOnCooldown;
+};
 
 /**
  * Returns milliseconds until the FIRST API becomes available again.
@@ -90,16 +109,27 @@ export const getMsUntilFirstApiAvailable = () => {
     if (tdMs === 0 || fhMs === 0) return 0; // at least one is already available
     return Math.min(tdMs, fhMs);
 };
-const quoteCacheKey = (symbol) => `td-quote-${symbol}`;
+const quoteCacheKey = (symbol) => {
+    return `td-quote-${symbol}`;
+};
 
 /**
  * Read a quote from the shared localStorage cache.
  * Returns the cached quote object if valid, or null if missing/expired.
  */
 const readFromCache = (symbol) => {
-    const cachedItem = JSON.parse(localStorage.getItem(quoteCacheKey(symbol)) || 'null');
-    const isValid = cachedItem && (Date.now() - cachedItem.timestamp) < SHARED_CACHE_TTL_MS;
-    return isValid ? cachedItem.quote : null;
+    const cacheKey   = quoteCacheKey(symbol);
+    const rawStored  = localStorage.getItem(cacheKey) || 'null';
+    const cachedItem = JSON.parse(rawStored);
+    const age        = cachedItem ? Date.now() - cachedItem.timestamp : Infinity;
+    const isValid    = cachedItem !== null && age < SHARED_CACHE_TTL_MS;
+    let result;
+    if (isValid) {
+        result = cachedItem.quote;
+    } else {
+        result = null;
+    }
+    return result;
 };
 
 /**
@@ -120,11 +150,22 @@ const writeToCache = (symbol, normalisedQuote) => {
  * @param {boolean} [isWarning=false]
  */
 const updateStatusBadge = (apiSource, message, isWarning = false) => {
-    const badgeId = apiSource === 'td' ? '#td-rate-badge' : '#finnhub-rate-badge';
+    let badgeId;
+    if (apiSource === 'td') {
+        badgeId = '#td-rate-badge';
+    } else {
+        badgeId = '#finnhub-rate-badge';
+    }
     const badgeEl = document.querySelector(badgeId);
     if (!badgeEl) return;
     badgeEl.textContent = message;
-    badgeEl.className = 'rate-badge' + (isWarning ? ' rate-limit-warning' : '');
+    let badgeClass;
+    if (isWarning) {
+        badgeClass = 'rate-badge rate-limit-warning';
+    } else {
+        badgeClass = 'rate-badge';
+    }
+    badgeEl.className = badgeClass;
 };
 
 /**
@@ -189,14 +230,21 @@ export const fetchQuotesHarmony = async (symbols) => {
 
     if (!symbolsNeedingTD.length) return quoteMap; // all from cache — zero API calls
 
-    // Step 2 — Twelve Data batch fetch (partial results on failure, never throws)
-    const tdQuoteMap         = await tdFetchQuotes(symbolsNeedingTD);
-    const tdSuccessCount     = Object.keys(tdQuoteMap).length;
+    // Step 2 — Twelve Data batch fetch (skip entirely if rate limit window is still active)
+    let tdQuoteMap = {};
 
-    if (tdSuccessCount > 0) {
-        updateStatusBadge('td', `Twelve Data: loaded ${tdSuccessCount}/${symbolsNeedingTD.length} symbols`);
+    if (getMsUntilReset('td') > 0) {
+        // TD cooldown is active — bypass it completely, no request will be sent
+        updateStatusBadge('td', `Twelve Data: rate limited — delegating to Finnhub`, true);
     } else {
-        updateStatusBadge('td', `Twelve Data: no data returned — Finnhub filling all gaps`, true);
+        tdQuoteMap = await tdFetchQuotes(symbolsNeedingTD);
+        const tdSuccessCount = Object.keys(tdQuoteMap).length;
+
+        if (tdSuccessCount > 0) {
+            updateStatusBadge('td', `Twelve Data: loaded ${tdSuccessCount}/${symbolsNeedingTD.length} symbols`);
+        } else {
+            updateStatusBadge('td', `Twelve Data: no data returned — Finnhub filling all gaps`, true);
+        }
     }
 
     // Step 3 — sort symbols into "got TD data" vs "need Finnhub"
@@ -239,13 +287,14 @@ export const fetchQuotesHarmony = async (symbols) => {
             }
         }
 
-        updateStatusBadge(
-            'fh',
-            finnhubSuccessCount > 0
-                ? `Finnhub: filled ${finnhubSuccessCount}/${symbolsNeedingFinnhub.length} symbol(s)`
-                : `Finnhub: could not load any quotes`,
-            finnhubSuccessCount < symbolsNeedingFinnhub.length
-        );
+        let finnhubMessage;
+        if (finnhubSuccessCount > 0) {
+            finnhubMessage = `Finnhub: filled ${finnhubSuccessCount}/${symbolsNeedingFinnhub.length} symbol(s)`;
+        } else {
+            finnhubMessage = `Finnhub: could not load any quotes`;
+        }
+        const finnhubIsWarning = finnhubSuccessCount < symbolsNeedingFinnhub.length;
+        updateStatusBadge('fh', finnhubMessage, finnhubIsWarning);
     }
 
     return quoteMap;
@@ -258,6 +307,13 @@ export const fetchQuotesHarmony = async (symbols) => {
  */
 export const fetchQuote = async (symbol) => {
     const quoteMap = await fetchQuotesHarmony([symbol]);
-    return quoteMap[symbol] || null;
+    const quote    = quoteMap[symbol];
+    let result;
+    if (quote) {
+        result = quote;
+    } else {
+        result = null;
+    }
+    return result;
 };
 
