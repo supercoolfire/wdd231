@@ -18,7 +18,6 @@
     /* Hero: larger text at tablet width */
     .hero { 
         position: relative;
-        padding: 3rem 2rem; 
     }
     @media (min-width: 822px) { 
     .hero-content {

@@ -3,6 +3,9 @@
         max-width: 1200px;
         margin: 0 auto;
     }
+    main {
+        width: 100%;
+    }
     /* **************** HEADER *****************/
     .page {
         grid-template-columns: 24px auto auto;
@@ -44,5 +47,5 @@
         padding: 0 1rem;
     }
 
-    .social-links { justify-content: flex-start; }
+    .social { justify-content: flex-start; }
 }
