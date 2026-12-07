@@ -1,55 +1,176 @@
+/**
+ * Geo-IP provider registry.
+ *
+ * Free-tier rate limits (verified 2025-08):
+ *   ipinfo.io  — Unlimited on the free "IPinfo Lite" plan (no key required).
+ *                No daily/hourly cap. 429 only applies to paid-plan overages.
+ *   ipwho.is   — 1,000 req / day per domain (CORS/browser requests are counted
+ *                per originating domain, not per visitor IP). Resets after 24 h.
+ *                Response includes Retry-After header on 429.
+ *   ipapi.co   — 100 req / day on the free trial (~3,000 / month).
+ *                May be further restricted by heuristics. Resets after 24 h.
+ *                Returns { "error": true, "reason": "RateLimited" } on 429.
+ *
+ * Strategy: ipinfo.io first (unlimited), ipwho.is second (1k/day),
+ * ipapi.co last-resort (100/day — only called when both primaries have failed).
+ * All results are cached in localStorage for 24 h (the longest reset window)
+ * so the APIs are not called again on the next page load.
+ */
+
+/** localStorage key for the detected country result cache */
+const GEO_CACHE_KEY    = 'geo-country-cache';
+
+/**
+ * Cache TTL = 24 h — matches the longest reset window (ipwho.is / ipapi.co).
+ * ipinfo.io is unlimited, but caching still avoids unnecessary network calls.
+ */
+const GEO_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * localStorage keys for recording when each provider last returned a 429.
+ * Used to skip a provider entirely while its cooldown window is still active.
+ */
+const RATE_HIT_KEY = {
+    ipwho: 'geo-rate-hit-ipwho',
+    ipapi: 'geo-rate-hit-ipapi',
+};
+
+/** Mark a provider as rate-limited right now. */
+const recordRateHit = (providerKey) => {
+    localStorage.setItem(RATE_HIT_KEY[providerKey], Date.now().toString());
+};
+
+/** Returns true if the provider is still in its 24 h cooldown window. */
+const isOnCooldown = (providerKey) => {
+    const hit = parseInt(localStorage.getItem(RATE_HIT_KEY[providerKey]) || '0', 10);
+    if (!hit) {
+        return false;
+    }
+    return (Date.now() - hit) < GEO_CACHE_TTL_MS;
+};
+
+/**
+ * Try a single provider. Returns the 2-letter lowercase country code on success.
+ * Throws on network error, timeout, non-ok HTTP status, or missing code.
+ * Records a rate-limit hit to localStorage when the provider returns 429.
+ *
+ * @param {{ name: string, key?: string, url: string, extract: (data: object) => string|null }} provider
+ * @param {AbortSignal} signal
+ * @returns {Promise<string>}
+ */
+const tryProvider = async (provider, signal) => {
+    const res = await fetch(provider.url, { signal });
+    if (res.status === 429) {
+        if (provider.key) {
+            recordRateHit(provider.key);
+        }
+        throw new Error(`${provider.name}: 429 Too Many Requests`);
+    }
+    if (!res.ok) {
+        throw new Error(`${provider.name}: HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    const code = provider.extract(data);
+    if (!code) {
+        throw new Error(`${provider.name}: no country code in response`);
+    }
+    return code.trim().toLowerCase();
+};
+
 const detectCountryCode = async (fallbackCountry = 'ph') => {
-    const providersBak = [
-        {
-            name: 'ipwho.is',
-            url: 'https://ipwho.is/',
-            extract: (data) => (data?.success ? data.country_code : null),
-        },
+    // 1 — Serve from 24 h cache (zero API calls on repeat visits)
+    const rawCache = localStorage.getItem(GEO_CACHE_KEY);
+    if (rawCache) {
+        try {
+            const { code, timestamp } = JSON.parse(rawCache);
+            if (code && (Date.now() - timestamp) < GEO_CACHE_TTL_MS) return code;
+        } catch { /* corrupted cache — ignore and re-fetch */ }
+    }
+
+    /**
+     * Provider list ordered by priority:
+     *   1. ipinfo.io  — primary   (unlimited free tier, most reliable)
+     *   2. ipwho.is   — secondary (1,000 req/day free; `key` enables cooldown tracking)
+     *   3. ipapi.co   — delegate  (100 req/day — last resort only)
+     */
+    const PRIMARY_PROVIDERS = [
         {
             name: 'ipinfo.io',
-            url: 'https://ipinfo.io/json',
+            url:  'https://ipinfo.io/json',
+            // `key` omitted — ipinfo.io is unlimited, no cooldown tracking needed
             extract: (data) => data?.country ?? null,
         },
         {
-            name: 'ipapi.co',
-            url: 'https://ipapi.co/json/',
-            extract: (data) => data?.country_code ?? null,
-        },
-    ];
-    const providers = [
-        {
-            name: 'ipapi.co',
-            url: 'https://ipapi.co/json/',
-            extract: (data) => data?.country_code ?? null,
+            name: 'ipwho.is',
+            key:  'ipwho',
+            url:  'https://ipwho.is/',
+            extract: (data) => (data?.success ? data.country_code : null),
         },
     ];
 
-    const controllers = providers.map(() => new AbortController());
-    const timeouts = controllers.map((c) => setTimeout(() => c.abort(), 5000));
+    const DELEGATE_PROVIDER = {
+        name: 'ipapi.co',
+        key:  'ipapi',
+        url:  'https://ipapi.co/json/',
+        extract: (data) => {
+            // ipapi.co signals quota exceeded in the JSON body (HTTP 200 or 429)
+            if (data?.error) {
+                throw new Error(`ipapi.co: ${data.reason ?? 'error in response'}`);
+            }
+            return data?.country_code ?? null;
+        },
+    };
 
-    const race = providers.map((provider, i) =>
-        fetch(provider.url, { signal: controllers[i].signal })
-            .then((res) => {
-                if (!res.ok) throw new Error(`${provider.name} returned ${res.status}`);
-                return res.json();
-            })
-            .then((data) => {
-                const code = provider.extract(data);
-                if (!code) throw new Error(`${provider.name} returned no code`);
-                // Cancel the other two
-                controllers.forEach((c, j) => { if (j !== i) c.abort(); });
-                timeouts.forEach((t) => clearTimeout(t));
-                return code.trim().toLowerCase();
-            })
+    // 2 — Race the primary providers (skip any that are still in cooldown)
+    const activePrimaries = PRIMARY_PROVIDERS.filter(
+        (p) => !p.key || !isOnCooldown(p.key)
     );
 
-    try {
-        return await Promise.any(race);
-    } catch {
-        // All three failed — use browser locale or static fallback
-        const localeRegion = navigator.language?.split('-')[1]?.toLowerCase();
-        return localeRegion || fallbackCountry.toLowerCase();
+    if (activePrimaries.length > 0) {
+        const controllers = activePrimaries.map(() => new AbortController());
+        const timeouts    = controllers.map((c) => setTimeout(() => c.abort(), 5000));
+
+        const race = activePrimaries.map((provider, i) =>
+            tryProvider(provider, controllers[i].signal).then((code) => {
+                // First to resolve cancels the rest
+                controllers.forEach((c, j) => { if (j !== i) c.abort(); });
+                timeouts.forEach(clearTimeout);
+                return code;
+            })
+        );
+
+        try {
+            const code = await Promise.any(race);
+            localStorage.setItem(GEO_CACHE_KEY, JSON.stringify({ code, timestamp: Date.now() }));
+            return code;
+        } catch {
+            // All active primaries failed — fall through to delegate
+            console.warn('detectCountryCode: all primary providers failed, delegating to ipapi.co');
+        }
+    } else {
+        console.warn('detectCountryCode: all primary providers on cooldown, delegating to ipapi.co');
     }
+
+    // 3 — Delegate: ipapi.co (only reached when both primaries have failed or are on cooldown)
+    if (!isOnCooldown('ipapi')) {
+        const controller = new AbortController();
+        const timeout    = setTimeout(() => controller.abort(), 5000);
+        try {
+            const code = await tryProvider(DELEGATE_PROVIDER, controller.signal);
+            clearTimeout(timeout);
+            localStorage.setItem(GEO_CACHE_KEY, JSON.stringify({ code, timestamp: Date.now() }));
+            return code;
+        } catch (err) {
+            clearTimeout(timeout);
+            console.warn('detectCountryCode: delegate ipapi.co failed —', err.message);
+        }
+    } else {
+        console.warn('detectCountryCode: delegate ipapi.co also on cooldown');
+    }
+
+    // 4 — Final fallback: browser locale → static default
+    const localeRegion = navigator.language?.split('-')[1]?.toLowerCase();
+    return localeRegion || fallbackCountry.toLowerCase();
 };
 
 
