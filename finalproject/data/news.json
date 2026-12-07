@@ -33,26 +33,5 @@
     "url": "https://www.ft.com",
     "date": "2026-11-20",
     "summary": "JPMorgan's equity strategy team raised their year-end S&P 500 price target, citing resilient corporate earnings and easing monetary policy expectations."
-  },
-  {
-    "headline": "Amazon Web Services Launches New AI Developer Platform",
-    "source": "TechCrunch",
-    "url": "https://techcrunch.com",
-    "date": "2026-11-18",
-    "summary": "AWS unveiled a new developer platform integrating large language models directly into cloud workflows, targeting enterprise customers building AI-native applications."
-  },
-  {
-    "headline": "Oil Prices Fall as OPEC+ Considers Increasing Production",
-    "source": "Reuters",
-    "url": "https://www.reuters.com",
-    "date": "2026-11-15",
-    "summary": "Crude oil futures dropped 3% after reports that OPEC+ members are discussing unwinding voluntary production cuts beginning in January 2027."
-  },
-  {
-    "headline": "Microsoft Azure Revenue Grows 29% Driven by AI Workloads",
-    "source": "Bloomberg",
-    "url": "https://www.bloomberg.com",
-    "date": "2026-11-12",
-    "summary": "Microsoft reported Azure cloud revenue grew 29% year-over-year, with AI services accounting for an increasing share of growth across enterprise customers."
   }
 ]

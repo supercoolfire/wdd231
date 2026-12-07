@@ -31,7 +31,18 @@
     }
 
 
-
+    .home-grid {
+        display: grid;
+            gap: 1rem;
+            grid-template-columns: 1fr 1fr;
+        grid-template-areas: 
+        "market featured"
+        "newsletter newsletter"
+        ;
+    }
+    .featured-stocks { grid-area: featured; }
+    .market-news { grid-area: market; }
+    .newsletter { grid-area: newsletter; }
 
 
     /* Portfolio summary: 4-column */
