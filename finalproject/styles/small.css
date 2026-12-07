@@ -185,7 +185,6 @@ header span {
 main {
     flex: 1;
     background-color: var(--accent2-bg);
-    padding: 1.25rem 1rem 2rem;
     padding: 1rem 8px;
 }
 
@@ -929,7 +928,6 @@ footer a:hover { color: var(--accent2-bg); }
     display: flex;
     gap: 1rem;
     justify-content: center;
-    margin: 1rem;
     margin: 1rem auto;
 }
 .social img {

@@ -83,7 +83,9 @@ const detectCountryCode = async (fallbackCountry = 'ph') => {
     if (rawCache) {
         try {
             const { code, timestamp } = JSON.parse(rawCache);
-            if (code && (Date.now() - timestamp) < GEO_CACHE_TTL_MS) return code;
+            if (code && (Date.now() - timestamp) < GEO_CACHE_TTL_MS) {
+                return code;
+            }
         } catch { /* corrupted cache — ignore and re-fetch */ }
     }
 
@@ -92,23 +94,25 @@ const detectCountryCode = async (fallbackCountry = 'ph') => {
      *   1. ipinfo.io  — primary   (unlimited free tier, most reliable)
      *   2. ipwho.is   — secondary (1,000 req/day free; `key` enables cooldown tracking)
      *   3. ipapi.co   — delegate  (100 req/day — last resort only)
+     *
+     * Sequential, not raced — each provider is only called if the one before it failed.
+     * This prevents wasting ipwho.is / ipapi.co quota on days when ipinfo.io is healthy.
      */
-    const PRIMARY_PROVIDERS = [
-        {
-            name: 'ipinfo.io',
-            url:  'https://ipinfo.io/json',
-            // `key` omitted — ipinfo.io is unlimited, no cooldown tracking needed
-            extract: (data) => data?.country ?? null,
-        },
-        {
-            name: 'ipwho.is',
-            key:  'ipwho',
-            url:  'https://ipwho.is/',
-            extract: (data) => (data?.success ? data.country_code : null),
-        },
-    ];
+    const IPINFO = {
+        name: 'ipinfo.io',
+        url:  'https://ipinfo.io/json',
+        // `key` omitted — ipinfo.io is unlimited, no cooldown tracking needed
+        extract: (data) => data?.country ?? null,
+    };
 
-    const DELEGATE_PROVIDER = {
+    const IPWHO = {
+        name: 'ipwho.is',
+        key:  'ipwho',
+        url:  'https://ipwho.is/',
+        extract: (data) => (data?.success ? data.country_code : null),
+    };
+
+    const IPAPI = {
         name: 'ipapi.co',
         key:  'ipapi',
         url:  'https://ipapi.co/json/',
@@ -121,54 +125,54 @@ const detectCountryCode = async (fallbackCountry = 'ph') => {
         },
     };
 
-    // 2 — Race the primary providers (skip any that are still in cooldown)
-    const activePrimaries = PRIMARY_PROVIDERS.filter(
-        (p) => !p.key || !isOnCooldown(p.key)
-    );
-
-    if (activePrimaries.length > 0) {
-        const controllers = activePrimaries.map(() => new AbortController());
-        const timeouts    = controllers.map((c) => setTimeout(() => c.abort(), 5000));
-
-        const race = activePrimaries.map((provider, i) =>
-            tryProvider(provider, controllers[i].signal).then((code) => {
-                // First to resolve cancels the rest
-                controllers.forEach((c, j) => { if (j !== i) c.abort(); });
-                timeouts.forEach(clearTimeout);
-                return code;
-            })
-        );
-
-        try {
-            const code = await Promise.any(race);
-            localStorage.setItem(GEO_CACHE_KEY, JSON.stringify({ code, timestamp: Date.now() }));
-            return code;
-        } catch {
-            // All active primaries failed — fall through to delegate
-            console.warn('detectCountryCode: all primary providers failed, delegating to ipapi.co');
-        }
-    } else {
-        console.warn('detectCountryCode: all primary providers on cooldown, delegating to ipapi.co');
+    // 2 — Try ipinfo.io first (unlimited — should always succeed unless network issue)
+    const ipinfoController = new AbortController();
+    const ipinfoTimeout = setTimeout(() => ipinfoController.abort(), 5000);
+    try {
+        const code = await tryProvider(IPINFO, ipinfoController.signal);
+        clearTimeout(ipinfoTimeout);
+        localStorage.setItem(GEO_CACHE_KEY, JSON.stringify({ code, timestamp: Date.now() }));
+        return code;
+    } catch (err) {
+        clearTimeout(ipinfoTimeout);
+        console.warn('detectCountryCode: ipinfo.io failed —', err.message);
     }
 
-    // 3 — Delegate: ipapi.co (only reached when both primaries have failed or are on cooldown)
-    if (!isOnCooldown('ipapi')) {
-        const controller = new AbortController();
-        const timeout    = setTimeout(() => controller.abort(), 5000);
+    // 3 — ipinfo.io failed. Try ipwho.is only if not on 24 h cooldown.
+    if (!isOnCooldown('ipwho')) {
+        const ipwhoController = new AbortController();
+        const ipwhoTimeout = setTimeout(() => ipwhoController.abort(), 5000);
         try {
-            const code = await tryProvider(DELEGATE_PROVIDER, controller.signal);
-            clearTimeout(timeout);
+            const code = await tryProvider(IPWHO, ipwhoController.signal);
+            clearTimeout(ipwhoTimeout);
             localStorage.setItem(GEO_CACHE_KEY, JSON.stringify({ code, timestamp: Date.now() }));
             return code;
         } catch (err) {
-            clearTimeout(timeout);
-            console.warn('detectCountryCode: delegate ipapi.co failed —', err.message);
+            clearTimeout(ipwhoTimeout);
+            console.warn('detectCountryCode: ipwho.is failed —', err.message);
         }
     } else {
-        console.warn('detectCountryCode: delegate ipapi.co also on cooldown');
+        console.warn('detectCountryCode: ipwho.is on cooldown, skipping');
     }
 
-    // 4 — Final fallback: browser locale → static default
+    // 4 — Both primaries failed. Try ipapi.co only if not on 24 h cooldown.
+    if (!isOnCooldown('ipapi')) {
+        const ipapiController = new AbortController();
+        const ipapiTimeout = setTimeout(() => ipapiController.abort(), 5000);
+        try {
+            const code = await tryProvider(IPAPI, ipapiController.signal);
+            clearTimeout(ipapiTimeout);
+            localStorage.setItem(GEO_CACHE_KEY, JSON.stringify({ code, timestamp: Date.now() }));
+            return code;
+        } catch (err) {
+            clearTimeout(ipapiTimeout);
+            console.warn('detectCountryCode: ipapi.co failed —', err.message);
+        }
+    } else {
+        console.warn('detectCountryCode: ipapi.co also on cooldown');
+    }
+
+    // 5 — All three providers failed or on cooldown. Fall back to browser locale → static default.
     const localeRegion = navigator.language?.split('-')[1]?.toLowerCase();
     return localeRegion || fallbackCountry.toLowerCase();
 };
