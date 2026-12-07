@@ -47,8 +47,8 @@
     .page-group.open > .page-row .pg-toggle { transform:rotate(180deg); }
     .pg { display:inline-block; font-size:0.68rem; font-weight:700; padding:0.1em 0.5em; border-radius:999px; text-transform:uppercase; letter-spacing:0.03em; }
     .pg-home   { background:#1a3a6e; color:#58a6ff; }
-    .pg-stocks { background:#2a1a5c; color:#c084fc; }
-    .pg-budget { background:#1a3a1a; color:#3fb950; }
+    .pg-page2 { background:#2a1a5c; color:#c084fc; }
+    .pg-page3 { background:#1a3a1a; color:#3fb950; }
     .page-label { flex:1; font-size:0.85rem; font-weight:600; margin-left:0.4rem; }
     .page-body { display:none; padding:0.5rem 1rem 0.75rem 2rem; }
     .page-group.open > .page-body { display:block; }
@@ -116,22 +116,22 @@
         </div>
       </div>
       <div class="page-group">
-        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-page2">page2</span><span class="page-label">page2.html</span><span class="pg-toggle">&#9660;</span></div>
         <div class="page-body">
-          <div class="radio-group" data-radio="c1-stocks">
-            <label class="radio-opt opt-full"><input type="radio" name="c1-stocks" value="full"><div class="opt-pts">20 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">0 errors reported</span></div></label>
-            <label class="radio-opt opt-partial"><input type="radio" name="c1-stocks" value="partial"><div class="opt-pts">10 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">1 to 7 unique errors</span></div></label>
-            <label class="radio-opt opt-none sel-none"><input type="radio" name="c1-stocks" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">8 or more unique errors</span></div></label>
+          <div class="radio-group" data-radio="c1-page2">
+            <label class="radio-opt opt-full"><input type="radio" name="c1-page2" value="full"><div class="opt-pts">20 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">0 errors reported</span></div></label>
+            <label class="radio-opt opt-partial"><input type="radio" name="c1-page2" value="partial"><div class="opt-pts">10 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">1 to 7 unique errors</span></div></label>
+            <label class="radio-opt opt-none sel-none"><input type="radio" name="c1-page2" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">8 or more unique errors</span></div></label>
           </div>
         </div>
       </div>
       <div class="page-group">
-        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-page3">page3</span><span class="page-label">page3.html</span><span class="pg-toggle">&#9660;</span></div>
         <div class="page-body">
-          <div class="radio-group" data-radio="c1-budget">
-            <label class="radio-opt opt-full"><input type="radio" name="c1-budget" value="full"><div class="opt-pts">20 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">0 errors reported</span></div></label>
-            <label class="radio-opt opt-partial"><input type="radio" name="c1-budget" value="partial"><div class="opt-pts">10 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">1 to 7 unique errors</span></div></label>
-            <label class="radio-opt opt-none sel-none"><input type="radio" name="c1-budget" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">8 or more unique errors</span></div></label>
+          <div class="radio-group" data-radio="c1-page3">
+            <label class="radio-opt opt-full"><input type="radio" name="c1-page3" value="full"><div class="opt-pts">20 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">0 errors reported</span></div></label>
+            <label class="radio-opt opt-partial"><input type="radio" name="c1-page3" value="partial"><div class="opt-pts">10 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">1 to 7 unique errors</span></div></label>
+            <label class="radio-opt opt-none sel-none"><input type="radio" name="c1-page3" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">8 or more unique errors</span></div></label>
           </div>
         </div>
       </div>
@@ -166,22 +166,22 @@
         </div>
       </div>
       <div class="page-group">
-        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-page2">page2</span><span class="page-label">page2.html</span><span class="pg-toggle">&#9660;</span></div>
         <div class="page-body">
           <div class="leaf-list">
-            <div class="leaf" data-id="2-stocks-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Accessibility &ge; 95</span></div>
-            <div class="leaf" data-id="2-stocks-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Best Practices &ge; 95</span></div>
-            <div class="leaf" data-id="2-stocks-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">SEO &ge; 95</span></div>
+            <div class="leaf" data-id="2-page2-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Accessibility &ge; 95</span></div>
+            <div class="leaf" data-id="2-page2-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Best Practices &ge; 95</span></div>
+            <div class="leaf" data-id="2-page2-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">SEO &ge; 95</span></div>
           </div>
         </div>
       </div>
       <div class="page-group">
-        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-page3">page3</span><span class="page-label">page3.html</span><span class="pg-toggle">&#9660;</span></div>
         <div class="page-body">
           <div class="leaf-list">
-            <div class="leaf" data-id="2-budget-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Accessibility &ge; 95</span></div>
-            <div class="leaf" data-id="2-budget-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Best Practices &ge; 95</span></div>
-            <div class="leaf" data-id="2-budget-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">SEO &ge; 95</span></div>
+            <div class="leaf" data-id="2-page3-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Accessibility &ge; 95</span></div>
+            <div class="leaf" data-id="2-page3-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Best Practices &ge; 95</span></div>
+            <div class="leaf" data-id="2-page3-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">SEO &ge; 95</span></div>
           </div>
         </div>
       </div>
@@ -212,17 +212,17 @@
         </div></div>
       </div>
       <div class="page-group">
-        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-page2">page2</span><span class="page-label">page2.html</span><span class="pg-toggle">&#9660;</span></div>
         <div class="page-body"><div class="leaf-list">
-          <div class="leaf" data-id="3-stocks-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">0 AA failures &mdash; Light theme</span></div>
-          <div class="leaf" data-id="3-stocks-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">0 AA failures &mdash; Dark theme</span></div>
+          <div class="leaf" data-id="3-page2-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">0 AA failures &mdash; Light theme</span></div>
+          <div class="leaf" data-id="3-page2-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">0 AA failures &mdash; Dark theme</span></div>
         </div></div>
       </div>
       <div class="page-group">
-        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-page3">page3</span><span class="page-label">page3.html</span><span class="pg-toggle">&#9660;</span></div>
         <div class="page-body"><div class="leaf-list">
-          <div class="leaf" data-id="3-budget-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">0 AA failures &mdash; Light theme</span></div>
-          <div class="leaf" data-id="3-budget-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">0 AA failures &mdash; Dark theme</span></div>
+          <div class="leaf" data-id="3-page3-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">0 AA failures &mdash; Light theme</span></div>
+          <div class="leaf" data-id="3-page3-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">0 AA failures &mdash; Dark theme</span></div>
         </div></div>
       </div>
     </div>
@@ -256,19 +256,19 @@
         </div></div>
       </div>
       <div class="page-group">
-        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-page2">page2</span><span class="page-label">page2.html</span><span class="pg-toggle">&#9660;</span></div>
         <div class="page-body"><div class="leaf-list">
-          <div class="leaf" data-id="4-stocks-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">No horizontal scrollbar</span></div>
-          <div class="leaf" data-id="4-stocks-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Layout looks intentional, nothing overflowing</span></div>
-          <div class="leaf" data-id="4-stocks-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Consistent grouping, alignment, and styling throughout</span></div>
+          <div class="leaf" data-id="4-page2-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">No horizontal scrollbar</span></div>
+          <div class="leaf" data-id="4-page2-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Layout looks intentional, nothing overflowing</span></div>
+          <div class="leaf" data-id="4-page2-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Consistent grouping, alignment, and styling throughout</span></div>
         </div></div>
       </div>
       <div class="page-group">
-        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-page3">page3</span><span class="page-label">page3.html</span><span class="pg-toggle">&#9660;</span></div>
         <div class="page-body"><div class="leaf-list">
-          <div class="leaf" data-id="4-budget-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">No horizontal scrollbar</span></div>
-          <div class="leaf" data-id="4-budget-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Layout looks intentional, nothing overflowing</span></div>
-          <div class="leaf" data-id="4-budget-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Consistent grouping, alignment, and styling throughout</span></div>
+          <div class="leaf" data-id="4-page3-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">No horizontal scrollbar</span></div>
+          <div class="leaf" data-id="4-page3-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Layout looks intentional, nothing overflowing</span></div>
+          <div class="leaf" data-id="4-page3-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Consistent grouping, alignment, and styling throughout</span></div>
         </div></div>
       </div>
     </div>
@@ -300,19 +300,19 @@
         </div></div>
       </div>
       <div class="page-group">
-        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-page2">page2</span><span class="page-label">page2.html</span><span class="pg-toggle">&#9660;</span></div>
         <div class="page-body"><div class="leaf-list">
-          <div class="leaf" data-id="5-stocks-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Hamburger visible &lt;640px, expands nav on click</span></div>
-          <div class="leaf" data-id="5-stocks-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Hamburger hidden, nav horizontal &gt;1024px</span></div>
-          <div class="leaf" data-id="5-stocks-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Stocks link highlighted differently, <code>aria-current="page"</code> in DevTools</span></div>
+          <div class="leaf" data-id="5-page2-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Hamburger visible &lt;640px, expands nav on click</span></div>
+          <div class="leaf" data-id="5-page2-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Hamburger hidden, nav horizontal &gt;1024px</span></div>
+          <div class="leaf" data-id="5-page2-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">page2 link highlighted differently, <code>aria-current="page"</code> in DevTools</span></div>
         </div></div>
       </div>
       <div class="page-group">
-        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-page3">page3</span><span class="page-label">page3.html</span><span class="pg-toggle">&#9660;</span></div>
         <div class="page-body"><div class="leaf-list">
-          <div class="leaf" data-id="5-budget-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Hamburger visible &lt;640px, expands nav on click</span></div>
-          <div class="leaf" data-id="5-budget-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Hamburger hidden, nav horizontal &gt;1024px</span></div>
-          <div class="leaf" data-id="5-budget-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Budget link highlighted differently, <code>aria-current="page"</code> in DevTools</span></div>
+          <div class="leaf" data-id="5-page3-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Hamburger visible &lt;640px, expands nav on click</span></div>
+          <div class="leaf" data-id="5-page3-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Hamburger hidden, nav horizontal &gt;1024px</span></div>
+          <div class="leaf" data-id="5-page3-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">page3 link highlighted differently, <code>aria-current="page"</code> in DevTools</span></div>
         </div></div>
       </div>
     </div>
@@ -343,17 +343,17 @@
         </div></div>
       </div>
       <div class="page-group">
-        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-page2">page2</span><span class="page-label">page2.html</span><span class="pg-toggle">&#9660;</span></div>
         <div class="page-body"><div class="leaf-list">
-          <div class="leaf" data-id="6-stocks-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Multi-column or grid area at desktop width</span></div>
-          <div class="leaf" data-id="6-stocks-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">CSS Grid or Flexbox drives the layout</span></div>
+          <div class="leaf" data-id="6-page2-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Multi-column or grid area at desktop width</span></div>
+          <div class="leaf" data-id="6-page2-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">CSS Grid or Flexbox drives the layout</span></div>
         </div></div>
       </div>
       <div class="page-group">
-        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-page3">page3</span><span class="page-label">page3.html</span><span class="pg-toggle">&#9660;</span></div>
         <div class="page-body"><div class="leaf-list">
-          <div class="leaf" data-id="6-budget-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Multi-column or grid area at desktop width</span></div>
-          <div class="leaf" data-id="6-budget-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">CSS Grid or Flexbox drives the layout</span></div>
+          <div class="leaf" data-id="6-page3-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Multi-column or grid area at desktop width</span></div>
+          <div class="leaf" data-id="6-page3-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">CSS Grid or Flexbox drives the layout</span></div>
         </div></div>
       </div>
     </div>
@@ -397,7 +397,7 @@
       <span class="toggle-icon">&#9660;</span>
     </div>
     <div class="crit-body">
-      <div class="crit-hint">&#128270; Stocks page &mdash; count the rendered cards/rows, then inspect one card to count its visible data fields</div>
+      <div class="crit-hint">&#128270; page2 page &mdash; count the rendered cards/rows, then inspect one card to count its visible data fields</div>
       <div class="flat-radio">
         <div class="radio-group" data-radio="c8">
           <label class="radio-opt opt-full"><input type="radio" name="c8" value="full"><div class="opt-pts">5 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">At least 15 dynamically generated items each with at least 4 distinct properties</span></div></label>
@@ -567,8 +567,8 @@
         <div class="leaf-list">
           <div class="leaf" data-id="sub-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Site live and publicly accessible at GitHub Pages URL</span></div>
           <div class="leaf" data-id="sub-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Video link in footer of <code>index.html</code></span></div>
-          <div class="leaf" data-id="sub-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Video link in footer of <code>stocks.html</code></span></div>
-          <div class="leaf" data-id="sub-d"><div class="cb-sm">&#10003;</div><span class="leaf-text">Video link in footer of <code>budget.html</code></span></div>
+          <div class="leaf" data-id="sub-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Video link in footer of <code>page2.html</code></span></div>
+          <div class="leaf" data-id="sub-d"><div class="cb-sm">&#10003;</div><span class="leaf-text">Video link in footer of <code>page3.html</code></span></div>
           <div class="leaf" data-id="sub-e"><div class="cb-sm">&#10003;</div><span class="leaf-text">GitHub Pages URL submitted to Canvas</span></div>
         </div>
       </div>
@@ -613,7 +613,7 @@
   function critPts(id, state) {
     if (!SCORING[id]) return null;
     if (PER_PAGE.has(id)) {
-      const pages = ['home','stocks','budget'];
+      const pages = ['home','page2','page3'];
       return Math.min(...pages.map(p => SCORING[id][getVal(id+'-'+p, state)] ?? 0));
     }
     return SCORING[id][getVal(id, state)] ?? 0;
