@@ -38,7 +38,7 @@
     .open > .crit-row .toggle-icon { transform:rotate(180deg); }
     .crit-body { display:none; border-top:1px solid var(--border); }
     .crit.open > .crit-body { display:block; }
-    .crit-hint { font-size:0.78rem; color:var(--muted); padding:0.5rem 1rem; border-bottom:1px solid var(--border); font-style:italic; }
+    .crit-hint { font-size:1rem; color:var(--muted); padding:0.6rem 1rem; border-bottom:1px solid var(--border); }
     .page-group { border-bottom:1px solid var(--border); }
     .page-group:last-child { border-bottom:none; }
     .page-row { display:flex; align-items:center; gap:0.6rem; padding:0.55rem 1rem 0.55rem 2rem; cursor:pointer; user-select:none; transition:background 0.12s; }
@@ -112,7 +112,7 @@
       <span class="toggle-icon">&#9660;</span>
     </div>
     <div class="crit-body">
-      <div class="crit-hint">&#128270; byui-cse.github.io/wdd-audits/ &mdash; paste your full live GitHub Pages URL for each page and run</div>
+      <div class="crit-hint">&#128270; Go to byui-cse.github.io/wdd-audits/ — paste your full live GitHub Pages URL (not localhost) for each page and click Run. The tool checks HTML, CSS, and JS standards.</div>
       <div class="page-group open">
         <div class="page-row" onclick="togglePage(this)"><span class="pg pg-home">Home</span><span class="page-label">index.html</span><span class="pg-toggle">&#9660;</span></div>
         <div class="page-body">
@@ -155,7 +155,7 @@
       <span class="toggle-icon">&#9660;</span>
     </div>
     <div class="crit-body">
-      <div class="crit-hint">&#128270; DevTools &rarr; Lighthouse &mdash; Mode: Navigation, Device: Mobile, run in Incognito &mdash; check Accessibility, Best Practices, SEO &ge; 95 on all 3 pages (9 total scores)</div>
+      <div class="crit-hint">&#128270; Open Chrome in Incognito. Open DevTools, click Lighthouse, set Mode to Navigation and Device to Mobile, then click Analyze. Run it once per page. You need Accessibility, Best Practices, and SEO all at 95 or above.</div>
       <div class="flat-radio">
         <div class="radio-group" data-radio="c2">
           <label class="radio-opt opt-full"><input type="radio" name="c2" value="full"><div class="opt-pts">6 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">95+ for Accessibility, Best Practices, and SEO across all 3 pages (9 total scores)</span></div></label>
@@ -205,7 +205,7 @@
       <span class="toggle-icon">&#9660;</span>
     </div>
     <div class="crit-body">
-      <div class="crit-hint">&#128270; DevTools &rarr; More Tools &rarr; CSS Overview &rarr; Capture &rarr; Colors section &mdash; run once per theme on each page</div>
+      <div class="crit-hint">&#128270; In DevTools, click the three-dot menu, then More Tools, then CSS Overview. Click Capture. Scroll to the Colors section and look for any contrast failures. Do this twice per page — once in light theme, once in dark theme (toggle the theme between captures).</div>
       <div class="flat-radio">
         <div class="radio-group" data-radio="c3">
           <label class="radio-opt opt-full"><input type="radio" name="c3" value="full"><div class="opt-pts">4 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">All pages free from AA-level contrast errors (both light and dark themes)</span></div></label>
@@ -247,7 +247,7 @@
       <span class="toggle-icon">&#9660;</span>
     </div>
     <div class="crit-body">
-      <div class="crit-hint">&#128270; Resize browser slowly from 320px to full width &mdash; look for horizontal scroll, crowded/misaligned elements, text over images, inconsistent styles</div>
+      <div class="crit-hint">&#128270; Grab the browser window edge and drag it slowly from narrow to full width. Watch for a horizontal scrollbar appearing, elements that overflow or stack unexpectedly, text that touches the screen edge, or anything that looks misaligned or inconsistent across pages.</div>
       <div class="flat-radio">
         <div class="radio-group" data-radio="c4">
           <label class="radio-opt opt-full"><input type="radio" name="c4" value="full"><div class="opt-pts">20 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">Responsive, visually appealing, no violations of proximity/alignment/repetition, no horizontal scrolling, no visual tangents, no text-over-text</span></div></label>
@@ -291,7 +291,7 @@
       <span class="toggle-icon">&#9660;</span>
     </div>
     <div class="crit-body">
-      <div class="crit-hint">&#128270; Narrow below 640px: hamburger must appear, click it, nav expands &mdash; widen past 1024px: nav horizontal, hamburger gone &mdash; check every page for wayfinding</div>
+      <div class="crit-hint">&#128270; Narrow the browser below 640px — the hamburger must appear. Click it and confirm the nav links expand. Then widen past 1024px — the hamburger disappears and nav shows horizontally. Do this on every page and check the current page link looks different from the others.</div>
       <div class="flat-radio">
         <div class="radio-group" data-radio="c5">
           <label class="radio-opt opt-full"><input type="radio" name="c5" value="full"><div class="opt-pts">5 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">Hamburger on small screens, CSS Flex on larger screens, wayfinding applied on all pages</span></div></label>
@@ -335,7 +335,7 @@
       <span class="toggle-icon">&#9660;</span>
     </div>
     <div class="crit-body">
-      <div class="crit-hint">&#128270; At desktop width the page must NOT be a single centered column &mdash; DevTools Elements: look for <code>display:grid</code> or <code>display:flex</code> on main containers</div>
+      <div class="crit-hint">&#128270; At full desktop width, every page should have a multi-column or grid layout — not just one centered column of content. Open DevTools Elements panel and click on the main content area to confirm it uses <code>display:grid</code> or <code>display:flex</code>.</div>
       <div class="flat-radio">
         <div class="radio-group" data-radio="c6">
           <label class="radio-opt opt-full"><input type="radio" name="c6" value="full"><div class="opt-pts">5 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">Each page goes beyond a simple single-stacked layout, demonstrating proficient CSS layout methods</span></div></label>
@@ -405,7 +405,7 @@
       <span class="toggle-icon">&#9660;</span>
     </div>
     <div class="crit-body">
-      <div class="crit-hint">&#128270; <span class="dyn-p2">page2.html</span> &mdash; count the rendered dynamic items on screen, then inspect one item to count its visible data fields</div>
+      <div class="crit-hint">&#128270; Go to your data page and count the items rendered on screen — there must be at least 15. Then look at one item and count how many different pieces of data are shown (symbol, name, sector, price, etc.) — there must be at least 4. Right-click and Inspect to confirm the items are built by JavaScript, not hardcoded in HTML.</div>
       <div class="flat-radio">
         <div class="radio-group" data-radio="c8">
           <label class="radio-opt opt-full"><input type="radio" name="c8" value="full"><div class="opt-pts">5 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">At least 15 dynamically generated items each with at least 4 distinct properties</span></div></label>
@@ -432,7 +432,7 @@
       <span class="toggle-icon">&#9660;</span>
     </div>
     <div class="crit-body">
-      <div class="crit-hint">&#128270; DevTools &rarr; Application &rarr; Local Storage &rarr; select your site origin &mdash; at least one key should appear</div>
+      <div class="crit-hint">&#128270; Open DevTools, go to Application, then Local Storage, and click your site origin in the left panel. At least one key-value pair should appear. Refresh the page and confirm the value is still there and the page uses it.</div>
       <div class="flat-radio">
         <div class="radio-group" data-radio="c9">
           <label class="radio-opt opt-full"><input type="radio" name="c9" value="full"><div class="opt-pts">3 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">localStorage used to store user states/values</span></div></label>
@@ -484,7 +484,7 @@
       <span class="toggle-icon">&#9660;</span>
     </div>
     <div class="crit-body">
-      <div class="crit-hint">&#128270; VS Code &mdash; search .mjs files for: <code>querySelector</code>, <code>.map(</code> or <code>.filter(</code>, backtick strings with <code>${}</code>, <code>import</code>/<code>export</code></div>
+      <div class="crit-hint">&#128270; Open your .mjs files in VS Code. Use Ctrl+F to search for <code>querySelector</code>, then search for <code>.map(</code> or <code>.filter(</code>, then search for a backtick string with <code>${}</code>, then search for <code>export</code> and <code>import</code>. Each must appear at least once.</div>
       <div class="flat-radio">
         <div class="radio-group" data-radio="c11">
           <label class="radio-opt opt-full"><input type="radio" name="c11" value="full"><div class="opt-pts">10 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">Evidence of (1) DOM manipulation, (2) array methods, and (3) template literals</span></div></label>
@@ -515,7 +515,7 @@
       <span class="toggle-icon">&#9660;</span>
     </div>
     <div class="crit-body">
-      <div class="crit-hint">&#128270; While recording: browser + VS Code side by side &mdash; narrate out loud what each part does</div>
+      <div class="crit-hint">&#128250; You are recording now. Have the browser and VS Code open side by side. Work through the leaves below in order — each one is a step to complete on camera. Narrate out loud as you go.</div>
       <div class="flat-radio">
         <div class="radio-group" data-radio="c12">
           <label class="radio-opt opt-full"><input type="radio" name="c12" value="full"><div class="opt-pts">10 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">Video demonstrates (1) API/local JSON data, (2) async with try block, and (3) ES Module use</span></div></label>
@@ -542,7 +542,7 @@
       <span class="toggle-icon">&#9660;</span>
     </div>
     <div class="crit-body">
-      <div class="crit-hint">&#128270; Before uploading: watch the full video once &mdash; check length, verify face is visible, verify screen is recorded</div>
+      <div class="crit-hint">&#128250; Watch the full recording before uploading. Check that your face is visible in the webcam overlay the entire time, the screen (browser + VS Code) is clearly visible, and the total length is between 3 and 5 minutes.</div>
       <div class="flat-radio">
         <div class="radio-group" data-radio="c13">
           <label class="radio-opt opt-full"><input type="radio" name="c13" value="full"><div class="opt-pts">3 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">Video is about 5 minutes long, shows student face on camera, records the screen</span></div></label>
