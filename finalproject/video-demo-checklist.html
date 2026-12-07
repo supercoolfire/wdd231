@@ -82,13 +82,21 @@
     .total-bar span { color:var(--muted); }
     .reset-btn { background:none; border:1px solid var(--border); color:var(--muted); border-radius:5px; padding:0.3rem 0.75rem; font-size:0.78rem; cursor:pointer; }
     .reset-btn:hover { border-color:var(--red); color:var(--red); }
+    .page-inputs { display:flex; gap:0.75rem; margin-top:0.75rem; }
+    .page-inputs label { display:flex; flex-direction:column; gap:0.3rem; flex:1; font-size:0.75rem; color:var(--muted); }
+    .page-inputs input { background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.4rem 0.65rem; color:var(--text); font-size:0.85rem; outline:none; width:100%; }
+    .page-inputs input:focus { border-color:var(--accent); }
   </style>
 </head>
 <body>
 <div class="wrap">
   <header class="page-head">
     <h1>W06 Final Project &#8212; Rubric Checklist</h1>
-    <p>Finance Dashboard &nbsp;&middot;&nbsp; Jayser Pilapil &nbsp;&middot;&nbsp; Select your score for each criterion. Checkboxes track your self-audit. State saves automatically.</p>
+    <p>Select your score for each criterion. Checkboxes track your self-audit. State saves automatically.</p>
+    <div class="page-inputs">
+      <label>Page 2 filename<input id="inp-page2" type="text" placeholder="e.g. stocks.html" autocomplete="off" oninput="updatePageLabels()"></label>
+      <label>Page 3 filename<input id="inp-page3" type="text" placeholder="e.g. budget.html" autocomplete="off" oninput="updatePageLabels()"></label>
+    </div>
   </header>
   <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
   <p class="prog-label">Rubric score: <strong id="pts-display">0 / 100 pts</strong></p>
@@ -694,10 +702,34 @@
       });
     });
     refresh();
+    // restore saved page names on reload
+    const st2 = load();
+    if (st2['_p2']) document.getElementById('inp-page2').value = st2['_p2'];
+    if (st2['_p3']) document.getElementById('inp-page3').value = st2['_p3'];
+    updatePageLabels();
   }
 
   function toggleCrit(row) { row.closest('.crit').classList.toggle('open'); }
   function togglePage(row) { row.closest('.page-group').classList.toggle('open'); }
+
+  function updatePageLabels() {
+    const p2 = document.getElementById('inp-page2').value.trim() || 'page2.html';
+    const p3 = document.getElementById('inp-page3').value.trim() || 'page3.html';
+    document.querySelectorAll('.pg.pg-page2').forEach(el => {
+      el.textContent = p2.replace(/\.html?$/i,'').substring(0,8) || 'page2';
+    });
+    document.querySelectorAll('.pg.pg-page3').forEach(el => {
+      el.textContent = p3.replace(/\.html?$/i,'').substring(0,8) || 'page3';
+    });
+    document.querySelectorAll('.page-group').forEach(pg => {
+      const badge = pg.querySelector('.pg');
+      const lbl   = pg.querySelector('.page-label');
+      if (!badge || !lbl) return;
+      if (badge.classList.contains('pg-page2')) lbl.textContent = p2;
+      if (badge.classList.contains('pg-page3')) lbl.textContent = p3;
+    });
+    const st = load(); st['_p2'] = p2; st['_p3'] = p3; save(st);
+  }
 
   function clearAll() {
     if (!confirm('Reset all selections?')) return; save({}); refresh();

@@ -1,0 +1,709 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W06 Final Project Checklist</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:#0d1117; --surface:#161b22; --surface-2:#1e2430; --border:#2a3344;
+      --accent:#58a6ff; --accent-dim:#1a3a6e; --green:#3fb950; --green-bg:#0a2a12;
+      --green-dim:#1a4a22; --yellow:#d29922; --red:#f85149; --muted:#6e7f94;
+      --text:#e6edf3; --radius:8px; --radius-sm:5px;
+    }
+    body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:1.5rem 1rem 5rem; }
+    .wrap { max-width:820px; margin:0 auto; }
+    .page-head { margin-bottom:1.75rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border); }
+    .page-head h1 { font-size:1.4rem; color:var(--accent); margin-bottom:0.2rem; }
+    .page-head p { font-size:0.85rem; color:var(--muted); }
+    .prog-track { background:var(--surface-2); border-radius:999px; height:8px; overflow:hidden; margin-bottom:0.4rem; }
+    .prog-fill { height:100%; background:var(--green); border-radius:999px; width:0%; transition:width 0.3s; }
+    .prog-label { font-size:0.78rem; color:var(--muted); margin-bottom:1.75rem; }
+    .prog-label strong { color:var(--green); }
+    .section-head { font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin:2rem 0 0.6rem; display:flex; align-items:center; gap:0.5rem; }
+    .section-head::after { content:''; flex:1; height:1px; background:var(--border); }
+    .crit { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:0.6rem; overflow:hidden; }
+    .crit-row { display:flex; align-items:center; gap:0.6rem; padding:0.75rem 1rem; cursor:pointer; user-select:none; }
+    .crit-row:hover { background:var(--surface-2); }
+    .cb-lg { width:18px; height:18px; min-width:18px; border-radius:4px; border:2px solid var(--border); background:var(--surface-2); display:flex; align-items:center; justify-content:center; font-size:0.65rem; color:transparent; transition:all 0.12s; flex-shrink:0; }
+    .cb-lg.checked { background:var(--green); border-color:var(--green); color:#fff; }
+    .crit-label { flex:1; font-size:0.9rem; font-weight:600; }
+    .crit-score { font-size:0.75rem; font-weight:700; padding:0.15em 0.65em; border-radius:999px; white-space:nowrap; }
+    .score-zero    { background:var(--surface-2); color:var(--muted); }
+    .score-full    { background:var(--green-dim); color:var(--green); }
+    .score-partial { background:#2a2000; color:var(--yellow); }
+    .score-none    { background:#3a0a0a; color:var(--red); }
+    .toggle-icon { font-size:0.68rem; color:var(--muted); transition:transform 0.2s; flex-shrink:0; }
+    .open > .crit-row .toggle-icon { transform:rotate(180deg); }
+    .crit-body { display:none; border-top:1px solid var(--border); }
+    .crit.open > .crit-body { display:block; }
+    .crit-hint { font-size:0.78rem; color:var(--muted); padding:0.5rem 1rem; border-bottom:1px solid var(--border); font-style:italic; }
+    .page-group { border-bottom:1px solid var(--border); }
+    .page-group:last-child { border-bottom:none; }
+    .page-row { display:flex; align-items:center; gap:0.6rem; padding:0.55rem 1rem 0.55rem 2rem; cursor:pointer; user-select:none; transition:background 0.12s; }
+    .page-row:hover { background:var(--surface-2); }
+    .pg-toggle { font-size:0.65rem; color:var(--muted); transition:transform 0.2s; margin-left:auto; }
+    .page-group.open > .page-row .pg-toggle { transform:rotate(180deg); }
+    .pg { display:inline-block; font-size:0.68rem; font-weight:700; padding:0.1em 0.5em; border-radius:999px; text-transform:uppercase; letter-spacing:0.03em; }
+    .pg-home   { background:#1a3a6e; color:#58a6ff; }
+    .pg-stocks { background:#2a1a5c; color:#c084fc; }
+    .pg-budget { background:#1a3a1a; color:#3fb950; }
+    .page-label { flex:1; font-size:0.85rem; font-weight:600; margin-left:0.4rem; }
+    .page-body { display:none; padding:0.5rem 1rem 0.75rem 2rem; }
+    .page-group.open > .page-body { display:block; }
+    .radio-group { display:flex; flex-direction:column; gap:0.3rem; }
+    .radio-opt { display:flex; align-items:flex-start; gap:0.75rem; padding:0.5rem 0.75rem; border-radius:var(--radius-sm); cursor:pointer; border:1px solid transparent; transition:background 0.12s, border-color 0.12s; }
+    .radio-opt:hover { background:var(--surface-2); }
+    .radio-opt input[type=radio] { margin-top:0.25rem; accent-color:var(--accent); flex-shrink:0; }
+    .radio-opt.sel-full    { background:#0a2a12; border-color:var(--green-dim); }
+    .radio-opt.sel-partial { background:#1a1500; border-color:#4a3800; }
+    .radio-opt.sel-none    { background:#1a0505; border-color:#4a1010; }
+    .opt-pts { font-size:0.78rem; font-weight:700; white-space:nowrap; min-width:3.2rem; padding-top:0.1rem; }
+    .opt-full    .opt-pts { color:var(--green); }
+    .opt-partial .opt-pts { color:var(--yellow); }
+    .opt-none    .opt-pts { color:var(--red); }
+    .opt-body { display:flex; flex-direction:column; gap:0.1rem; }
+    .opt-label { font-size:0.85rem; font-weight:600; }
+    .opt-desc  { font-size:0.78rem; color:var(--muted); }
+    .flat-radio { padding:0.5rem 1rem 0.75rem 1rem; }
+    .leaf-list { padding:0.4rem 0 0.1rem 0; display:flex; flex-direction:column; gap:0.3rem; }
+    .leaf-list.indented { padding-left:0.5rem; margin-top:0.5rem; }
+    .leaf { display:flex; align-items:flex-start; gap:0.5rem; padding:0.35rem 0.5rem; border-radius:var(--radius-sm); cursor:pointer; user-select:none; transition:background 0.12s; }
+    .leaf:hover { background:var(--surface-2); }
+    .leaf.done .leaf-text { text-decoration:line-through; color:var(--muted); }
+    .cb-sm { width:13px; height:13px; min-width:13px; border-radius:3px; border:2px solid var(--border); background:var(--surface-2); display:flex; align-items:center; justify-content:center; font-size:0.55rem; color:transparent; flex-shrink:0; margin-top:0.2rem; transition:all 0.12s; }
+    .cb-sm.checked { background:var(--green); border-color:var(--green); color:#fff; }
+    .leaf-text { font-size:0.82rem; line-height:1.45; }
+    .flat-leaves { padding:0.4rem 1rem 0.75rem 1rem; }
+    code { background:var(--surface-2); border:1px solid var(--border); border-radius:3px; padding:0.05em 0.35em; font-size:0.82em; font-family:'Cascadia Code','Fira Code',monospace; color:#79c0ff; }
+    kbd  { background:var(--surface-2); border:1px solid var(--border); border-radius:3px; padding:0.05em 0.4em; font-size:0.82em; }
+    .total-bar { position:fixed; bottom:0; left:0; right:0; background:var(--surface); border-top:1px solid var(--border); padding:0.75rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; font-size:0.85rem; }
+    .total-bar span { color:var(--muted); }
+    .reset-btn { background:none; border:1px solid var(--border); color:var(--muted); border-radius:5px; padding:0.3rem 0.75rem; font-size:0.78rem; cursor:pointer; }
+    .reset-btn:hover { border-color:var(--red); color:var(--red); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page-head">
+    <h1>W06 Final Project &#8212; Rubric Checklist</h1>
+    <p>Finance Dashboard &nbsp;&middot;&nbsp; Jayser Pilapil &nbsp;&middot;&nbsp; Select your score for each criterion. Checkboxes track your self-audit. State saves automatically.</p>
+  </header>
+  <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+  <p class="prog-label">Rubric score: <strong id="pts-display">0 / 100 pts</strong></p>
+
+  <div class="section-head">Technical Quality</div>
+
+  <!-- 1. Page Audits 20/10/0 per-page (lowest page wins) -->
+  <div class="crit open" data-crit="c1">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb-lg" id="cb-c1">&#10003;</div>
+      <span class="crit-label">1 &middot; Page Audits</span>
+      <span class="crit-score score-zero" id="score-c1">0 / 20 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; byui-cse.github.io/wdd-audits/ &mdash; paste your full live GitHub Pages URL for each page and run</div>
+      <div class="page-group open">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-home">Home</span><span class="page-label">index.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body">
+          <div class="radio-group" data-radio="c1-home">
+            <label class="radio-opt opt-full"><input type="radio" name="c1-home" value="full"><div class="opt-pts">20 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">0 errors reported</span></div></label>
+            <label class="radio-opt opt-partial"><input type="radio" name="c1-home" value="partial"><div class="opt-pts">10 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">1 to 7 unique errors</span></div></label>
+            <label class="radio-opt opt-none sel-none"><input type="radio" name="c1-home" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">8 or more unique errors</span></div></label>
+          </div>
+        </div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body">
+          <div class="radio-group" data-radio="c1-stocks">
+            <label class="radio-opt opt-full"><input type="radio" name="c1-stocks" value="full"><div class="opt-pts">20 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">0 errors reported</span></div></label>
+            <label class="radio-opt opt-partial"><input type="radio" name="c1-stocks" value="partial"><div class="opt-pts">10 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">1 to 7 unique errors</span></div></label>
+            <label class="radio-opt opt-none sel-none"><input type="radio" name="c1-stocks" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">8 or more unique errors</span></div></label>
+          </div>
+        </div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body">
+          <div class="radio-group" data-radio="c1-budget">
+            <label class="radio-opt opt-full"><input type="radio" name="c1-budget" value="full"><div class="opt-pts">20 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">0 errors reported</span></div></label>
+            <label class="radio-opt opt-partial"><input type="radio" name="c1-budget" value="partial"><div class="opt-pts">10 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">1 to 7 unique errors</span></div></label>
+            <label class="radio-opt opt-none sel-none"><input type="radio" name="c1-budget" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">8 or more unique errors</span></div></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Lighthouse 6/3/0 — single radio + per-page checkboxes -->
+  <div class="crit" data-crit="c2">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb-lg" id="cb-c2">&#10003;</div>
+      <span class="crit-label">2 &middot; Lighthouse Test</span>
+      <span class="crit-score score-zero" id="score-c2">0 / 6 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; DevTools &rarr; Lighthouse &mdash; Mode: Navigation, Device: Mobile, run in Incognito &mdash; check Accessibility, Best Practices, SEO &ge; 95 on all 3 pages (9 total scores)</div>
+      <div class="flat-radio">
+        <div class="radio-group" data-radio="c2">
+          <label class="radio-opt opt-full"><input type="radio" name="c2" value="full"><div class="opt-pts">6 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">95+ for Accessibility, Best Practices, and SEO across all 3 pages (9 total scores)</span></div></label>
+          <label class="radio-opt opt-partial"><input type="radio" name="c2" value="partial"><div class="opt-pts">3 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">1 or 2 scores below 95 across all pages</span></div></label>
+          <label class="radio-opt opt-none sel-none"><input type="radio" name="c2" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">3 or more scores below 95</span></div></label>
+        </div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-home">Home</span><span class="page-label">index.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf-list">
+            <div class="leaf" data-id="2-home-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Accessibility &ge; 95</span></div>
+            <div class="leaf" data-id="2-home-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Best Practices &ge; 95</span></div>
+            <div class="leaf" data-id="2-home-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">SEO &ge; 95</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf-list">
+            <div class="leaf" data-id="2-stocks-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Accessibility &ge; 95</span></div>
+            <div class="leaf" data-id="2-stocks-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Best Practices &ge; 95</span></div>
+            <div class="leaf" data-id="2-stocks-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">SEO &ge; 95</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf-list">
+            <div class="leaf" data-id="2-budget-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Accessibility &ge; 95</span></div>
+            <div class="leaf" data-id="2-budget-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Best Practices &ge; 95</span></div>
+            <div class="leaf" data-id="2-budget-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">SEO &ge; 95</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Color Contrast 4/0 -->
+  <div class="crit" data-crit="c3">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb-lg" id="cb-c3">&#10003;</div>
+      <span class="crit-label">3 &middot; Color Contrast</span>
+      <span class="crit-score score-zero" id="score-c3">0 / 4 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; DevTools &rarr; More Tools &rarr; CSS Overview &rarr; Capture &rarr; Colors section &mdash; run once per theme on each page</div>
+      <div class="flat-radio">
+        <div class="radio-group" data-radio="c3">
+          <label class="radio-opt opt-full"><input type="radio" name="c3" value="full"><div class="opt-pts">4 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">All pages free from AA-level contrast errors (both light and dark themes)</span></div></label>
+          <label class="radio-opt opt-none sel-none"><input type="radio" name="c3" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">Any AA-level contrast error found on any page or theme</span></div></label>
+        </div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-home">Home</span><span class="page-label">index.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body"><div class="leaf-list">
+          <div class="leaf" data-id="3-home-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">0 AA failures &mdash; Light theme</span></div>
+          <div class="leaf" data-id="3-home-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">0 AA failures &mdash; Dark theme</span></div>
+        </div></div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body"><div class="leaf-list">
+          <div class="leaf" data-id="3-stocks-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">0 AA failures &mdash; Light theme</span></div>
+          <div class="leaf" data-id="3-stocks-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">0 AA failures &mdash; Dark theme</span></div>
+        </div></div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body"><div class="leaf-list">
+          <div class="leaf" data-id="3-budget-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">0 AA failures &mdash; Light theme</span></div>
+          <div class="leaf" data-id="3-budget-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">0 AA failures &mdash; Dark theme</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">Design &amp; Layout</div>
+
+  <!-- 4. Design Principles 20/10/0 -->
+  <div class="crit" data-crit="c4">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb-lg" id="cb-c4">&#10003;</div>
+      <span class="crit-label">4 &middot; Design Principles</span>
+      <span class="crit-score score-zero" id="score-c4">0 / 20 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; Resize browser slowly from 320px to full width &mdash; look for horizontal scroll, crowded/misaligned elements, text over images, inconsistent styles</div>
+      <div class="flat-radio">
+        <div class="radio-group" data-radio="c4">
+          <label class="radio-opt opt-full"><input type="radio" name="c4" value="full"><div class="opt-pts">20 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">Responsive, visually appealing, no violations of proximity/alignment/repetition, no horizontal scrolling, no visual tangents, no text-over-text</span></div></label>
+          <label class="radio-opt opt-partial"><input type="radio" name="c4" value="partial"><div class="opt-pts">10 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">1 to 5 unique design issues found across all pages</span></div></label>
+          <label class="radio-opt opt-none sel-none"><input type="radio" name="c4" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">6 or more unique design issues found</span></div></label>
+        </div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-home">Home</span><span class="page-label">index.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body"><div class="leaf-list">
+          <div class="leaf" data-id="4-home-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">No horizontal scrollbar at any width from 320px up</span></div>
+          <div class="leaf" data-id="4-home-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Layout looks intentional at all widths, nothing overflowing or randomly stacked</span></div>
+          <div class="leaf" data-id="4-home-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Related items grouped together, consistent edges, same fonts/colors throughout, no text over images</span></div>
+        </div></div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body"><div class="leaf-list">
+          <div class="leaf" data-id="4-stocks-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">No horizontal scrollbar</span></div>
+          <div class="leaf" data-id="4-stocks-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Layout looks intentional, nothing overflowing</span></div>
+          <div class="leaf" data-id="4-stocks-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Consistent grouping, alignment, and styling throughout</span></div>
+        </div></div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body"><div class="leaf-list">
+          <div class="leaf" data-id="4-budget-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">No horizontal scrollbar</span></div>
+          <div class="leaf" data-id="4-budget-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Layout looks intentional, nothing overflowing</span></div>
+          <div class="leaf" data-id="4-budget-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Consistent grouping, alignment, and styling throughout</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Responsive Menu 5/2/0 -->
+  <div class="crit" data-crit="c5">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb-lg" id="cb-c5">&#10003;</div>
+      <span class="crit-label">5 &middot; Responsive Menu</span>
+      <span class="crit-score score-zero" id="score-c5">0 / 5 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; Narrow below 640px: hamburger must appear, click it, nav expands &mdash; widen past 1024px: nav horizontal, hamburger gone &mdash; check every page for wayfinding</div>
+      <div class="flat-radio">
+        <div class="radio-group" data-radio="c5">
+          <label class="radio-opt opt-full"><input type="radio" name="c5" value="full"><div class="opt-pts">5 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">Hamburger on small screens, CSS Flex on larger screens, wayfinding applied on all pages</span></div></label>
+          <label class="radio-opt opt-partial"><input type="radio" name="c5" value="partial"><div class="opt-pts">2 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">1 component incomplete or missing</span></div></label>
+          <label class="radio-opt opt-none sel-none"><input type="radio" name="c5" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">2 or more components incomplete or missing</span></div></label>
+        </div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-home">Home</span><span class="page-label">index.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body"><div class="leaf-list">
+          <div class="leaf" data-id="5-home-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Hamburger visible &lt;640px, expands nav on click</span></div>
+          <div class="leaf" data-id="5-home-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Hamburger hidden, nav horizontal &gt;1024px</span></div>
+          <div class="leaf" data-id="5-home-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Home link highlighted differently, <code>aria-current="page"</code> in DevTools</span></div>
+        </div></div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body"><div class="leaf-list">
+          <div class="leaf" data-id="5-stocks-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Hamburger visible &lt;640px, expands nav on click</span></div>
+          <div class="leaf" data-id="5-stocks-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Hamburger hidden, nav horizontal &gt;1024px</span></div>
+          <div class="leaf" data-id="5-stocks-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Stocks link highlighted differently, <code>aria-current="page"</code> in DevTools</span></div>
+        </div></div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body"><div class="leaf-list">
+          <div class="leaf" data-id="5-budget-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Hamburger visible &lt;640px, expands nav on click</span></div>
+          <div class="leaf" data-id="5-budget-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Hamburger hidden, nav horizontal &gt;1024px</span></div>
+          <div class="leaf" data-id="5-budget-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Budget link highlighted differently, <code>aria-current="page"</code> in DevTools</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Layouts 5/2/0 -->
+  <div class="crit" data-crit="c6">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb-lg" id="cb-c6">&#10003;</div>
+      <span class="crit-label">6 &middot; Layouts</span>
+      <span class="crit-score score-zero" id="score-c6">0 / 5 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; At desktop width the page must NOT be a single centered column &mdash; DevTools Elements: look for <code>display:grid</code> or <code>display:flex</code> on main containers</div>
+      <div class="flat-radio">
+        <div class="radio-group" data-radio="c6">
+          <label class="radio-opt opt-full"><input type="radio" name="c6" value="full"><div class="opt-pts">5 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">Each page goes beyond a simple single-stacked layout, demonstrating proficient CSS layout methods</span></div></label>
+          <label class="radio-opt opt-partial"><input type="radio" name="c6" value="partial"><div class="opt-pts">2 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">One page has a simple stacked layout</span></div></label>
+          <label class="radio-opt opt-none sel-none"><input type="radio" name="c6" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">More than 1 page has a simple stacked layout</span></div></label>
+        </div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-home">Home</span><span class="page-label">index.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body"><div class="leaf-list">
+          <div class="leaf" data-id="6-home-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">At desktop width: multi-column or grid area present (not all one column)</span></div>
+          <div class="leaf" data-id="6-home-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">CSS Grid or Flexbox drives the layout</span></div>
+        </div></div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body"><div class="leaf-list">
+          <div class="leaf" data-id="6-stocks-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Multi-column or grid area at desktop width</span></div>
+          <div class="leaf" data-id="6-stocks-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">CSS Grid or Flexbox drives the layout</span></div>
+        </div></div>
+      </div>
+      <div class="page-group">
+        <div class="page-row" onclick="togglePage(this)"><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="pg-toggle">&#9660;</span></div>
+        <div class="page-body"><div class="leaf-list">
+          <div class="leaf" data-id="6-budget-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Multi-column or grid area at desktop width</span></div>
+          <div class="leaf" data-id="6-budget-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">CSS Grid or Flexbox drives the layout</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">JavaScript Features</div>
+
+  <!-- 7. Form 5/2/0 -->
+  <div class="crit" data-crit="c7">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb-lg" id="cb-c7">&#10003;</div>
+      <span class="crit-label">7 &middot; Form Action Page</span>
+      <span class="crit-score score-zero" id="score-c7">0 / 5 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; Fill out form and submit &mdash; check thankyou.html shows values &mdash; inspect: each input needs <code>&lt;label&gt;</code>, <code>required</code>, <code>autocomplete</code></div>
+      <div class="flat-radio">
+        <div class="radio-group" data-radio="c7">
+          <label class="radio-opt opt-full"><input type="radio" name="c7" value="full"><div class="opt-pts">5 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">Valid form entries displayed on a form action page using URLSearchParams</span></div></label>
+          <label class="radio-opt opt-partial"><input type="radio" name="c7" value="partial"><div class="opt-pts">2 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">Form action page found but data display incomplete or missing</span></div></label>
+          <label class="radio-opt opt-none sel-none"><input type="radio" name="c7" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">No form action page found</span></div></label>
+        </div>
+      </div>
+      <div class="flat-leaves">
+        <div class="leaf-list">
+          <div class="leaf" data-id="7-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Every input has <code>&lt;label&gt;</code>, <code>required</code>, <code>autocomplete</code></span></div>
+          <div class="leaf" data-id="7-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Submitting goes to <code>thankyou.html</code></span></div>
+          <div class="leaf" data-id="7-c"><div class="cb-sm">&#10003;</div><span class="leaf-text"><code>thankyou.html</code> displays submitted values via <code>URLSearchParams</code></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Displayed Data 5/3/0 -->
+  <div class="crit" data-crit="c8">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb-lg" id="cb-c8">&#10003;</div>
+      <span class="crit-label">8 &middot; Displayed Data</span>
+      <span class="crit-score score-zero" id="score-c8">0 / 5 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; Stocks page &mdash; count the rendered cards/rows, then inspect one card to count its visible data fields</div>
+      <div class="flat-radio">
+        <div class="radio-group" data-radio="c8">
+          <label class="radio-opt opt-full"><input type="radio" name="c8" value="full"><div class="opt-pts">5 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">At least 15 dynamically generated items each with at least 4 distinct properties</span></div></label>
+          <label class="radio-opt opt-partial"><input type="radio" name="c8" value="partial"><div class="opt-pts">3 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">Fewer than 15 items or fewer than 4 properties each</span></div></label>
+          <label class="radio-opt opt-none sel-none"><input type="radio" name="c8" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">Dynamic data missing</span></div></label>
+        </div>
+      </div>
+      <div class="flat-leaves">
+        <div class="leaf-list">
+          <div class="leaf" data-id="8-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">At least 15 items rendered on screen (you have 23 &#10003;)</span></div>
+          <div class="leaf" data-id="8-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Each item shows at least 4 different data fields</span></div>
+          <div class="leaf" data-id="8-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Items generated by JS from data file, not hardcoded</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. localStorage 3/0 -->
+  <div class="crit" data-crit="c9">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb-lg" id="cb-c9">&#10003;</div>
+      <span class="crit-label">9 &middot; localStorage</span>
+      <span class="crit-score score-zero" id="score-c9">0 / 3 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; DevTools &rarr; Application &rarr; Local Storage &rarr; select your site origin &mdash; at least one key should appear</div>
+      <div class="flat-radio">
+        <div class="radio-group" data-radio="c9">
+          <label class="radio-opt opt-full"><input type="radio" name="c9" value="full"><div class="opt-pts">3 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">localStorage used to store user states/values</span></div></label>
+          <label class="radio-opt opt-none sel-none"><input type="radio" name="c9" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">localStorage not used</span></div></label>
+        </div>
+      </div>
+      <div class="flat-leaves">
+        <div class="leaf-list">
+          <div class="leaf" data-id="9-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">At least one key visible in Application &rarr; Local Storage</span></div>
+          <div class="leaf" data-id="9-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Value persists after refresh and affects the page</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Modal 4/0 -->
+  <div class="crit" data-crit="c10">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb-lg" id="cb-c10">&#10003;</div>
+      <span class="crit-label">10 &middot; Modal Dialog</span>
+      <span class="crit-score score-zero" id="score-c10">0 / 4 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; Click a stock card &mdash; modal opens &mdash; test closing: backdrop click, Esc key, close button</div>
+      <div class="flat-radio">
+        <div class="radio-group" data-radio="c10">
+          <label class="radio-opt opt-full"><input type="radio" name="c10" value="full"><div class="opt-pts">4 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">At least 1 modal dialog structure used</span></div></label>
+          <label class="radio-opt opt-none sel-none"><input type="radio" name="c10" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">Modal dialog incomplete or missing</span></div></label>
+        </div>
+      </div>
+      <div class="flat-leaves">
+        <div class="leaf-list">
+          <div class="leaf" data-id="10-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Modal opens on trigger</span></div>
+          <div class="leaf" data-id="10-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Backdrop click closes it</span></div>
+          <div class="leaf" data-id="10-c"><div class="cb-sm">&#10003;</div><span class="leaf-text"><kbd>Esc</kbd> closes it</span></div>
+          <div class="leaf" data-id="10-d"><div class="cb-sm">&#10003;</div><span class="leaf-text">Close button inside modal closes it</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. JavaScript 10/5/0 -->
+  <div class="crit" data-crit="c11">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb-lg" id="cb-c11">&#10003;</div>
+      <span class="crit-label">11 &middot; JavaScript</span>
+      <span class="crit-score score-zero" id="score-c11">0 / 10 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; VS Code &mdash; search .mjs files for: <code>querySelector</code>, <code>.map(</code> or <code>.filter(</code>, backtick strings with <code>${}</code>, <code>import</code>/<code>export</code></div>
+      <div class="flat-radio">
+        <div class="radio-group" data-radio="c11">
+          <label class="radio-opt opt-full"><input type="radio" name="c11" value="full"><div class="opt-pts">10 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">Evidence of (1) DOM manipulation, (2) array methods, and (3) template literals</span></div></label>
+          <label class="radio-opt opt-partial"><input type="radio" name="c11" value="partial"><div class="opt-pts">5 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">1 or 2 of the 3 components incomplete or missing</span></div></label>
+          <label class="radio-opt opt-none sel-none"><input type="radio" name="c11" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">3 or more components missing</span></div></label>
+        </div>
+      </div>
+      <div class="flat-leaves">
+        <div class="leaf-list">
+          <div class="leaf" data-id="11-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">DOM manipulation &mdash; <code>querySelector</code> selects elements, content set by JS</span></div>
+          <div class="leaf" data-id="11-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Array method: <code>.map()</code>, <code>.filter()</code>, <code>.reduce()</code>, or <code>.forEach()</code></span></div>
+          <div class="leaf" data-id="11-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Template literals: <code>`&lt;div&gt;${ticker.name}&lt;/div&gt;`</code></span></div>
+          <div class="leaf" data-id="11-d"><div class="cb-sm">&#10003;</div><span class="leaf-text">ES Modules: <code>export</code> in one .mjs + <code>import</code> in another</span></div>
+          <div class="leaf" data-id="11-e"><div class="cb-sm">&#10003;</div><span class="leaf-text"><code>type="module"</code> on script tag in HTML head</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">Video Demo</div>
+
+  <!-- 12. Video JS 10/5/0 -->
+  <div class="crit" data-crit="c12">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb-lg" id="cb-c12">&#10003;</div>
+      <span class="crit-label">12 &middot; Video: JavaScript Functionality</span>
+      <span class="crit-score score-zero" id="score-c12">0 / 10 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; While recording: browser + VS Code side by side &mdash; narrate out loud what each part does</div>
+      <div class="flat-radio">
+        <div class="radio-group" data-radio="c12">
+          <label class="radio-opt opt-full"><input type="radio" name="c12" value="full"><div class="opt-pts">10 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">Video demonstrates (1) API/local JSON data, (2) async with try block, and (3) ES Module use</span></div></label>
+          <label class="radio-opt opt-partial"><input type="radio" name="c12" value="partial"><div class="opt-pts">5 pts</div><div class="opt-body"><span class="opt-label">Partial</span><span class="opt-desc">1 required demonstration missing</span></div></label>
+          <label class="radio-opt opt-none sel-none"><input type="radio" name="c12" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">2 or more demonstrations missing</span></div></label>
+        </div>
+      </div>
+      <div class="flat-leaves">
+        <div class="leaf-list">
+          <div class="leaf" data-id="12-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">On camera: show data file + rendered cards simultaneously</span></div>
+          <div class="leaf" data-id="12-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">On camera: narrate <code>async</code>, <code>try</code>, <code>await fetch</code>, <code>response.ok</code>, <code>await .json()</code>, <code>catch</code></span></div>
+          <div class="leaf" data-id="12-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">On camera: show <code>export</code> + matching <code>import</code> + <code>type="module"</code> in HTML head</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13. Video Specs 3/0 -->
+  <div class="crit" data-crit="c13">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb-lg" id="cb-c13">&#10003;</div>
+      <span class="crit-label">13 &middot; Video: Specifications</span>
+      <span class="crit-score score-zero" id="score-c13">0 / 3 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; Before uploading: watch the full video once &mdash; check length, verify face is visible, verify screen is recorded</div>
+      <div class="flat-radio">
+        <div class="radio-group" data-radio="c13">
+          <label class="radio-opt opt-full"><input type="radio" name="c13" value="full"><div class="opt-pts">3 pts</div><div class="opt-body"><span class="opt-label">Complete</span><span class="opt-desc">Video is about 5 minutes long, shows student face on camera, records the screen</span></div></label>
+          <label class="radio-opt opt-none sel-none"><input type="radio" name="c13" value="none" checked><div class="opt-pts">0 pts</div><div class="opt-body"><span class="opt-label">No Credit</span><span class="opt-desc">Video specifications not met</span></div></label>
+        </div>
+      </div>
+      <div class="flat-leaves">
+        <div class="leaf-list">
+          <div class="leaf" data-id="13-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">3&ndash;5 minutes long</span></div>
+          <div class="leaf" data-id="13-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Face visible in webcam overlay throughout</span></div>
+          <div class="leaf" data-id="13-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Screen recorded (browser + VS Code visible)</span></div>
+          <div class="leaf" data-id="13-d"><div class="cb-sm">&#10003;</div><span class="leaf-text">Video PUBLIC on YouTube or Loom, link in footer of all 3 pages</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">Submission</div>
+
+  <div class="crit" data-crit="csub">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb-lg" id="cb-csub">&#10003;</div>
+      <span class="crit-label">Submit</span>
+      <span class="crit-score score-none" id="score-csub">&#10007; req</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; Canvas: paste GitHub Pages URL &mdash; confirm video link is in footer of every page</div>
+      <div class="flat-leaves">
+        <div class="leaf-list">
+          <div class="leaf" data-id="sub-a"><div class="cb-sm">&#10003;</div><span class="leaf-text">Site live and publicly accessible at GitHub Pages URL</span></div>
+          <div class="leaf" data-id="sub-b"><div class="cb-sm">&#10003;</div><span class="leaf-text">Video link in footer of <code>index.html</code></span></div>
+          <div class="leaf" data-id="sub-c"><div class="cb-sm">&#10003;</div><span class="leaf-text">Video link in footer of <code>stocks.html</code></span></div>
+          <div class="leaf" data-id="sub-d"><div class="cb-sm">&#10003;</div><span class="leaf-text">Video link in footer of <code>budget.html</code></span></div>
+          <div class="leaf" data-id="sub-e"><div class="cb-sm">&#10003;</div><span class="leaf-text">GitHub Pages URL submitted to Canvas</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="total-bar">
+  <span>Rubric score: <strong id="pts-total" style="color:var(--yellow)">0 / 100 pts</strong></span>
+  <button class="reset-btn" onclick="clearAll()">Reset All</button>
+</div>
+
+<script>
+  const KEY = 'w06-checklist-v6';
+
+  const SCORING = {
+    c1:  { full:20, partial:10, none:0 },
+    c2:  { full:6,  partial:3,  none:0 },
+    c3:  { full:4,  none:0 },
+    c4:  { full:20, partial:10, none:0 },
+    c5:  { full:5,  partial:2,  none:0 },
+    c6:  { full:5,  partial:2,  none:0 },
+    c7:  { full:5,  partial:2,  none:0 },
+    c8:  { full:5,  partial:3,  none:0 },
+    c9:  { full:3,  none:0 },
+    c10: { full:4,  none:0 },
+    c11: { full:10, partial:5,  none:0 },
+    c12: { full:10, partial:5,  none:0 },
+    c13: { full:3,  none:0 }
+  };
+
+  // For c1 the criterion score = minimum across the 3 page sub-radios
+  const PER_PAGE = new Set(['c1']);
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
+  function save(s) { localStorage.setItem(KEY, JSON.stringify(s)); }
+
+  function getVal(name, state) { return state['r_' + name] || 'none'; }
+  function setVal(name, val, state) { state['r_' + name] = val; }
+
+  function critPts(id, state) {
+    if (!SCORING[id]) return null;
+    if (PER_PAGE.has(id)) {
+      const pages = ['home','stocks','budget'];
+      return Math.min(...pages.map(p => SCORING[id][getVal(id+'-'+p, state)] ?? 0));
+    }
+    return SCORING[id][getVal(id, state)] ?? 0;
+  }
+
+  function applyRadioUI(grp, val) {
+    grp.querySelectorAll('.radio-opt').forEach(opt => {
+      opt.classList.remove('sel-full','sel-partial','sel-none');
+      const inp = opt.querySelector('input[type=radio]');
+      if (!inp) return;
+      inp.checked = (inp.value === val);
+      if (inp.checked) opt.classList.add('sel-' + val);
+    });
+  }
+
+  function refresh() {
+    const state = load();
+
+    // restore radio states
+    document.querySelectorAll('.radio-group[data-radio]').forEach(grp => {
+      applyRadioUI(grp, getVal(grp.dataset.radio, state));
+    });
+
+    // restore checkboxes
+    document.querySelectorAll('.leaf').forEach(leaf => {
+      const done = !!state[leaf.dataset.id];
+      leaf.classList.toggle('done', done);
+      const cb = leaf.querySelector('.cb-sm');
+      if (cb) cb.classList.toggle('checked', done);
+    });
+
+    // update score badges
+    let total = 0;
+    document.querySelectorAll('.crit[data-crit]').forEach(crit => {
+      const id = crit.dataset.crit;
+      const badge = document.getElementById('score-' + id);
+      const cbEl  = document.getElementById('cb-' + id);
+
+      if (id === 'csub') {
+        const ids = [...crit.querySelectorAll('.leaf')].map(l => l.dataset.id);
+        const done = ids.length > 0 && ids.every(i => state[i]);
+        if (badge) {
+          badge.className = 'crit-score ' + (done ? 'score-full' : 'score-none');
+          badge.textContent = done ? '\u2713 req' : '\u2717 req';
+        }
+        if (cbEl) cbEl.classList.toggle('checked', done);
+        return;
+      }
+
+      const pts = critPts(id, state);
+      const max = Math.max(...Object.values(SCORING[id] || {0:0}));
+      if (badge && pts !== null) {
+        badge.textContent = pts + ' / ' + max + ' pts';
+        badge.className = 'crit-score ' + (pts === max ? 'score-full' : pts > 0 ? 'score-partial' : 'score-zero');
+        total += pts;
+      }
+      if (cbEl) cbEl.classList.toggle('checked', pts === max && max > 0);
+    });
+
+    const pct = total;
+    document.getElementById('prog-fill').style.width = pct + '%';
+    document.getElementById('pts-display').textContent = total + ' / 100 pts';
+    document.getElementById('pts-total').textContent = total + ' / 100 pts';
+  }
+
+  function init() {
+    document.querySelectorAll('.radio-group[data-radio]').forEach(grp => {
+      grp.querySelectorAll('input[type=radio]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const s = load(); setVal(grp.dataset.radio, inp.value, s); save(s); refresh();
+        });
+      });
+    });
+    document.querySelectorAll('.leaf').forEach(leaf => {
+      leaf.addEventListener('click', e => {
+        e.stopPropagation();
+        const s = load(); s[leaf.dataset.id] = !s[leaf.dataset.id]; save(s); refresh();
+      });
+    });
+    refresh();
+  }
+
+  function toggleCrit(row) { row.closest('.crit').classList.toggle('open'); }
+  function togglePage(row) { row.closest('.page-group').classList.toggle('open'); }
+
+  function clearAll() {
+    if (!confirm('Reset all selections?')) return; save({}); refresh();
+  }
+
+  init();
+</script>
+</body>
+</html>
