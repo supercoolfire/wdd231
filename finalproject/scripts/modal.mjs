@@ -16,8 +16,7 @@
  *     <div id="modal-body" class="modal-body"></div>
  *   </dialog>
  *
- * Required CDN (before this script):
- *   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+ * Chart.js is loaded on demand the first time a modal opens (lazy — not in <head>).
  *
  * CSS classes used: .modal-symbol, .modal-name, .modal-industry, .modal-logo,
  *   .modal-market-badge.open/.closed, .modal-price, .modal-stats-grid,
@@ -29,6 +28,25 @@ import { fetchProfile } from './api-finnhub.mjs';
 
 /** Active Chart.js instance — destroyed on modal close to avoid canvas reuse error. */
 let activeChart = null;
+
+/** Whether Chart.js has already been injected into the page. */
+let chartJsLoaded = typeof Chart !== 'undefined';
+
+/**
+ * Lazily injects Chart.js from CDN the first time it is needed.
+ * Subsequent calls resolve immediately (guard on chartJsLoaded).
+ * @returns {Promise<void>}
+ */
+const ensureChartJs = () => {
+    if (chartJsLoaded) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js';
+        script.onload  = () => { chartJsLoaded = true; resolve(); };
+        script.onerror = () => reject(new Error('Failed to load Chart.js'));
+        document.head.appendChild(script);
+    });
+};
 
 /**
  * Open the stock detail modal for a symbol.
@@ -109,6 +127,7 @@ export const openStockModal = async (symbol, allStocks) => {
             </button>`;
 
         // Render Chart.js line chart if candle data loaded
+        await ensureChartJs();
         if (chartLabels.length && typeof Chart !== 'undefined') {
             const canvas = document.querySelector('#price-chart');
             if (canvas) {
