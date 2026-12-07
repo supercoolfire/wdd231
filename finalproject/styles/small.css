@@ -101,7 +101,7 @@ body {
 }
 
 a { color: var(--accent2-text); text-decoration: none; }
-a:hover { color: var(--form-border-focus); text-decoration: underline; }
+a:hover { text-decoration: underline; }
 main .cta-btn { text-decoration: none; }
 
 h1 { font-size: 1.8rem; margin: 1rem 0 1.25rem; }
