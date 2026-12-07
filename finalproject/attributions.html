@@ -37,7 +37,6 @@
     <script src="scripts/date.js" defer></script>
     <script src="scripts/theme-toggle.js" defer></script>
     <script src="scripts/navigation.js" defer></script>
-    <script src="scripts/rate-status.mjs" type="module"></script>
 </head>
 
 <body>
@@ -60,21 +59,69 @@
         <h1>Attributions</h1>
 
         <section>
-            <h2>Data Sources</h2>
+            <h2>Market Data APIs</h2>
             <ul>
                 <li><strong>Twelve Data</strong> — Real-time stock quotes and historical time series data. Free Basic plan (8 credits/min, 800/day). <a href="https://twelvedata.com" target="_blank" rel="noopener">twelvedata.com</a></li>
-                <li><strong>Finnhub</strong> — Real-time stock quotes and company profiles. Free tier (60 req/min). <a href="https://finnhub.io" target="_blank" rel="noopener">finnhub.io</a></li>
+                <li><strong>Finnhub</strong> — Real-time stock quotes and company profiles including logo, industry, and market cap. Free tier (60 req/min). <a href="https://finnhub.io" target="_blank" rel="noopener">finnhub.io</a></li>
             </ul>
             <p class="disclaimer">Market data is for educational purposes only and is not financial advice. All investment decisions are the user's own responsibility.</p>
         </section>
 
         <section>
+            <h2>Geolocation APIs</h2>
+            <p>Used by the newsletter form to auto-detect the user's country and pre-select the correct dial code. Results are cached in <code>localStorage</code> for 24 hours so each provider is called at most once per day.</p>
+            <ul>
+                <li><strong>ipinfo.io</strong> — Primary geo-IP provider. Free "IPinfo Lite" plan (unlimited requests, no key required). <a href="https://ipinfo.io" target="_blank" rel="noopener">ipinfo.io</a></li>
+                <li><strong>ipwho.is</strong> — Secondary geo-IP fallback. Free tier (1,000 req/day per domain). <a href="https://ipwho.is" target="_blank" rel="noopener">ipwho.is</a></li>
+                <li><strong>ipapi.co</strong> — Last-resort geo-IP fallback. Free trial (100 req/day). Only called when both primary providers fail. <a href="https://ipapi.co" target="_blank" rel="noopener">ipapi.co</a></li>
+            </ul>
+        </section>
+
+        <section>
             <h2>Libraries and Fonts</h2>
             <ul>
-                <li><strong>Chart.js 4.4.3</strong> — JavaScript charting library. MIT License. <a href="https://www.chartjs.org" target="_blank" rel="noopener">chartjs.org</a></li>
-                <li><strong>Normalize.css 8.0.1</strong> — CSS reset. MIT License. <a href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" target="_blank" rel="noopener">cdnjs.cloudflare.com</a></li>
+                <li><strong>Chart.js 4.4.3</strong> — JavaScript charting library used for 90-day stock price charts in the detail modal. MIT License. <a href="https://www.chartjs.org" target="_blank" rel="noopener">chartjs.org</a></li>
+                <li><strong>Normalize.css 8.0.1</strong> — CSS reset. MIT License. <a href="https://necolas.github.io/normalize.css/" target="_blank" rel="noopener">necolas.github.io/normalize.css</a></li>
                 <li><strong>Ubuntu</strong> — Font family by Dalton Maag. Ubuntu Font Licence. <a href="https://fonts.google.com/specimen/Ubuntu" target="_blank" rel="noopener">Google Fonts</a></li>
             </ul>
+        </section>
+
+        <section>
+            <h2>Content Delivery Networks</h2>
+            <ul>
+                <li><strong>jsDelivr</strong> — Delivers Chart.js via CDN (<code>cdn.jsdelivr.net</code>). Free open-source CDN. <a href="https://www.jsdelivr.com" target="_blank" rel="noopener">jsdelivr.com</a></li>
+                <li><strong>Google Fonts CDN</strong> — Delivers the Ubuntu font family. <a href="https://fonts.google.com" target="_blank" rel="noopener">fonts.google.com</a></li>
+                <li><strong>cdnjs (Cloudflare)</strong> — Delivers Normalize.css. <a href="https://cdnjs.com" target="_blank" rel="noopener">cdnjs.com</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Icons and Media</h2>
+            <ul>
+                <li><strong>Bootstrap Icons</strong> — GitHub and LinkedIn SVG icons (<code>images/github.svg</code>, <code>images/linkedin.svg</code>). MIT License. <a href="https://icons.getbootstrap.com" target="_blank" rel="noopener">icons.getbootstrap.com</a></li>
+                <li><strong>iStock by Getty Images</strong> — Hero carousel images (<code>images/heroes/</code>), sourced with the keyword "stock market". <a href="https://www.istockphoto.com" target="_blank" rel="noopener">istockphoto.com</a></li>
+                <li><strong>REST Countries</strong> — Country names, ISO 3166-1 alpha-2 codes, dial codes, and flag images used in the newsletter phone field (<code>data/callingCodes.json</code>, <code>images/flags-webp/</code>). <a href="https://restcountries.com" target="_blank" rel="noopener">restcountries.com</a></li>
+                <li><strong>"Never Gonna Give You Up"</strong> — Easter egg video (<code>images/rick-roll.mp4</code>). Originally performed by Rick Astley. Released 1987 on RCA Records. Used here as a hidden Easter egg for entertainment purposes only.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Design Inspiration</h2>
+            <ul>
+                <li><strong>BYU-Idaho WDD 131 W01 Audit Tool</strong> — The light/dark theme toggle (<code>scripts/theme-toggle.js</code>) was inspired by the toggle button visible on the course's own W01 audit tool page. I reverse-engineered the behavior manually with the help of YouTube tutorials and wrote the script from scratch during WDD131. <a href="https://byui-cse.github.io/wdd-audits/wdd131-w01-homepage.html" target="_blank" rel="noopener">byui-cse.github.io/wdd-audits</a></li>
+                <li><strong>The Church of Jesus Christ of Latter-day Saints — Personal Finance study page</strong> — The small-screen (mobile) table styles used in the stock list view (<code>stocks.html</code> list toggle) were adapted from the table layout on this page: on narrow screens, table rows stack vertically using <code>display: block</code> and <code>margin-inline-start</code> indentation instead of horizontal scrolling. <a href="https://www.churchofjesuschrist.org/study/manual/personal-finances-for-self-reliance/1-becoming-a-wise-and-faithful-steward/learn-maximum-time-45-minutes?lang=eng" target="_blank" rel="noopener">churchofjesuschrist.org</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>AI Assistance</h2>
+            <p>Parts of this project used AI tools (Gemini by Google) in limited ways:</p>
+            <ul>
+                <li><strong>File header comments</strong> — Completed, working scripts were sent to Gemini to generate JSDoc documentation headers. This applies to <code>scripts/theme-toggle.js</code>, <code>scripts/rickster-egg-v2.js</code>, and <code>scripts/modal-click-origin-v2.js</code>. The executable code in those files is my own work originating from prior coursework (WDD130, WDD230, WDD330, WDD131).</li>
+                <li><strong>Helper code</strong> — Some JavaScript helper logic in <code>scripts/api.mjs</code> and <code>scripts/detectAndLoadDialCodes.mjs</code> was drafted with Gemini assistance and then reviewed, tested, and edited by me.</li>
+                <li><strong>Sample content</strong> — The news headlines in <code>data/news.json</code> and the company descriptions in <code>data/ticker-symbols.mjs</code> were generated by Gemini as placeholder content.</li>
+            </ul>
+            <p>The design, page structure, layout decisions, and all original utility scripts are my own work.</p>
         </section>
 
         <section>
