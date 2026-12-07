@@ -1,0 +1,561 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W06 Final Project Checklist</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:#0d1117; --surface:#161b22; --surface-2:#1e2430; --border:#2a3344;
+      --accent:#58a6ff; --accent-dim:#1a3a6e; --green:#3fb950; --green-bg:#0a2a12;
+      --green-dim:#1a4a22; --yellow:#d29922; --red:#f85149; --muted:#6e7f94;
+      --text:#e6edf3; --radius:8px; --radius-sm:5px;
+    }
+    body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:1.5rem 1rem 5rem; }
+    .wrap { max-width:780px; margin:0 auto; }
+    .page-head { margin-bottom:1.75rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border); }
+    .page-head h1 { font-size:1.4rem; color:var(--accent); margin-bottom:0.2rem; }
+    .page-head p { font-size:0.85rem; color:var(--muted); }
+    .prog-track { background:var(--surface-2); border-radius:999px; height:8px; overflow:hidden; margin-bottom:0.4rem; }
+    .prog-fill { height:100%; background:var(--green); border-radius:999px; width:0%; transition:width 0.25s; }
+    .prog-label { font-size:0.78rem; color:var(--muted); margin-bottom:1.75rem; }
+    .prog-label strong { color:var(--green); }
+    .section-head { font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin:2rem 0 0.6rem; display:flex; align-items:center; gap:0.5rem; }
+    .section-head::after { content:''; flex:1; height:1px; background:var(--border); }
+    .crit { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:0.6rem; overflow:hidden; transition:border-color 0.15s, background 0.15s; }
+    .crit.all-done { border-color:var(--green-dim); background:var(--green-bg); }
+    .crit-row { display:flex; align-items:center; gap:0.6rem; padding:0.75rem 1rem; cursor:pointer; user-select:none; }
+    .crit-row:hover { background:var(--surface-2); }
+    .crit.all-done .crit-row:hover { background:transparent; }
+    .cb { display:flex; align-items:center; justify-content:center; border-radius:4px; border:2px solid var(--border); background:var(--surface-2); color:transparent; transition:all 0.12s; flex-shrink:0; }
+    .cb.checked { background:var(--green); border-color:var(--green); color:#fff; }
+    .cb-lg { width:18px; height:18px; min-width:18px; font-size:0.65rem; }
+    .cb-md { width:15px; height:15px; min-width:15px; font-size:0.6rem; border-radius:3px; }
+    .cb-sm { width:13px; height:13px; min-width:13px; font-size:0.55rem; border-radius:3px; }
+    .crit-label { flex:1; font-size:0.9rem; font-weight:600; }
+    .crit.all-done .crit-label { color:var(--muted); }
+    .crit-score { font-size:0.75rem; font-weight:700; padding:0.15em 0.6em; border-radius:999px; white-space:nowrap; transition:background 0.15s, color 0.15s; }
+    .score-zero { background:var(--surface-2); color:var(--muted); }
+    .score-pass { background:var(--green-dim); color:var(--green); }
+    .score-fail { background:#3a0a0a; color:var(--red); }
+    .score-req-pass { background:var(--green-dim); color:var(--green); }
+    .score-req-fail { background:#3a0a0a; color:var(--red); }
+    .toggle-icon { font-size:0.68rem; color:var(--muted); transition:transform 0.2s; flex-shrink:0; }
+    .open > .crit-row .toggle-icon, .open > .page-row .toggle-icon { transform:rotate(180deg); }
+    .crit-body { display:none; border-top:1px solid var(--border); }
+    .crit.open > .crit-body { display:block; }
+    .crit-hint { font-size:0.78rem; color:var(--muted); padding:0.5rem 1rem 0.5rem 2.85rem; border-bottom:1px solid var(--border); font-style:italic; }
+    .page-group { border-bottom:1px solid var(--border); }
+    .page-group:last-child { border-bottom:none; }
+    .page-row { display:flex; align-items:center; gap:0.6rem; padding:0.6rem 1rem 0.6rem 2.5rem; cursor:pointer; user-select:none; transition:background 0.12s; }
+    .page-row:hover { background:var(--surface-2); }
+    .page-group.all-done .page-row { opacity:0.7; }
+    .pg { display:inline-block; font-size:0.68rem; font-weight:700; padding:0.1em 0.5em; border-radius:999px; text-transform:uppercase; letter-spacing:0.03em; }
+    .pg-home   { background:#1a3a6e; color:#58a6ff; }
+    .pg-stocks { background:#2a1a5c; color:#c084fc; }
+    .pg-budget { background:#1a3a1a; color:#3fb950; }
+    .page-label { flex:1; font-size:0.85rem; font-weight:600; }
+    .page-group.all-done .page-label { color:var(--muted); text-decoration:line-through; }
+    .page-body { display:none; padding:0.4rem 1rem 0.75rem 4.5rem; }
+    .page-group.open > .page-body { display:flex; flex-direction:column; gap:0.35rem; }
+    .leaf { display:flex; align-items:flex-start; gap:0.55rem; padding:0.4rem 0.5rem; border-radius:var(--radius-sm); cursor:pointer; user-select:none; transition:background 0.12s; }
+    .leaf:hover { background:var(--surface-2); }
+    .leaf.done .leaf-text { text-decoration:line-through; color:var(--muted); }
+    .leaf-text { font-size:0.83rem; line-height:1.45; }
+    .flat-list { padding:0.5rem 1rem 0.75rem 2.5rem; display:flex; flex-direction:column; gap:0.4rem; }
+    .flat-item { display:flex; align-items:flex-start; gap:0.6rem; padding:0.45rem 0.5rem; border-radius:var(--radius-sm); cursor:pointer; user-select:none; transition:background 0.12s; }
+    .flat-item:hover { background:var(--surface-2); }
+    .flat-item.done .flat-text { text-decoration:line-through; color:var(--muted); }
+    .flat-text { font-size:0.85rem; line-height:1.45; }
+    code { background:var(--surface-2); border:1px solid var(--border); border-radius:3px; padding:0.05em 0.35em; font-size:0.82em; font-family:'Cascadia Code','Fira Code',monospace; color:#79c0ff; }
+    kbd  { background:var(--surface-2); border:1px solid var(--border); border-radius:3px; padding:0.05em 0.4em; font-size:0.82em; }
+    .total-bar { position:fixed; bottom:0; left:0; right:0; background:var(--surface); border-top:1px solid var(--border); padding:0.75rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; font-size:0.85rem; }
+    .total-bar span { color:var(--muted); }
+    .reset-btn { background:none; border:1px solid var(--border); color:var(--muted); border-radius:5px; padding:0.3rem 0.75rem; font-size:0.78rem; cursor:pointer; }
+    .reset-btn:hover { border-color:var(--red); color:var(--red); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page-head">
+    <h1>W06 Final Project &#8212; Rubric Checklist</h1>
+    <p>Finance Dashboard &nbsp;&middot;&nbsp; Jayser Pilapil &nbsp;&middot;&nbsp; Click any item to check it off. Score updates automatically.</p>
+  </header>
+  <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+  <p class="prog-label"><strong id="prog-text">0 / 0</strong> items complete</p>
+
+  <div class="section-head">Technical Quality</div>
+
+  <div class="crit open" data-crit="c1" data-pts="20">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb cb-lg">&#10003;</div>
+      <span class="crit-label">1 &middot; Page Audits</span>
+      <span class="crit-score score-zero" id="score-c1">0 / 20 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; byui-cse.github.io/wdd-audits/ &mdash; paste your full live GitHub Pages URL for each page and run</div>
+      <div class="page-group open" data-page="c1-home">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-home">Home</span><span class="page-label">index.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="1-home-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Audit reports 0 errors</span></div>
+        </div>
+      </div>
+      <div class="page-group" data-page="c1-stocks">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="1-stocks-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Audit reports 0 errors</span></div>
+        </div>
+      </div>
+      <div class="page-group" data-page="c1-budget">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="1-budget-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Audit reports 0 errors</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="crit" data-crit="c2" data-pts="6">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb cb-lg">&#10003;</div>
+      <span class="crit-label">2 &middot; Lighthouse Test</span>
+      <span class="crit-score score-zero" id="score-c2">0 / 6 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; DevTools &rarr; Lighthouse &mdash; Mode: Navigation, Device: Mobile &mdash; run in Incognito window</div>
+      <div class="page-group open" data-page="c2-home">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-home">Home</span><span class="page-label">index.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="2-home-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Accessibility &ge; 95</span></div>
+          <div class="leaf" data-id="2-home-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Best Practices &ge; 95</span></div>
+          <div class="leaf" data-id="2-home-c"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">SEO &ge; 95</span></div>
+        </div>
+      </div>
+      <div class="page-group" data-page="c2-stocks">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="2-stocks-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Accessibility &ge; 95</span></div>
+          <div class="leaf" data-id="2-stocks-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Best Practices &ge; 95</span></div>
+          <div class="leaf" data-id="2-stocks-c"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">SEO &ge; 95</span></div>
+        </div>
+      </div>
+      <div class="page-group" data-page="c2-budget">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="2-budget-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Accessibility &ge; 95</span></div>
+          <div class="leaf" data-id="2-budget-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Best Practices &ge; 95</span></div>
+          <div class="leaf" data-id="2-budget-c"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">SEO &ge; 95</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="crit" data-crit="c3" data-pts="4">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb cb-lg">&#10003;</div>
+      <span class="crit-label">3 &middot; Color Contrast</span>
+      <span class="crit-score score-zero" id="score-c3">0 / 4 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; DevTools &rarr; More Tools &rarr; CSS Overview &rarr; Capture &rarr; Colors section &mdash; run once in light theme, toggle theme, run again</div>
+      <div class="page-group open" data-page="c3-home">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-home">Home</span><span class="page-label">index.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="3-home-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">0 AA contrast failures &mdash; Light theme</span></div>
+          <div class="leaf" data-id="3-home-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">0 AA contrast failures &mdash; Dark theme</span></div>
+        </div>
+      </div>
+      <div class="page-group" data-page="c3-stocks">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="3-stocks-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">0 AA contrast failures &mdash; Light theme</span></div>
+          <div class="leaf" data-id="3-stocks-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">0 AA contrast failures &mdash; Dark theme</span></div>
+        </div>
+      </div>
+      <div class="page-group" data-page="c3-budget">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="3-budget-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">0 AA contrast failures &mdash; Light theme</span></div>
+          <div class="leaf" data-id="3-budget-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">0 AA contrast failures &mdash; Dark theme</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">Design &amp; Layout</div>
+
+  <div class="crit" data-crit="c4" data-pts="20">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb cb-lg">&#10003;</div>
+      <span class="crit-label">4 &middot; Design Principles</span>
+      <span class="crit-score score-zero" id="score-c4">0 / 20 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; Resize browser slowly from 320px to full width and back &mdash; watch for content overflowing, elements that suddenly jump, text too close to edges, things that don't line up</div>
+      <div class="page-group open" data-page="c4-home">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-home">Home</span><span class="page-label">index.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="4-home-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">No horizontal scrollbar at any width from 320px up</span></div>
+          <div class="leaf" data-id="4-home-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Layout looks intentional at all widths &mdash; nothing accidentally stacked or overflowing</span></div>
+          <div class="leaf" data-id="4-home-c"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Related content is grouped &mdash; no large unexplained gaps between items that belong together</span></div>
+          <div class="leaf" data-id="4-home-d"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Text and elements line up along a consistent edge &mdash; nothing randomly indented or drifting</span></div>
+          <div class="leaf" data-id="4-home-e"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Fonts, colors, and card styles are the same throughout &mdash; no one-off heading or random color</span></div>
+          <div class="leaf" data-id="4-home-f"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">No text drawn on top of an image or over another block of text</span></div>
+        </div>
+      </div>
+      <div class="page-group" data-page="c4-stocks">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="4-stocks-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">No horizontal scrollbar at any width from 320px up</span></div>
+          <div class="leaf" data-id="4-stocks-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Layout looks intentional at all widths</span></div>
+          <div class="leaf" data-id="4-stocks-c"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Related content is grouped &mdash; no large unexplained gaps</span></div>
+          <div class="leaf" data-id="4-stocks-d"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Text and elements line up along a consistent edge</span></div>
+          <div class="leaf" data-id="4-stocks-e"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Fonts, colors, and card styles are the same throughout</span></div>
+          <div class="leaf" data-id="4-stocks-f"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">No text drawn on top of an image or over another block of text</span></div>
+        </div>
+      </div>
+      <div class="page-group" data-page="c4-budget">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="4-budget-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">No horizontal scrollbar at any width from 320px up</span></div>
+          <div class="leaf" data-id="4-budget-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Layout looks intentional at all widths</span></div>
+          <div class="leaf" data-id="4-budget-c"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Related content is grouped &mdash; no large unexplained gaps</span></div>
+          <div class="leaf" data-id="4-budget-d"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Text and elements line up along a consistent edge</span></div>
+          <div class="leaf" data-id="4-budget-e"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Fonts, colors, and card styles are the same throughout</span></div>
+          <div class="leaf" data-id="4-budget-f"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">No text drawn on top of an image or over another block of text</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="crit" data-crit="c5" data-pts="5">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb cb-lg">&#10003;</div>
+      <span class="crit-label">5 &middot; Responsive Menu</span>
+      <span class="crit-score score-zero" id="score-c5">0 / 5 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; Narrow browser below 640px: hamburger must appear, click it to open nav &mdash; widen past 1024px: nav shows horizontally, hamburger disappears &mdash; check on every page</div>
+      <div class="page-group open" data-page="c5-home">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-home">Home</span><span class="page-label">index.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="5-home-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Hamburger button visible on narrow screen (&lt;640px)</span></div>
+          <div class="leaf" data-id="5-home-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Clicking hamburger expands the nav links</span></div>
+          <div class="leaf" data-id="5-home-c"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">At desktop width: hamburger gone, nav links show horizontally</span></div>
+          <div class="leaf" data-id="5-home-d"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Home nav link looks different from the others (highlight, underline, or color)</span></div>
+          <div class="leaf" data-id="5-home-e"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">DevTools Elements: active <code>&lt;a&gt;</code> has <code>aria-current="page"</code></span></div>
+        </div>
+      </div>
+      <div class="page-group" data-page="c5-stocks">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="5-stocks-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Hamburger button visible on narrow screen</span></div>
+          <div class="leaf" data-id="5-stocks-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Clicking hamburger expands the nav links</span></div>
+          <div class="leaf" data-id="5-stocks-c"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">At desktop width: hamburger gone, nav links show horizontally</span></div>
+          <div class="leaf" data-id="5-stocks-d"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Stocks nav link looks different from the others</span></div>
+          <div class="leaf" data-id="5-stocks-e"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">DevTools Elements: Stocks <code>&lt;a&gt;</code> has <code>aria-current="page"</code></span></div>
+        </div>
+      </div>
+      <div class="page-group" data-page="c5-budget">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="5-budget-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Hamburger button visible on narrow screen</span></div>
+          <div class="leaf" data-id="5-budget-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Clicking hamburger expands the nav links</span></div>
+          <div class="leaf" data-id="5-budget-c"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">At desktop width: hamburger gone, nav links show horizontally</span></div>
+          <div class="leaf" data-id="5-budget-d"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">Budget nav link looks different from the others</span></div>
+          <div class="leaf" data-id="5-budget-e"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">DevTools Elements: Budget <code>&lt;a&gt;</code> has <code>aria-current="page"</code></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="crit" data-crit="c6" data-pts="5">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb cb-lg">&#10003;</div>
+      <span class="crit-label">6 &middot; Layouts</span>
+      <span class="crit-score score-zero" id="score-c6">0 / 5 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; At desktop width: the page should NOT be just one centered column &mdash; DevTools Elements: look for <code>display:grid</code> or <code>display:flex</code> on main content containers</div>
+      <div class="page-group open" data-page="c6-home">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-home">Home</span><span class="page-label">index.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="6-home-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">At desktop width the page has a multi-column or grid area (not all one column)</span></div>
+          <div class="leaf" data-id="6-home-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">CSS Grid or Flexbox drives the layout</span></div>
+        </div>
+      </div>
+      <div class="page-group" data-page="c6-stocks">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-stocks">Stocks</span><span class="page-label">stocks.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="6-stocks-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">At desktop width the page has a multi-column or grid area</span></div>
+          <div class="leaf" data-id="6-stocks-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">CSS Grid or Flexbox drives the layout</span></div>
+        </div>
+      </div>
+      <div class="page-group" data-page="c6-budget">
+        <div class="page-row" onclick="togglePage(this)"><div class="cb cb-md">&#10003;</div><span class="pg pg-budget">Budget</span><span class="page-label">budget.html</span><span class="toggle-icon">&#9660;</span></div>
+        <div class="page-body">
+          <div class="leaf" data-id="6-budget-a"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">At desktop width the page has a multi-column or grid area</span></div>
+          <div class="leaf" data-id="6-budget-b"><div class="cb cb-sm">&#10003;</div><span class="leaf-text">CSS Grid or Flexbox drives the layout</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">JavaScript Features</div>
+
+  <div class="crit" data-crit="c7" data-pts="5">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb cb-lg">&#10003;</div>
+      <span class="crit-label">7 &middot; Form Action Page</span>
+      <span class="crit-score score-zero" id="score-c7">0 / 5 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; Fill out the newsletter form and submit &mdash; check that thankyou.html shows the values you typed &mdash; inspect HTML: each input needs <code>&lt;label&gt;</code>, <code>required</code>, <code>autocomplete</code></div>
+      <div class="flat-list">
+        <div class="flat-item" data-id="7-a"><div class="cb cb-md">&#10003;</div><span class="flat-text">Every input has a <code>&lt;label&gt;</code> that names it</span></div>
+        <div class="flat-item" data-id="7-b"><div class="cb cb-md">&#10003;</div><span class="flat-text">Required fields have the <code>required</code> attribute &mdash; browser blocks submit if left empty</span></div>
+        <div class="flat-item" data-id="7-c"><div class="cb cb-md">&#10003;</div><span class="flat-text">Inputs have <code>autocomplete</code> (e.g. <code>name</code>, <code>email</code>)</span></div>
+        <div class="flat-item" data-id="7-d"><div class="cb cb-md">&#10003;</div><span class="flat-text">Submitting takes you to <code>thankyou.html</code></span></div>
+        <div class="flat-item" data-id="7-e"><div class="cb cb-md">&#10003;</div><span class="flat-text"><code>thankyou.html</code> displays the submitted values on screen</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="crit" data-crit="c8" data-pts="5">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb cb-lg">&#10003;</div>
+      <span class="crit-label">8 &middot; Displayed Data</span>
+      <span class="crit-score score-zero" id="score-c8">0 / 5 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; Stocks page &mdash; count the cards/rows rendered on screen, then inspect one card to count its visible data fields</div>
+      <div class="flat-list">
+        <div class="flat-item" data-id="8-a"><div class="cb cb-md">&#10003;</div><span class="flat-text">At least 15 items rendered on screen (you have 23 &#10003;)</span></div>
+        <div class="flat-item" data-id="8-b"><div class="cb cb-md">&#10003;</div><span class="flat-text">Each item shows at least 4 different data fields visible at once</span></div>
+        <div class="flat-item" data-id="8-c"><div class="cb cb-md">&#10003;</div><span class="flat-text">Items are generated by JS from the data file &mdash; not hardcoded in HTML</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="crit" data-crit="c9" data-pts="3">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb cb-lg">&#10003;</div>
+      <span class="crit-label">9 &middot; localStorage</span>
+      <span class="crit-score score-zero" id="score-c9">0 / 3 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; DevTools &rarr; Application &rarr; Local Storage &rarr; select your site origin &mdash; at least one key should appear after the page loads or after you interact with it</div>
+      <div class="flat-list">
+        <div class="flat-item" data-id="9-a"><div class="cb cb-md">&#10003;</div><span class="flat-text">At least one key is visible in Application &rarr; Local Storage</span></div>
+        <div class="flat-item" data-id="9-b"><div class="cb cb-md">&#10003;</div><span class="flat-text">The stored value is read back and used (refresh page &mdash; the value persists and affects the page)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="crit" data-crit="c10" data-pts="4">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb cb-lg">&#10003;</div>
+      <span class="crit-label">10 &middot; Modal Dialog</span>
+      <span class="crit-score score-zero" id="score-c10">0 / 4 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; Click a stock card to open the modal &mdash; then try closing it three different ways</div>
+      <div class="flat-list">
+        <div class="flat-item" data-id="10-a"><div class="cb cb-md">&#10003;</div><span class="flat-text">Modal opens when triggered</span></div>
+        <div class="flat-item" data-id="10-b"><div class="cb cb-md">&#10003;</div><span class="flat-text">Clicking the dark backdrop (outside the modal box) closes it</span></div>
+        <div class="flat-item" data-id="10-c"><div class="cb cb-md">&#10003;</div><span class="flat-text">Pressing <kbd>Esc</kbd> closes it</span></div>
+        <div class="flat-item" data-id="10-d"><div class="cb cb-md">&#10003;</div><span class="flat-text">Close button inside the modal closes it</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="crit" data-crit="c11" data-pts="10">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb cb-lg">&#10003;</div>
+      <span class="crit-label">11 &middot; JavaScript</span>
+      <span class="crit-score score-zero" id="score-c11">0 / 10 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; VS Code &mdash; search your <code>.mjs</code> files for: <code>querySelector</code>, <code>.map(</code> or <code>.filter(</code>, backtick strings with <code>${}</code>, <code>import</code>/<code>export</code></div>
+      <div class="flat-list">
+        <div class="flat-item" data-id="11-a"><div class="cb cb-md">&#10003;</div><span class="flat-text">DOM manipulation &mdash; <code>querySelector</code> selects elements and their <code>innerHTML</code> or <code>textContent</code> is set by JS</span></div>
+        <div class="flat-item" data-id="11-b"><div class="cb cb-md">&#10003;</div><span class="flat-text">At least one array method processes data: <code>.map()</code>, <code>.filter()</code>, <code>.reduce()</code>, or <code>.forEach()</code></span></div>
+        <div class="flat-item" data-id="11-c"><div class="cb cb-md">&#10003;</div><span class="flat-text">Template literals build HTML strings: <code>`&lt;div class="card"&gt;${ticker.name}&lt;/div&gt;`</code></span></div>
+        <div class="flat-item" data-id="11-d"><div class="cb cb-md">&#10003;</div><span class="flat-text">ES Modules: at least one <code>export</code> in a <code>.mjs</code> file and a matching <code>import</code> in another</span></div>
+        <div class="flat-item" data-id="11-e"><div class="cb cb-md">&#10003;</div><span class="flat-text">Script tag uses <code>type="module"</code> in HTML <code>&lt;head&gt;</code></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">Video Demo</div>
+
+  <div class="crit" data-crit="c12" data-pts="10">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb cb-lg">&#10003;</div>
+      <span class="crit-label">12 &middot; Video: JavaScript Functionality</span>
+      <span class="crit-score score-zero" id="score-c12">0 / 10 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; While recording: browser + VS Code side by side &mdash; narrate out loud what each part does</div>
+      <div class="flat-list">
+        <div class="flat-item" data-id="12-a"><div class="cb cb-md">&#10003;</div><span class="flat-text">On camera: show the data file (<code>ticker-symbols.mjs</code>) and the rendered cards on screen</span></div>
+        <div class="flat-item" data-id="12-b"><div class="cb cb-md">&#10003;</div><span class="flat-text">On camera: point at and narrate the <code>async</code> fetch function &mdash; <code>try</code>, <code>await fetch</code>, <code>response.ok</code>, <code>await .json()</code>, <code>catch</code></span></div>
+        <div class="flat-item" data-id="12-c"><div class="cb cb-md">&#10003;</div><span class="flat-text">On camera: show an <code>export</code> in one <code>.mjs</code> and the matching <code>import</code> in another</span></div>
+        <div class="flat-item" data-id="12-d"><div class="cb cb-md">&#10003;</div><span class="flat-text">On camera: show <code>&lt;script type="module"&gt;</code> in the HTML <code>&lt;head&gt;</code></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="crit" data-crit="c13" data-pts="3">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb cb-lg">&#10003;</div>
+      <span class="crit-label">13 &middot; Video: Specifications</span>
+      <span class="crit-score score-zero" id="score-c13">0 / 3 pts</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; Before uploading: watch the full video once &mdash; check length, verify face is visible, verify screen is recorded</div>
+      <div class="flat-list">
+        <div class="flat-item" data-id="13-a"><div class="cb cb-md">&#10003;</div><span class="flat-text">Video length is between 3 and 5 minutes</span></div>
+        <div class="flat-item" data-id="13-b"><div class="cb cb-md">&#10003;</div><span class="flat-text">Your face is visible in a webcam overlay throughout</span></div>
+        <div class="flat-item" data-id="13-c"><div class="cb cb-md">&#10003;</div><span class="flat-text">Screen is recorded (browser + VS Code visible)</span></div>
+        <div class="flat-item" data-id="13-d"><div class="cb cb-md">&#10003;</div><span class="flat-text">Video uploaded and set to PUBLIC on YouTube or Loom</span></div>
+        <div class="flat-item" data-id="13-e"><div class="cb cb-md">&#10003;</div><span class="flat-text">Video link is in the footer of all 3 pages</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">Submission</div>
+
+  <div class="crit" data-crit="csub" data-pts="req">
+    <div class="crit-row" onclick="toggleCrit(this)">
+      <div class="cb cb-lg">&#10003;</div>
+      <span class="crit-label">Submit</span>
+      <span class="crit-score score-req-fail" id="score-csub">&#10007; req</span>
+      <span class="toggle-icon">&#9660;</span>
+    </div>
+    <div class="crit-body">
+      <div class="crit-hint">&#128270; Canvas submission: paste your GitHub Pages URL &mdash; confirm the video link is in the footer of every page before submitting</div>
+      <div class="flat-list">
+        <div class="flat-item" data-id="sub-a"><div class="cb cb-md">&#10003;</div><span class="flat-text">Site is live and publicly accessible at your GitHub Pages URL</span></div>
+        <div class="flat-item" data-id="sub-b"><div class="cb cb-md">&#10003;</div><span class="flat-text">Video link in footer of <code>index.html</code></span></div>
+        <div class="flat-item" data-id="sub-c"><div class="cb cb-md">&#10003;</div><span class="flat-text">Video link in footer of <code>stocks.html</code></span></div>
+        <div class="flat-item" data-id="sub-d"><div class="cb cb-md">&#10003;</div><span class="flat-text">Video link in footer of <code>budget.html</code></span></div>
+        <div class="flat-item" data-id="sub-e"><div class="cb cb-md">&#10003;</div><span class="flat-text">GitHub Pages URL submitted to Canvas</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="total-bar">
+  <span><strong id="done-count">0</strong> / <strong id="total-count">0</strong> items &nbsp;&middot;&nbsp; <strong id="pts-text" style="color:var(--yellow)">0 / 100 pts</strong></span>
+  <button class="reset-btn" onclick="clearAll()">Reset All</button>
+</div>
+
+<script>
+  const KEY = 'w06-checklist-v5';
+  const PTS_MAP = { c1:20, c2:6, c3:4, c4:20, c5:5, c6:5, c7:5, c8:5, c9:3, c10:4, c11:10, c12:10, c13:3 };
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
+  function save(s) { localStorage.setItem(KEY, JSON.stringify(s)); }
+  function allLeafs() { return [...document.querySelectorAll('.leaf, .flat-item')]; }
+  function leafIdsIn(el) { return [...el.querySelectorAll('.leaf, .flat-item')].map(l => l.dataset.id); }
+  function allChecked(ids, state) { return ids.length > 0 && ids.every(id => state[id]); }
+
+  function syncPage(pg, state) {
+    const done = allChecked(leafIdsIn(pg), state);
+    pg.classList.toggle('all-done', done);
+    const cb = pg.querySelector(':scope > .page-row .cb');
+    if (cb) cb.classList.toggle('checked', done);
+  }
+
+  function syncCrit(crit, state) {
+    const id = crit.dataset.crit;
+    const pts = crit.dataset.pts;
+    const ids = leafIdsIn(crit);
+    const done = allChecked(ids, state);
+    const anyDone = ids.some(lid => state[lid]);
+
+    crit.classList.toggle('all-done', done);
+    const cb = crit.querySelector(':scope > .crit-row .cb');
+    if (cb) cb.classList.toggle('checked', done);
+
+    const badge = document.getElementById('score-' + id);
+    if (!badge) return;
+
+    if (pts === 'req') {
+      badge.className = 'crit-score ' + (done ? 'score-req-pass' : 'score-req-fail');
+      badge.textContent = done ? '\u2713 req' : '\u2717 req';
+    } else {
+      const max = parseInt(pts);
+      const earned = done ? max : 0;
+      badge.textContent = earned + ' / ' + max + ' pts';
+      badge.className = 'crit-score ' + (done ? 'score-pass' : anyDone ? 'score-fail' : 'score-zero');
+    }
+  }
+
+  function refresh() {
+    const state = load();
+    allLeafs().forEach(leaf => {
+      const done = !!state[leaf.dataset.id];
+      leaf.classList.toggle('done', done);
+      const cb = leaf.querySelector('.cb');
+      if (cb) cb.classList.toggle('checked', done);
+    });
+    document.querySelectorAll('.page-group').forEach(pg => syncPage(pg, state));
+    document.querySelectorAll('.crit').forEach(crit => syncCrit(crit, state));
+    const all = allLeafs();
+    const done = all.filter(l => state[l.dataset.id]);
+    const pct = all.length ? (done.length / all.length) * 100 : 0;
+    document.getElementById('prog-fill').style.width = pct + '%';
+    document.getElementById('prog-text').textContent = done.length + ' / ' + all.length;
+    document.getElementById('done-count').textContent = done.length;
+    document.getElementById('total-count').textContent = all.length;
+    let totalPts = 0;
+    document.querySelectorAll('.crit').forEach(crit => {
+      const k = crit.dataset.crit;
+      if (PTS_MAP[k] && allChecked(leafIdsIn(crit), state)) totalPts += PTS_MAP[k];
+    });
+    document.getElementById('pts-text').textContent = totalPts + ' / 100 pts';
+  }
+
+  function init() {
+    allLeafs().forEach(leaf => {
+      leaf.addEventListener('click', e => {
+        e.stopPropagation();
+        const s = load();
+        s[leaf.dataset.id] = !s[leaf.dataset.id];
+        save(s);
+        refresh();
+      });
+    });
+    refresh();
+  }
+
+  function toggleCrit(row) { row.closest('.crit').classList.toggle('open'); }
+  function togglePage(row) { row.closest('.page-group').classList.toggle('open'); }
+
+  function clearAll() {
+    if (!confirm('Reset all checkboxes?')) return;
+    save({});
+    refresh();
+  }
+
+  init();
+</script>
+</body>
+</html>
