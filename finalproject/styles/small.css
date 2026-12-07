@@ -21,7 +21,7 @@
     --accent1-text:   #ffffff;
     --accent2-text:   #0d2137;
     --price-up:       #005e46;
-    --price-down-text: #dd0a0a;
+    --price-down-text: #9C1414;
     --nav-hover:      rgba(255, 255, 255, 0.15);
     --backdrop:       rgba(13, 33, 55, 0.72);
     --shadow-dark:    rgba(0, 0, 0, 0.18);
@@ -175,8 +175,8 @@ header span {
 }
 .navigation li:hover,
 .navigation a:hover {
-    background-color: var(--accent2-text);
-    color: var(--accent2-bg);
+    background-color: var(--form-submit-hover);
+    color: var(--form-submit-text);
 
 }   
 

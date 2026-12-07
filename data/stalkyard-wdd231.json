@@ -39,5 +39,8 @@
     { "link": "https://{username}.github.io/wdd231/chamber/discover.html", "text": "W05 Assignment: Chamber Discover Page" },
 
     { "link": "https://{username}.github.io/wdd231/final/index.html", "text": "W06 Final Project" },
-    { "link": "https://{username}.github.io/wdd231/finalproject/index.html", "text": "W06 Final Project" }
+    { "link": "https://{username}.github.io/wdd231/project/site.html", "text": "W06 Final Project" },
+    { "link": "https://{username}.github.io/wdd231/finalproject/index.html", "text": "W06 Final Project" },
+    { "link": "https://{username}.github.io/wdd231/finalproject/index-final.html", "text": "W06 Final Project" },
+    { "link": "https://{username}.github.io/wdd231/final-project/index.html", "text": "W06 Final Project" }
 ]
