@@ -202,5 +202,57 @@ export const initStockModal = () => {
 };
 
 
+const initRicksterEggV2 = () => {
+    if (document.getElementById('video-container')) return;
+    if (!document.body) return;
+
+    document.body.insertAdjacentHTML('beforeend', `
+        <div id="video-container" class="modal-rickster-egg" style="display: none;">
+            <video preload="none" playsinline id="rick-video" controls>
+                <source src="images/rick-roll.mp4" type="video/mp4">
+                <p>Your browser does not support the video tag.</p>
+            </video>
+        </div>
+    `);
+
+    const modal = document.getElementById('video-container');
+    const video = document.getElementById('rick-video');
+
+    document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('.rickster-egg');
+        const isVisible = modal.style.display === 'flex';
+
+        if (trigger) {
+            if (isVisible) {
+                video.pause();
+                modal.style.display = 'none';
+            } else {
+                modal.style.display = 'flex';
+                video.play();
+            }
+            return;
+        }
+
+        if (event.target === modal) {
+            video.pause();
+            modal.style.display = 'none';
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modal.style.display === 'flex') {
+            video.pause();
+            modal.style.display = 'none';
+        }
+    });
+};
+
+if (document.readyState !== 'loading') {
+    initRicksterEggV2();
+} else {
+    document.addEventListener('DOMContentLoaded', initRicksterEggV2);
+}
+
+
 
 

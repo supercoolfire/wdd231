@@ -45,7 +45,7 @@
 /* Dark: Apple HIG system colors (iOS 15-18).
    --accent2-bg = page bg (Apple System Background #000000).
    --primary-bg = card/surface bg (Apple Secondary Background #1c1c1e). */
-[data-theme="dark"] {
+/* [data-theme="dark"] {
   --toggle-btn-bg:     #e0e0e0;
   --toggle-text-color: #333333;
   --body-text-color:   #f0f0f0;
@@ -78,7 +78,7 @@
     --form-submit-bg:         #30d158;
     --form-submit-text:       #000000;
     --form-submit-hover:      #2de95c;
-}
+} */
 
 
 
@@ -982,4 +982,23 @@ footer a:hover { color: var(--accent2-bg); }
     50%  { content: '..'; }
     75%  { content: '...'; }
     100% { content: '....'; }
+}
+
+.rickster-egg { cursor: pointer; }
+.modal-rickster-egg {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+video#rick-video {
+    max-width: 90%;
+    max-height: 90%;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
 }
