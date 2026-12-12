@@ -1,13 +1,3 @@
-/**
- * newsletter.mjs — Personal Finance Dashboard: Newsletter form
- * Author: Jayser Pilapil
- * Description: Handles the newsletter subscription form on the home page.
- *   - Sets the hidden timestamp field on page load
- *   - Loads dial codes + auto-detects user country (chamber join pattern)
- *   - Updates flag image and dial code display on country change
- *   - Auto-formats phone number as 555 555 5555
- */
-
 import { detectAndLoadDialCodes } from './detectAndLoadDialCodes.mjs';
 
 // -- Timestamp -------------------------------------------------------

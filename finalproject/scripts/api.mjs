@@ -1,22 +1,4 @@
-﻿/**
- * api.mjs — Personal Finance Dashboard: Quote orchestrator
- * Author: Jayser Pilapil
- * Date: 2026-12-04
- * Description: Harmonised quote fetching — Twelve Data primary, Finnhub per-symbol fallback.
- *              For each symbol: TD is tried first. Any symbol where TD fails or returns
- *              zero price is filled by Finnhub — no symbol is fetched twice.
- *              Both APIs write to the same localStorage cache keys so a successful
- *              Finnhub result is reused on the next page load with zero API calls.
- * Version: 1.1
- *
- * Usage:
- *   import { fetchQuotesHarmony, clearQuoteCache, fetchCandles,
- *            formatPrice, formatChange, formatVolume, dirClass, fetchProfile } from './api.mjs';
- *
- * This file re-exports everything pages need so they only require one import.
- */
-
-import {
+﻿import {
     fetchQuotes    as tdFetchQuotes,
     fetchCandles,
     clearQuoteCache,

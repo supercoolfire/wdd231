@@ -1,27 +1,4 @@
-﻿/**
- * api-twelvedata.mjs — Personal Finance Dashboard: Twelve Data API helpers
- * Author: Jayser Pilapil
- * Date: 2026-12-04
- * Description: Shared async fetch utilities using the Twelve Data REST API.
- *              Quotes cached in localStorage (24h TTL) — survives page reloads.
- *              Candles cached in localStorage per symbol per calendar day.
- *              Rate limit badge: #td-rate-badge tracks calls this minute.
- * Version: 1.1
- *
- * Features:
- * - fetchQuotes(symbols[])    — batch real-time quotes, 1 credit per 8 symbols
- * - fetchQuote(symbol)        — single-symbol convenience wrapper
- * - fetchCandles(symbol,days) — daily time series up to 2 years, localStorage cached
- * - formatPrice, formatChange, formatVolume, dirClass — display helpers
- *
- * Usage: import { fetchQuotes, fetchCandles, formatPrice, formatChange, dirClass } from './api-twelvedata.mjs';
- *
- * Free tier (Basic): 8 API credits/min, 800/day
- * One /quote batch for up to 8 symbols = 1 credit
- * One /time_series call for any outputsize = 1 credit
- */
-
-import { recordRateLimitHit } from './api.mjs';
+﻿import { recordRateLimitHit } from './api.mjs';
 // Note: circular import is safe here — api.mjs does not call back into api-twelvedata.mjs at module load time
 
 const TWELVEDATA_API_KEY   = 'ddc10ba2cc084255bb75ed79ec212501';

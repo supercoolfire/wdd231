@@ -1,23 +1,4 @@
-﻿/**
- * home.mjs — Personal Finance Dashboard: Home page
- * Author: Jayser Pilapil
- * Date: 2026-12-04
- * Description: Randomly selects 6 stocks from ticker-symbols.mjs (Fisher-Yates shuffle),
- *              fetches live quotes via Twelve Data, renders featured stock cards,
- *              renders static news from news.json, and wires the stock detail modal.
- * Version: 1.0
- *
- * Features:
- * - Random 6-stock featured section — changes on every page load (W03 spotlights pattern)
- * - Live quote fetch with async/await + try/catch
- * - Static news from data/news.json (zero API credits)
- * - Detail modal imported from modal.mjs
- * - Watchlist star on each featured card
- *
- * Usage: <script src="scripts/home.mjs" type="module"></script>
- */
-
-import { fetchQuotesHarmony, formatPrice, formatChange, dirClass } from './api.mjs';
+﻿import { fetchQuotesHarmony, formatPrice, formatChange, dirClass } from './api.mjs';
 import Carousel from './carousel.js';
 import { fetchProfile } from './api-finnhub.mjs';
 import { inWatchlist, addToWatchlist, removeFromWatchlist } from './watchlist.mjs';

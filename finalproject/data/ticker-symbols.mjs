@@ -1,12 +1,3 @@
-/**
- * ticker-symbols.mjs — Personal Finance Dashboard: Static stock data
- * Author: Jayser Pilapil
- * Description: 23 predetermined companies tracked by the dashboard.
- *              Modeled after the chamber discover-light.mjs pattern —
- *              static data as an ES module export, not a fetched JSON file.
- * Version: 1.0
- */
-
 export const stocks = [
   { symbol: 'AAPL',  name: 'Apple Inc.',               sector: 'Technology',    exchange: 'NASDAQ', description: 'Designs and sells consumer electronics, software, and services including iPhone, Mac, and the App Store.' },
   { symbol: 'MSFT',  name: 'Microsoft Corporation',    sector: 'Technology',    exchange: 'NASDAQ', description: 'Provides software, cloud services, and hardware including Windows, Azure, and Xbox.' },

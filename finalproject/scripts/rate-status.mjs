@@ -1,25 +1,4 @@
-﻿/**
- * rate-status.mjs — Personal Finance Dashboard: persistent API rate status display
- * Author: Jayser Pilapil
- * Date: 2026-12-04
- * Description: Reads API call counts from localStorage and renders a persistent
- *              status bar on every page. Updates every second so counts stay accurate
- *              even when no API calls are being made on the current page.
- *              Injecting the bar into the DOM so it shows on all pages without
- *              requiring a #td-rate-badge element in every HTML file.
- * Version: 1.0
- *
- * localStorage keys read:
- *   pfd-td-calls        — { count, windowStart } for Twelve Data
- *   pfd-fh-calls        — { count, windowStart } for Finnhub
- *   pfd-td-rate-limit-hit — timestamp of last TD 429
- *   pfd-fh-rate-limit-hit — timestamp of last FH 429
- *
- * Rendered HTML (injected after <main> opens, or into a #api-status-bar if present):
- *   <div id="api-status-bar" class="api-status-bar">...</div>
- */
-
-const RATE_WINDOW_MS = 60 * 1000;  // Both APIs reset every 60 seconds
+﻿const RATE_WINDOW_MS = 60 * 1000;  // Both APIs reset every 60 seconds
 const TD_MAX_CALLS   = 6;
 const FH_MAX_CALLS   = 60;
 

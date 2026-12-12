@@ -1,29 +1,4 @@
-﻿/**
- * modal.mjs — Personal Finance Dashboard: shared stock detail modal
- * Author: Jayser Pilapil
- * Date: 2026-12-04
- * Description: Opens the stock detail dialog with full quote stats,
- *              Finnhub company profile, a 90-day Chart.js price chart,
- *              and a "Track Investment" button.
- *              Shared by home.mjs and stocks.mjs.
- * Version: 1.1
- *
- * Usage: import { openStockModal, initStockModal } from './modal.mjs';
- *
- * Required HTML on the page:
- *   <dialog id="stock-modal" class="stock-modal">
- *     <button class="modal-close" id="modal-close" aria-label="Close">&#x2715;</button>
- *     <div id="modal-body" class="modal-body"></div>
- *   </dialog>
- *
- * Chart.js is loaded on demand the first time a modal opens (lazy — not in <head>).
- *
- * CSS classes used: .modal-symbol, .modal-name, .modal-industry, .modal-logo,
- *   .modal-market-badge.open/.closed, .modal-price, .modal-stats-grid,
- *   .modal-chart-wrap, .modal-chart-status, .modal-track-btn
- */
-
-import { fetchCandles, formatPrice, formatChange, formatVolume, dirClass } from './api-twelvedata.mjs';
+﻿import { fetchCandles, formatPrice, formatChange, formatVolume, dirClass } from './api-twelvedata.mjs';
 import { fetchProfile } from './api-finnhub.mjs';
 
 /** Active Chart.js instance — destroyed on modal close to avoid canvas reuse error. */

@@ -1,22 +1,3 @@
-/**
- * Geo-IP provider registry.
- *
- * Free-tier rate limits (verified 2025-08):
- *   ipinfo.io  — Unlimited on the free "IPinfo Lite" plan (no key required).
- *                No daily/hourly cap. 429 only applies to paid-plan overages.
- *   ipwho.is   — 1,000 req / day per domain (CORS/browser requests are counted
- *                per originating domain, not per visitor IP). Resets after 24 h.
- *                Response includes Retry-After header on 429.
- *   ipapi.co   — 100 req / day on the free trial (~3,000 / month).
- *                May be further restricted by heuristics. Resets after 24 h.
- *                Returns { "error": true, "reason": "RateLimited" } on 429.
- *
- * Strategy: ipinfo.io first (unlimited), ipwho.is second (1k/day),
- * ipapi.co last-resort (100/day — only called when both primaries have failed).
- * All results are cached in localStorage for 24 h (the longest reset window)
- * so the APIs are not called again on the next page load.
- */
-
 /** localStorage key for the detected country result cache */
 const GEO_CACHE_KEY    = 'geo-country-cache';
 

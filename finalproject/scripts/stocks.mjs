@@ -1,24 +1,4 @@
-﻿/**
- * stocks.mjs — Personal Finance Dashboard: Stocks browse page
- * Author: Jayser Pilapil
- * Date: 2026-12-04
- * Description: Renders all 23 stocks from ticker-symbols.mjs (W06 15+ items requirement),
- *              fetches live quotes via Twelve Data (batch), provides grid/table toggle,
- *              live search, sector filter, watchlist star, and opens the stock detail modal.
- * Version: 1.0
- *
- * Features:
- * - 23 stocks from ticker-symbols.mjs — static render first (instant), live prices fill in
- * - Grid / List toggle with aria-pressed
- * - Live search + sector filter composing together
- * - Watchlist star (localStorage)
- * - Track Investment shortcut opens investment modal from modal.mjs
- *
- * Usage: <script src="scripts/stocks.mjs" type="module"></script>
- * Requires: Chart.js CDN loaded on stocks.html
- */
-
-import { fetchQuotesHarmony, clearQuoteCache, formatPrice, formatChange, dirClass,
+﻿import { fetchQuotesHarmony, clearQuoteCache, formatPrice, formatChange, dirClass,
          getMsUntilFirstApiAvailable, bothApisOnCooldown } from './api.mjs';
 import { inWatchlist, addToWatchlist, removeFromWatchlist } from './watchlist.mjs';
 import { openStockModal, initStockModal } from './modal.mjs';

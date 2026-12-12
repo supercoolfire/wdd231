@@ -1,34 +1,4 @@
-﻿/**
- * api-finnhub.mjs — Personal Finance Dashboard: Finnhub API helpers
- * Author: Jayser Pilapil
- * Date: 2026-12-04
- * Description: Finnhub REST API helpers. Used as a fallback quote source
- *              when Twelve Data is unavailable, and for company profile data
- *              (company name, logo, industry, market cap) in the detail modal.
- *              Quotes cached in sessionStorage (60s TTL).
- *              Rate limit badge: #finnhub-rate-badge.
- * Version: 1.1
- *
- * Features:
- * - fetchQuote(symbol)   — real-time quote, same normalised shape as api-twelvedata.mjs
- * - fetchProfile(symbol) — company profile: name, logo, exchange, industry, market cap
- * - formatPrice, formatChange, dirClass — display helpers matching api-twelvedata.mjs
- *
- * Usage: import { fetchQuote, fetchProfile } from './api-finnhub.mjs';
- *
- * Free tier: 60 requests/minute, no daily cap.
- *
- * Finnhub /quote response fields:
- *   c  — current price
- *   d  — change (absolute dollar amount)
- *   dp — change percent
- *   h  — today's high
- *   l  — today's low
- *   o  — today's open
- *   pc — previous close
- */
-
-import { recordRateLimitHit } from './api.mjs';
+﻿import { recordRateLimitHit } from './api.mjs';
 
 const FINNHUB_API_KEY  = 'dbv7cd1r01qrflsnss20dbv7cd1r01qrflsnss2g';
 const FINNHUB_BASE_URL = 'https://finnhub.io/api/v1';

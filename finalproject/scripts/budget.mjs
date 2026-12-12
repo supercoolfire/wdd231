@@ -1,28 +1,4 @@
-﻿/**
- * budget.mjs — Personal Finance Dashboard: Budget Planner page + investment modal
- * Author: Jayser Pilapil
- * Date: 2026-12-04
- * Description: Full investment CRUD with localStorage, candle-based purchase price lookup,
- *              portfolio summary (reduce()), and sell planner (Future section).
- *              The investment modal (Add / Edit / Delete / Plan Sale) is a single <dialog>
- *              shared by all three pages via import/export.
- * Version: 1.0
- *
- * Features:
- * - Investment entry form: symbol, shares, date (limited to candle range), price (auto from candle)
- * - Candle lookup: fetchCandles(symbol) stores 2 years of daily prices in localStorage
- * - Portfolio snapshot: totalInvested, currentValue, netGainLoss, returnPct via Array.reduce()
- * - Per-position gain/loss vs current live quote
- * - Sell planner: target price + planned date → projected gain/loss
- * - Load Demo Data: seeds 15+ positions so the page always has content for grading
- * - Exports openInvestmentModal for use in home.mjs, stocks.mjs, and modal.mjs
- *
- * Usage:
- *   Budget page:  <script src="scripts/budget.mjs" type="module"></script>
- *   Other pages:  import { openInvestmentModal, initInvestmentModal } from './budget.mjs';
- */
-
-import { fetchQuotes, fetchCandles, formatPrice, formatChange, getPriceOnDate,
+﻿import { fetchQuotes, fetchCandles, formatPrice, formatChange, getPriceOnDate,
          getCandleMinDate, getCandleMaxDate, dirClass } from './api-twelvedata.mjs';
 import { stocks as tickerSymbols } from '../data/ticker-symbols.mjs';
 
